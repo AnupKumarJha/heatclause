@@ -1,0 +1,259 @@
+[
+ {
+  "id": "patna",
+  "name": {
+   "en": "Patna",
+   "hi": "पटना"
+  },
+  "country": {
+   "en": "India",
+   "hi": "भारत"
+  },
+  "place": {
+   "lat": 25.5941,
+   "lon": 85.1376,
+   "zone": "Asia/Kolkata",
+   "name": "Patna",
+   "homeLaw": "in"
+  },
+  "from": "2024-03-01",
+  "to": "2024-07-31"
+ },
+ {
+  "id": "doha",
+  "name": {
+   "en": "Doha",
+   "hi": "दोहा"
+  },
+  "country": {
+   "en": "Qatar",
+   "hi": "क़तर"
+  },
+  "place": {
+   "lat": 25.2854,
+   "lon": 51.531,
+   "zone": "Asia/Qatar",
+   "name": "Doha",
+   "homeLaw": "qa"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "singapore",
+  "name": {
+   "en": "Singapore",
+   "hi": "सिंगापुर"
+  },
+  "country": {
+   "en": "Singapore",
+   "hi": "सिंगापुर"
+  },
+  "place": {
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "zone": "Asia/Singapore",
+   "name": "Singapore",
+   "homeLaw": "sg"
+  },
+  "from": "2026-07-16",
+  "to": "2026-12-15"
+ },
+ {
+  "id": "chongqing",
+  "name": {
+   "en": "Chongqing",
+   "hi": "चोंगचिंग"
+  },
+  "country": {
+   "en": "China",
+   "hi": "चीन"
+  },
+  "place": {
+   "lat": 29.563,
+   "lon": 106.5516,
+   "zone": "Asia/Shanghai",
+   "name": "Chongqing",
+   "homeLaw": "cn"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "seoul",
+  "name": {
+   "en": "Seoul",
+   "hi": "सियोल"
+  },
+  "country": {
+   "en": "South Korea",
+   "hi": "दक्षिण कोरिया"
+  },
+  "place": {
+   "lat": 37.5665,
+   "lon": 126.978,
+   "zone": "Asia/Seoul",
+   "name": "Seoul",
+   "homeLaw": "kr"
+  },
+  "from": "2025-05-01",
+  "to": "2025-09-30"
+ },
+ {
+  "id": "tokyo",
+  "name": {
+   "en": "Tokyo",
+   "hi": "टोक्यो"
+  },
+  "country": {
+   "en": "Japan",
+   "hi": "जापान"
+  },
+  "place": {
+   "lat": 35.6895,
+   "lon": 139.6917,
+   "zone": "Asia/Tokyo",
+   "name": "Tokyo",
+   "homeLaw": "jp"
+  },
+  "from": "2025-05-01",
+  "to": "2025-09-30"
+ },
+ {
+  "id": "seville",
+  "name": {
+   "en": "Seville",
+   "hi": "सेविल"
+  },
+  "country": {
+   "en": "Spain",
+   "hi": "स्पेन"
+  },
+  "place": {
+   "lat": 37.3891,
+   "lon": -5.9845,
+   "zone": "Europe/Madrid",
+   "name": "Seville",
+   "homeLaw": "es"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "fresno",
+  "name": {
+   "en": "Fresno",
+   "hi": "फ़्रेज़्नो"
+  },
+  "country": {
+   "en": "California",
+   "hi": "कैलिफ़ोर्निया"
+  },
+  "place": {
+   "lat": 36.7378,
+   "lon": -119.7871,
+   "zone": "America/Los_Angeles",
+   "name": "Fresno",
+   "homeLaw": "us-ca"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "yakima",
+  "name": {
+   "en": "Yakima",
+   "hi": "याकिमा"
+  },
+  "country": {
+   "en": "Washington State",
+   "hi": "वॉशिंगटन राज्य"
+  },
+  "place": {
+   "lat": 46.6021,
+   "lon": -120.5059,
+   "zone": "America/Los_Angeles",
+   "name": "Yakima",
+   "homeLaw": "us-wa"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "portland",
+  "name": {
+   "en": "Portland",
+   "hi": "पोर्टलैंड"
+  },
+  "country": {
+   "en": "Oregon",
+   "hi": "ओरेगन"
+  },
+  "place": {
+   "lat": 45.5152,
+   "lon": -122.6784,
+   "zone": "America/Los_Angeles",
+   "name": "Portland",
+   "homeLaw": "us-or"
+  },
+  "from": "2026-05-01",
+  "to": "2026-09-30"
+ },
+ {
+  "id": "niamey",
+  "name": {
+   "en": "Niamey",
+   "hi": "नियामे"
+  },
+  "country": {
+   "en": "Niger",
+   "hi": "नाइजर"
+  },
+  "place": {
+   "lat": 13.5116,
+   "lon": 2.1254,
+   "zone": "Africa/Niamey",
+   "name": "Niamey"
+  },
+  "from": "2026-03-01",
+  "to": "2026-07-31"
+ },
+ {
+  "id": "cuiaba",
+  "name": {
+   "en": "Cuiabá",
+   "hi": "कुइयाबा"
+  },
+  "country": {
+   "en": "Brazil",
+   "hi": "ब्राज़ील"
+  },
+  "place": {
+   "lat": -15.6014,
+   "lon": -56.0979,
+   "zone": "America/Cuiaba",
+   "name": "Cuiabá"
+  },
+  "from": "2026-08-01",
+  "to": "2026-12-15"
+ },
+ {
+  "id": "darwin",
+  "name": {
+   "en": "Darwin",
+   "hi": "डार्विन"
+  },
+  "country": {
+   "en": "Australia",
+   "hi": "ऑस्ट्रेलिया"
+  },
+  "place": {
+   "lat": -12.4634,
+   "lon": 130.8456,
+   "zone": "Australia/Darwin",
+   "name": "Darwin"
+  },
+  "from": "2026-08-01",
+  "to": "2026-12-15"
+ }
+]
