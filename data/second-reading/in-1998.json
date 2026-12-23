@@ -1,0 +1,20 @@
+{
+  "version": "in-1998",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "in-bocw/bocw-central-rules-1998-indiankanoon.txt",
+  "clauses": {
+    "in-1998-165": {
+      "measure": "air_c",
+      "op": "lte",
+      "value": 29,
+      "unit": "C",
+      "duty": "limit-exceeded",
+      "strength": "required",
+      "place": "excavation or tunnelling chamber"
+    }
+  },
+  "remarks": [
+    "The only working temperature in the text. Nothing on sun, shade, climate or weather was found by searching for those words."
+  ]
+}

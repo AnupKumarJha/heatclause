@@ -1,0 +1,97 @@
+{
+  "version": "us-or-2022",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "us-or/div2J.txt, pages J-93 to J-98",
+  "clauses": {
+    "or-3": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 80,
+      "unit": "F",
+      "duty": "shade",
+      "strength": "required",
+      "where": "outdoors"
+    },
+    "or-4": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 80,
+      "unit": "F",
+      "duty": "water",
+      "strength": "required"
+    },
+    "or-t1-90": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 90,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 10,
+      "everyMinutes": 120,
+      "strength": "required",
+      "option": "A"
+    },
+    "or-t1-100": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 100,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 15,
+      "everyMinutes": 60,
+      "strength": "required",
+      "option": "A"
+    },
+    "or-t2-90": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 90,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 10,
+      "everyMinutes": 120,
+      "strength": "required",
+      "option": "C"
+    },
+    "or-t2-95": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 95,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 20,
+      "everyMinutes": 60,
+      "strength": "required",
+      "option": "C"
+    },
+    "or-t2-100": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 100,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 30,
+      "everyMinutes": 60,
+      "strength": "required",
+      "option": "C"
+    },
+    "or-t2-105": {
+      "measure": "heat_index_f",
+      "op": "gte",
+      "value": 105,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 40,
+      "everyMinutes": 60,
+      "strength": "required",
+      "option": "C"
+    }
+  },
+  "remarks": [
+    "The three plans are lettered A (own design, Table 1 is the floor), B (NIOSH) and C (Table 2).",
+    "Rest or light work: exempt from sections 3 to 10 only below 90.",
+    "Shade under (3) is for employees who are outdoors; water under (4) is for all.",
+    "History line: effective 06/15/2022."
+  ]
+}

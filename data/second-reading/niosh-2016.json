@@ -1,0 +1,30 @@
+{
+  "version": "niosh-2016",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "niosh2/n.txt, page 93",
+  "clauses": {
+    "niosh-rel": {
+      "measure": "wbgt_c",
+      "op": "gt",
+      "unit": "C",
+      "duty": "limit-exceeded",
+      "strength": "recommended",
+      "a": 56.7,
+      "b": 11.5
+    },
+    "niosh-ral": {
+      "measure": "wbgt_c",
+      "op": "gt",
+      "unit": "C",
+      "duty": "limit-exceeded",
+      "strength": "recommended",
+      "a": 59.9,
+      "b": 14.1
+    }
+  },
+  "remarks": [
+    "Page 4 uses 'exceeds', so the comparison is strictly more than.",
+    "Metabolic rate is a one-hour time-weighted average."
+  ]
+}

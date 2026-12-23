@@ -1,0 +1,45 @@
+{
+  "version": "in-ga-factories",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "in-ga/goa.txt, page 33",
+  "clauses": {
+    "ga-24": {
+      "measure": "wet_bulb_c",
+      "op": "gt",
+      "value": 30,
+      "unit": "C",
+      "duty": "limit-exceeded",
+      "strength": "required",
+      "schedule": [
+        [
+          30,
+          34,
+          29
+        ],
+        [
+          35,
+          39,
+          28.5
+        ],
+        [
+          40,
+          44,
+          28
+        ],
+        [
+          45,
+          47,
+          27.5
+        ]
+      ],
+      "betweenRows": "higher",
+      "globeReplacesDry": true,
+      "shadeWetBulbAbove": 27
+    }
+  },
+  "remarks": [
+    "The proviso on outdoor wet bulb raises 'the value ... allowed in the Schedule'. It does not mention the flat 30, so the flat 30 is read as staying.",
+    "The schedule stops at 47."
+  ]
+}

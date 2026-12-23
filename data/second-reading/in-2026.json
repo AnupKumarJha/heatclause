@@ -1,0 +1,16 @@
+{
+  "version": "in-2026",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "in/osh-central-rules-2026.txt, gazette page 163",
+  "clauses": {
+    "in-31-vii": {
+      "duty": "rest",
+      "strength": "required"
+    }
+  },
+  "remarks": [
+    "Rule 31(vii): a work-rest cycle, no temperature and no minutes. It applies when other methods are impracticable.",
+    "Rule 31(iv): preventive measures whenever heat stress can harm health; also without a number."
+  ]
+}

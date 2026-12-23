@@ -1,0 +1,42 @@
+{
+  "version": "us-wa-2023",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "us-wa/wac-296-62-09530.html, us-wa/wac-296-62-09547.html, WAC 296-62-09510",
+  "clauses": {
+    "wa-09530": {
+      "measure": "air_f",
+      "op": "gte",
+      "value": 80,
+      "unit": "F",
+      "duty": "procedure",
+      "strength": "required"
+    },
+    "wa-t2-90": {
+      "measure": "air_f",
+      "op": "gte",
+      "value": 90,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 10,
+      "everyMinutes": 120,
+      "strength": "required"
+    },
+    "wa-t2-100": {
+      "measure": "air_f",
+      "op": "gte",
+      "value": 100,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 15,
+      "everyMinutes": 60,
+      "strength": "required"
+    }
+  },
+  "remarks": [
+    "Table 1: 'at or above'; 52 degrees for non-breathable clothing.",
+    "Not required when controls bring exposure below 90, or in emergency response.",
+    "Scope: outdoor work; not agriculture (chapter 296-307) or firefighting; not 15 minutes or less outdoors in an hour.",
+    "Effective 7/17/23."
+  ]
+}

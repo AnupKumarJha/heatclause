@@ -1,0 +1,44 @@
+{
+  "version": "sg-2024",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "sg/framework-2024.pdf and the ministry's release of 6 September 2024",
+  "clauses": {
+    "sg-2024-10": {
+      "measure": "wbgt_c",
+      "op": "gte",
+      "value": 32,
+      "unit": "C",
+      "duty": "rest",
+      "minutes": 10,
+      "everyMinutes": 60,
+      "strength": "required",
+      "work": "heavy"
+    },
+    "sg-2024-15": {
+      "measure": "wbgt_c",
+      "op": "gte",
+      "value": 33,
+      "unit": "C",
+      "duty": "rest",
+      "minutes": 15,
+      "everyMinutes": 60,
+      "strength": "recommended",
+      "work": "heavy"
+    },
+    "sg-2024-drink": {
+      "measure": "wbgt_c",
+      "op": "gte",
+      "value": 31,
+      "unit": "C",
+      "duty": "water",
+      "everyMinutes": 60,
+      "strength": "required"
+    }
+  },
+  "remarks": [
+    "In force from 6 September 2024.",
+    "The 10-minute line carries the mark for a requirement; the 15-minute line does not.",
+    "Bands are printed as 31 <= WBGT < 33 and WBGT >= 33."
+  ]
+}

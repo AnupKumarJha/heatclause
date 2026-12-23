@@ -1,0 +1,23 @@
+{
+  "version": "es-2023",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "es-api/rd486.xml (BOE)",
+  "clauses": {
+    "es-da-3": {
+      "duty": "adapt",
+      "strength": "required",
+      "given": "official_warning",
+      "levels": [
+        "orange",
+        "red"
+      ]
+    }
+  },
+  "remarks": [
+    "Condition 1: an official warning at orange or red level.",
+    "Condition 2: the other preventive measures do not guarantee protection.",
+    "No temperature appears in the text.",
+    "In force 2023-05-13. Paragraph 1: open-air work, and workplaces that cannot be closed because of the activity."
+  ]
+}

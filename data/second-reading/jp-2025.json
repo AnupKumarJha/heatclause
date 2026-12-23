@@ -1,0 +1,38 @@
+{
+  "version": "jp-2025",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "jp-egov/full-2025-06-01.xml and jp/kihatsu0520-6.txt",
+  "clauses": {
+    "jp-2025-1": {
+      "measure": "wbgt_c",
+      "op": "gte",
+      "value": 28,
+      "unit": "C",
+      "duty": "procedure",
+      "strength": "required",
+      "orMeasure": "air_c",
+      "orOp": "gte",
+      "orValue": 31,
+      "longWork": true
+    },
+    "jp-2025-2": {
+      "measure": "wbgt_c",
+      "op": "gte",
+      "value": 28,
+      "unit": "C",
+      "duty": "procedure",
+      "strength": "required",
+      "orMeasure": "air_c",
+      "orOp": "gte",
+      "orValue": 31,
+      "longWork": true
+    }
+  },
+  "remarks": [
+    "Circular 3-1(1)i: a hot place is WBGT 28 or more, or air temperature 31 or more.",
+    "Work expected to last 1 hour or more at a stretch ('ijo', the number included), or more than 4 hours in the day ('koete', the number not included).",
+    "Paragraph 1 is the reporting system; paragraph 2 the written steps for leaving work, cooling and medical care.",
+    "Neither paragraph sets a rest or a stop."
+  ]
+}

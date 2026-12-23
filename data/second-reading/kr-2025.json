@@ -1,0 +1,35 @@
+{
+  "version": "kr-2025",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "kr/full.txt (law.go.kr)",
+  "clauses": {
+    "kr-560-2": {
+      "measure": "kma_apparent_c",
+      "op": "gte",
+      "value": 31,
+      "unit": "C",
+      "duty": "one-of",
+      "strength": "required",
+      "longWork": true
+    },
+    "kr-560-3": {
+      "measure": "kma_apparent_c",
+      "op": "gte",
+      "value": 33,
+      "unit": "C",
+      "duty": "rest",
+      "minutes": 20,
+      "everyMinutes": 120,
+      "strength": "required",
+      "longWork": true
+    }
+  },
+  "remarks": [
+    "Article 559(4): heat-wave work is 'prolonged work' at 31 degrees or more. The rule gives no number of hours for 'prolonged'.",
+    "Article 560(2): one or more of cooling or ventilation, changed hours, rest; if the first two leave it heat-wave work, rest must be given.",
+    "Article 560(3): at least 20 minutes within every 2 hours; excepted where rest is very hard to allow and personal cooling is given.",
+    "Annex 13-2: measured 1.2 to 1.5 m above the floor; the weather agency's published figure may be used for mobile outdoor work.",
+    "Inserted 2025. 7. 17."
+  ]
+}

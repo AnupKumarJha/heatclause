@@ -1,0 +1,43 @@
+{
+  "version": "cn-2012",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "cn/tid-hk.txt (Hong Kong Trade and Industry Department copy)",
+  "clauses": {
+    "cn-8-1": {
+      "measure": "day_max_air_c",
+      "op": "gte",
+      "value": 40,
+      "unit": "C",
+      "duty": "stop",
+      "strength": "required"
+    },
+    "cn-8-2": {
+      "measure": "day_max_air_c",
+      "op": "gte",
+      "value": 37,
+      "unit": "C",
+      "duty": "limit-hours",
+      "strength": "required",
+      "below": 40,
+      "maxHours": 6,
+      "notInHottestHours": 3
+    },
+    "cn-8-3": {
+      "measure": "day_max_air_c",
+      "op": "gte",
+      "value": 35,
+      "unit": "C",
+      "duty": "rotate",
+      "strength": "required",
+      "below": 37
+    }
+  },
+  "remarks": [
+    "Article 24: yi shang includes the number, yi xia does not.",
+    "The temperature is the forecast for the day issued by a prefecture-level or higher weather station, not a reading on site.",
+    "Article 8(1): emergencies of life, property or public interest are excepted.",
+    "Article 8(3): pregnant women and minors may not do open-air work on days of 35 or more. Not a duty for every worker; kept as a note.",
+    "Article 25: in force on issue, 29 June 2012."
+  ]
+}

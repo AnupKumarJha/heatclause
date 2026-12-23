@@ -1,0 +1,47 @@
+{
+  "version": "us-ca-2015",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "us-ca/3395.html",
+  "clauses": {
+    "ca-d-1": {
+      "measure": "air_f",
+      "op": "gt",
+      "value": 80,
+      "unit": "F",
+      "duty": "shade",
+      "strength": "required"
+    },
+    "ca-e": {
+      "measure": "air_f",
+      "op": "gte",
+      "value": 95,
+      "unit": "F",
+      "duty": "procedure",
+      "strength": "required",
+      "sectors": [
+        "agriculture",
+        "construction",
+        "other-listed"
+      ]
+    },
+    "ca-e-6": {
+      "measure": "air_f",
+      "op": "gte",
+      "value": 95,
+      "unit": "F",
+      "duty": "rest",
+      "minutes": 10,
+      "everyMinutes": 120,
+      "strength": "required",
+      "sectors": [
+        "agriculture"
+      ]
+    }
+  },
+  "remarks": [
+    "(d)(1) 'exceeds 80'; (e) 'equals or exceeds 95'; (e)(6) 'reach 95 degrees or above'.",
+    "(a): industries not listed in (a)(2) need not follow (e). The list also has landscaping, oil and gas, and transport of heavy goods.",
+    "The date this version began is not printed on the page read."
+  ]
+}

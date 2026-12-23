@@ -1,0 +1,35 @@
+{
+  "version": "qa-2021",
+  "reader": "second reading",
+  "readOn": "2026-12-24",
+  "readFrom": "qa-ar/legislation.json (Arabic, Al Meezan)",
+  "clauses": {
+    "qa-4-9": {
+      "measure": "wbgt_c",
+      "op": "gt",
+      "value": 32.1,
+      "unit": "C",
+      "duty": "stop",
+      "strength": "required"
+    },
+    "qa-2": {
+      "duty": "stop",
+      "season": {
+        "from": "06-01",
+        "to": "09-15"
+      },
+      "clock": {
+        "from": "10:00",
+        "to": "15:30"
+      },
+      "strength": "required"
+    }
+  },
+  "remarks": [
+    "Article 4(9): 'yazid ... 'ala' is 'exceeds'; the number itself is not enough.",
+    "Article 2: 'from (1) June until (15) September', both days read as included; 10 in the morning until half past three.",
+    "Article 4(9) is about workplaces, not only open ones; Article 2 is about work under the sun or in open places that are not shaded and ventilated.",
+    "Article 8 leaves out companies working on oil and gas projects.",
+    "Article 10: in force the day after publication; the gazette was published 2021-05-26, so 2021-05-27."
+  ]
+}
