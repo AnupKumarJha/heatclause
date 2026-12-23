@@ -1,0 +1,208 @@
+{
+  "id": "us-ca-2015",
+  "law": "us-ca",
+  "country": "US",
+  "name": {
+    "en": "California",
+    "hi": "कैलिफ़ोर्निया"
+  },
+  "instrument": "Title 8, California Code of Regulations, section 3395",
+  "authority": "California Division of Occupational Safety and Health",
+  "kind": "binding",
+  "inForce": {
+    "from": "2015-05-01",
+    "to": null
+  },
+  "scope": {
+    "en": "All outdoor places of employment. High-heat procedures are for listed industries: agriculture, construction, landscaping, oil and gas, and transport of heavy goods.",
+    "hi": "बाहर के सभी कार्यस्थल। तेज़ गर्मी की प्रक्रियाएँ सूची वाले उद्योगों के लिए हैं: खेती, निर्माण, बागवानी, तेल और गैस, और भारी सामान की ढुलाई।"
+  },
+  "covers": {
+    "where": [
+      "outdoor-sun"
+    ],
+    "reason": {
+      "en": "Section 3395 is for outdoor work. Indoor work has its own section, 3396, which we have not encoded.",
+      "hi": "धारा 3395 बाहर के काम की है। अंदर के काम की अलग धारा 3396 है, जो यहाँ शामिल नहीं।"
+    }
+  },
+  "legalMeasure": {
+    "en": "Dry-bulb air temperature in full sun, with the thermometer's bulb shielded.",
+    "hi": "पूरी धूप में हवा का सूखा तापमान, थर्मामीटर का बल्ब ढका हुआ।"
+  },
+  "clauses": [
+    {
+      "id": "ca-e-6",
+      "article": "8 CCR 3395(e)(6)",
+      "quote": {
+        "lang": "en",
+        "text": "When temperatures reach 95 degrees or above, the employer shall ensure that the employee takes a minimum ten minute net preventative cool-down rest period every two hours."
+      },
+      "translation": {
+        "en": "When temperatures reach 95 degrees or above, the employer shall ensure that the employee takes a minimum ten minute net preventative cool-down rest period every two hours.",
+        "hi": "तापमान 95 डिग्री या उससे ऊपर पहुँचे तो नियोक्ता पक्का करेगा कि कर्मचारी हर दो घंटे में कम से कम दस मिनट का ठंडा होने का आराम ले।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.dir.ca.gov/title8/3395.html",
+        "sha256": "6d9b3a5fcfd3ec407ff5ce3716804a369834938433cf1007f9080d3057890f59",
+        "readOn": "2026-12-24",
+        "file": "us-ca/3395.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "sector": [
+                "agriculture"
+              ]
+            }
+          },
+          {
+            "measure": "air_c",
+            "op": "gte",
+            "value": 95,
+            "unit": "F",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 10,
+        "everyMinutes": 120,
+        "text": {
+          "en": "10 minutes' rest every 2 hours (farm work)",
+          "hi": "हर 2 घंटे में 10 मिनट आराम (खेती)"
+        }
+      },
+      "exceptions": []
+    },
+    {
+      "id": "ca-e",
+      "article": "8 CCR 3395(e)",
+      "quote": {
+        "lang": "en",
+        "text": "The employer shall implement high-heat procedures when the temperature equals or exceeds 95 degrees Fahrenheit."
+      },
+      "translation": {
+        "en": "The employer shall implement high-heat procedures when the temperature equals or exceeds 95 degrees Fahrenheit.",
+        "hi": "तापमान 95 डिग्री फ़ारेनहाइट के बराबर या ज़्यादा हो तो नियोक्ता तेज़ गर्मी की प्रक्रियाएँ लागू करेगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.dir.ca.gov/title8/3395.html",
+        "sha256": "6d9b3a5fcfd3ec407ff5ce3716804a369834938433cf1007f9080d3057890f59",
+        "readOn": "2026-12-24",
+        "file": "us-ca/3395.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "sector": [
+                "construction",
+                "agriculture"
+              ],
+              "sectorUnclear": [
+                "other"
+              ]
+            }
+          },
+          {
+            "measure": "air_c",
+            "op": "gte",
+            "value": 95,
+            "unit": "F",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "procedure",
+        "strength": "required",
+        "text": {
+          "en": "high-heat procedures: watch workers, brief them before the shift, keep contact",
+          "hi": "तेज़ गर्मी की प्रक्रियाएँ: कामगारों पर नज़र, पाली से पहले बैठक, संपर्क"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Industries not listed in subsection (a)(2).",
+          "hi": "वे उद्योग जो उपधारा (a)(2) की सूची में नहीं हैं।"
+        }
+      ],
+      "support": [
+        {
+          "article": "8 CCR 3395(a)(1), exception",
+          "quote": {
+            "lang": "en",
+            "text": "If an industry is not listed in subsection (a)(2), employers in that industry are not required to comply with subsection (e), High-heat procedures."
+          },
+          "translation": {
+            "en": "If an industry is not listed in subsection (a)(2), employers in that industry are not required to comply with subsection (e), High-heat procedures.",
+            "hi": "कोई उद्योग उपधारा (a)(2) की सूची में न हो तो उस उद्योग के नियोक्ताओं के लिए उपधारा (e), यानी तेज़ गर्मी की प्रक्रियाएँ, ज़रूरी नहीं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.dir.ca.gov/title8/3395.html",
+            "sha256": "6d9b3a5fcfd3ec407ff5ce3716804a369834938433cf1007f9080d3057890f59",
+            "readOn": "2026-12-24",
+            "file": "us-ca/3395.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ca-d-1",
+      "article": "8 CCR 3395(d)(1)",
+      "quote": {
+        "lang": "en",
+        "text": "Shade shall be present when the temperature exceeds 80 degrees Fahrenheit."
+      },
+      "translation": {
+        "en": "Shade shall be present when the temperature exceeds 80 degrees Fahrenheit.",
+        "hi": "तापमान 80 डिग्री फ़ारेनहाइट से ज़्यादा हो तो छाया मौजूद होनी चाहिए।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.dir.ca.gov/title8/3395.html",
+        "sha256": "6d9b3a5fcfd3ec407ff5ce3716804a369834938433cf1007f9080d3057890f59",
+        "readOn": "2026-12-24",
+        "file": "us-ca/3395.html"
+      },
+      "when": {
+        "measure": "air_c",
+        "op": "gt",
+        "value": 80,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "shade",
+        "strength": "required",
+        "text": {
+          "en": "shade must be present",
+          "hi": "छाया मौजूद होनी चाहिए"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Other ways of giving shade where a structure is infeasible, and other cooling as effective as shade outside agriculture.",
+          "hi": "जहाँ ढाँचा संभव न हो वहाँ छाया के दूसरे तरीके; खेती के बाहर छाया जितनी असरदार दूसरी ठंडक।"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Shade 'exceeds 80' and high heat 'equals or exceeds 95' use different comparisons.",
+    "Whatever the temperature: water, and a cool-down rest of at least 5 minutes when a worker needs it.",
+    "The page read does not print when this version began. 1 May 2015 is taken from an independent rule set (blackglobe) and only matters for days before 2015."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/us-ca-2015.json",
+    "lawyerReviewed": false
+  }
+}

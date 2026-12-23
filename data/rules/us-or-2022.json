@@ -1,0 +1,715 @@
+{
+  "id": "us-or-2022",
+  "law": "us-or",
+  "country": "US",
+  "name": {
+    "en": "Oregon",
+    "hi": "ओरेगन"
+  },
+  "instrument": "Oregon Administrative Rules 437-002-0156, Heat Illness Prevention",
+  "authority": "Oregon Occupational Safety and Health Division",
+  "kind": "binding",
+  "inForce": {
+    "from": "2022-06-15",
+    "to": null
+  },
+  "scope": {
+    "en": "Work indoors or outdoors where the heat index reaches 80 °F. Farm work has its own division of the rules.",
+    "hi": "अंदर या बाहर का वह काम जहाँ हीट इंडेक्स 80 °F तक पहुँचे। खेती के लिए नियमों का अलग भाग है।"
+  },
+  "covers": {
+    "sector": [
+      "construction",
+      "other"
+    ],
+    "reason": {
+      "en": "Farm work has its own rule in Oregon, which we have not encoded.",
+      "hi": "ओरेगन में खेती का अपना नियम है, जो यहाँ शामिल नहीं।"
+    }
+  },
+  "legalMeasure": {
+    "en": "Heat index in the work area, from temperature and humidity.",
+    "hi": "काम की जगह का हीट इंडेक्स, तापमान और नमी से।"
+  },
+  "clauses": [
+    {
+      "id": "or-t1-100",
+      "article": "OAR 437-002-0156(5)(e)(A), Table 1, page J-97",
+      "quote": {
+        "lang": "en",
+        "text": "100 or greater 15 minutes every hour"
+      },
+      "translation": {
+        "en": "100 or greater 15 minutes every hour",
+        "hi": "100 या ज़्यादा: हर घंटे 15 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 100,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 15,
+        "everyMinutes": 60,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "15 minutes' rest every hour",
+          "hi": "हर घंटे 15 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 1",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-t1-90",
+      "article": "OAR 437-002-0156(5)(e)(A), Table 1, page J-97",
+      "quote": {
+        "lang": "en",
+        "text": "90 or greater 10 minutes every two hours"
+      },
+      "translation": {
+        "en": "90 or greater 10 minutes every two hours",
+        "hi": "90 या ज़्यादा: हर दो घंटे में 10 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 90,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 10,
+        "everyMinutes": 120,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "10 minutes' rest every 2 hours",
+          "hi": "हर 2 घंटे में 10 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 1",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-t2-105",
+      "article": "OAR 437-002-0156(5)(e)(C), Table 2, page J-98",
+      "quote": {
+        "lang": "en",
+        "text": "105 or greater 40 minutes every hour"
+      },
+      "translation": {
+        "en": "105 or greater 40 minutes every hour",
+        "hi": "105 या ज़्यादा: हर घंटे 40 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 105,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 40,
+        "everyMinutes": 60,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "40 minutes' rest every hour",
+          "hi": "हर घंटे 40 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 2",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-t2-100",
+      "article": "OAR 437-002-0156(5)(e)(C), Table 2, page J-98",
+      "quote": {
+        "lang": "en",
+        "text": "100 or greater 30 minutes every hour"
+      },
+      "translation": {
+        "en": "100 or greater 30 minutes every hour",
+        "hi": "100 या ज़्यादा: हर घंटे 30 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 100,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 30,
+        "everyMinutes": 60,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "30 minutes' rest every hour",
+          "hi": "हर घंटे 30 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 2",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-t2-95",
+      "article": "OAR 437-002-0156(5)(e)(C), Table 2, page J-98",
+      "quote": {
+        "lang": "en",
+        "text": "95 or greater 20 minutes every hour"
+      },
+      "translation": {
+        "en": "95 or greater 20 minutes every hour",
+        "hi": "95 या ज़्यादा: हर घंटे 20 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 95,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 20,
+        "everyMinutes": 60,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "20 minutes' rest every hour",
+          "hi": "हर घंटे 20 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 2",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-t2-90",
+      "article": "OAR 437-002-0156(5)(e)(C), Table 2, page J-98",
+      "quote": {
+        "lang": "en",
+        "text": "90 or greater 10 minutes every two hours"
+      },
+      "translation": {
+        "en": "90 or greater 10 minutes every two hours",
+        "hi": "90 या ज़्यादा: हर दो घंटे में 10 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "measure": "heat_index_f",
+        "op": "gte",
+        "value": 90,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 10,
+        "everyMinutes": 120,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "10 minutes' rest every 2 hours",
+          "hi": "हर 2 घंटे में 10 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        },
+        {
+          "en": "Controls that keep exposure below a heat index of 90 °F.",
+          "hi": "ऐसे उपाय जो हीट इंडेक्स का सामना 90 °F से नीचे रखें।"
+        }
+      ],
+      "option": "Table 2",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-b",
+      "article": "OAR 437-002-0156(5)(e)(B), page J-98",
+      "quote": {
+        "lang": "en",
+        "text": "Implement a written heat illness prevention rest break schedule using the information found in section 3 of Appendix A: Mandatory Information for Heat Illness Prevention based on NIOSH recommendations."
+      },
+      "translation": {
+        "en": "Implement a written heat illness prevention rest break schedule using the information found in section 3 of Appendix A: Mandatory Information for Heat Illness Prevention based on NIOSH recommendations.",
+        "hi": "परिशिष्ट A की धारा 3 की जानकारी के आधार पर, जो NIOSH की सिफ़ारिशों से ली गई है, आराम का लिखित कार्यक्रम लागू करें।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": null,
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "text": {
+          "en": "rest by the NIOSH schedule in Appendix A",
+          "hi": "परिशिष्ट A के NIOSH कार्यक्रम से आराम"
+        }
+      },
+      "exceptions": [],
+      "option": "NIOSH schedule",
+      "support": [
+        {
+          "article": "OAR 437-002-0156(5)(e), page J-97",
+          "quote": {
+            "lang": "en",
+            "text": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below."
+          },
+          "translation": {
+            "en": "Develop and implement a written heat illness prevention rest break schedule that protects employees exposed to a heat index equal to or greater than 90 degrees Fahrenheit. Employers must choose and implement only one of the three options; choose either (A), (B), or (C) as described below.",
+            "hi": "90 डिग्री फ़ारेनहाइट या ज़्यादा हीट इंडेक्स झेलने वाले कर्मचारियों की रक्षा के लिए आराम का लिखित कार्यक्रम बनाएँ और लागू करें। नियोक्ता को तीन विकल्पों में से केवल एक चुनना है: नीचे बताए (A), (B) या (C)।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-3",
+      "article": "OAR 437-002-0156(3), page J-94",
+      "quote": {
+        "lang": "en",
+        "text": "Establish and maintain one or more shade areas that are immediately and readily available to exposed employees that are outdoors when the heat index in the work area equals or exceeds 80 degrees Fahrenheit."
+      },
+      "translation": {
+        "en": "Establish and maintain one or more shade areas that are immediately and readily available to exposed employees that are outdoors when the heat index in the work area equals or exceeds 80 degrees Fahrenheit.",
+        "hi": "काम की जगह पर हीट इंडेक्स 80 डिग्री फ़ारेनहाइट के बराबर या ज़्यादा हो तो बाहर काम करने वालों के लिए एक या ज़्यादा छायादार जगहें तुरंत मिलने लायक रखें।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "where": [
+                "outdoor-sun"
+              ]
+            }
+          },
+          {
+            "any": [
+              {
+                "setting": {
+                  "work": [
+                    "moderate",
+                    "heavy",
+                    "very-heavy"
+                  ]
+                }
+              },
+              {
+                "measure": "heat_index_f",
+                "op": "gte",
+                "value": 90,
+                "unit": "F",
+                "averaging": "instant"
+              }
+            ]
+          },
+          {
+            "measure": "heat_index_f",
+            "op": "gte",
+            "value": 80,
+            "unit": "F",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "shade",
+        "strength": "required",
+        "text": {
+          "en": "shade must be ready to use",
+          "hi": "छाया इस्तेमाल के लिए तैयार होनी चाहिए"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        }
+      ],
+      "support": [
+        {
+          "article": "OAR 437-002-0156(1), page J-93",
+          "quote": {
+            "lang": "en",
+            "text": "This standard applies whenever an employee performs work activities, whether in indoor or outdoor environments, where the heat index (apparent temperature) equals or exceeds 80 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "This standard applies whenever an employee performs work activities, whether in indoor or outdoor environments, where the heat index (apparent temperature) equals or exceeds 80 degrees Fahrenheit.",
+            "hi": "यह मानक तब लागू है जब कोई कर्मचारी अंदर या बाहर ऐसी जगह काम करे जहाँ हीट इंडेक्स (महसूस होने वाला तापमान) 80 डिग्री फ़ारेनहाइट के बराबर या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        },
+        {
+          "article": "OAR 437-002-0156(1)(b)(A), page J-93",
+          "quote": {
+            "lang": "en",
+            "text": "are exempt from the requirements of sections (3) through (10) only when the heat index is less than 90 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "are exempt from the requirements of sections (3) through (10) only when the heat index is less than 90 degrees Fahrenheit.",
+            "hi": "धारा (3) से (10) की शर्तों से छूट तभी है जब हीट इंडेक्स 90 डिग्री फ़ारेनहाइट से कम हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-4",
+      "article": "OAR 437-002-0156(4), page J-95",
+      "quote": {
+        "lang": "en",
+        "text": "Ensure that a sufficient supply of drinking water is immediately and readily available to exposed employees at all times, at no cost, when the heat index in the work area equals or exceeds 80 degrees Fahrenheit."
+      },
+      "translation": {
+        "en": "Ensure that a sufficient supply of drinking water is immediately and readily available to exposed employees at all times, at no cost, when the heat index in the work area equals or exceeds 80 degrees Fahrenheit.",
+        "hi": "काम की जगह पर हीट इंडेक्स 80 डिग्री फ़ारेनहाइट के बराबर या ज़्यादा हो तो कर्मचारियों को हर समय, बिना पैसे लिए, पीने का पर्याप्त पानी तुरंत मिलना चाहिए।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+        "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+        "readOn": "2026-12-24",
+        "file": "us-or/div2J.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "setting": {
+                  "work": [
+                    "moderate",
+                    "heavy",
+                    "very-heavy"
+                  ]
+                }
+              },
+              {
+                "measure": "heat_index_f",
+                "op": "gte",
+                "value": 90,
+                "unit": "F",
+                "averaging": "instant"
+              }
+            ]
+          },
+          {
+            "measure": "heat_index_f",
+            "op": "gte",
+            "value": 80,
+            "unit": "F",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "water",
+        "strength": "required",
+        "text": {
+          "en": "enough cool drinking water, free of charge",
+          "hi": "पर्याप्त ठंडा पीने का पानी, बिना पैसे लिए"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Exposure of 15 minutes or less in an hour, heat made by the work process, and emergency operations.",
+          "hi": "एक घंटे में 15 मिनट या उससे कम सामना, काम की प्रक्रिया से निकली गर्मी, और आपात काम।"
+        }
+      ],
+      "support": [
+        {
+          "article": "OAR 437-002-0156(1), page J-93",
+          "quote": {
+            "lang": "en",
+            "text": "This standard applies whenever an employee performs work activities, whether in indoor or outdoor environments, where the heat index (apparent temperature) equals or exceeds 80 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "This standard applies whenever an employee performs work activities, whether in indoor or outdoor environments, where the heat index (apparent temperature) equals or exceeds 80 degrees Fahrenheit.",
+            "hi": "यह मानक तब लागू है जब कोई कर्मचारी अंदर या बाहर ऐसी जगह काम करे जहाँ हीट इंडेक्स (महसूस होने वाला तापमान) 80 डिग्री फ़ारेनहाइट के बराबर या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        },
+        {
+          "article": "OAR 437-002-0156(1)(b)(A), page J-93",
+          "quote": {
+            "lang": "en",
+            "text": "are exempt from the requirements of sections (3) through (10) only when the heat index is less than 90 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "are exempt from the requirements of sections (3) through (10) only when the heat index is less than 90 degrees Fahrenheit.",
+            "hi": "धारा (3) से (10) की शर्तों से छूट तभी है जब हीट इंडेक्स 90 डिग्री फ़ारेनहाइट से कम हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://osha.oregon.gov/OSHARules/div2/div2J.pdf",
+            "sha256": "221767dec3a3d69ef17e20866b6a2589848d19da23c3ccd8ad5dfd34947d9c84",
+            "readOn": "2026-12-24",
+            "file": "us-or/div2J.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "From a heat index of 90 °F the employer must pick one of three rest plans. Table 1 is the least the first plan may give; clothing, humidity and hard work must be added on top.",
+    "The answer for an hour takes the plan that asks for least among those evaluated, because that is all the rule certainly asks. The NIOSH plan needs cloud cover and is not evaluated.",
+    "Rest and light work are exempt below 90 °F."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/us-or-2022.json",
+    "lawyerReviewed": false
+  }
+}

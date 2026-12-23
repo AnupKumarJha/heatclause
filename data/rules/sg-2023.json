@@ -1,0 +1,262 @@
+{
+  "id": "sg-2023",
+  "law": "sg",
+  "country": "SG",
+  "name": {
+    "en": "Singapore",
+    "hi": "सिंगापुर"
+  },
+  "instrument": "Enhanced measures to reduce heat stress for outdoor workers, 24 October 2023",
+  "authority": "Ministry of Manpower",
+  "kind": "regulator",
+  "inForce": {
+    "from": "2023-10-24",
+    "to": "2024-09-05"
+  },
+  "scope": {
+    "en": "Outdoor work, meaning work mostly in the open without permanent shade.",
+    "hi": "बाहर का काम, यानी ज़्यादातर खुले में, बिना स्थायी छाया के।"
+  },
+  "covers": {
+    "where": [
+      "outdoor-sun"
+    ],
+    "reason": {
+      "en": "These measures are for outdoor work.",
+      "hi": "ये उपाय बाहर के काम के लिए हैं।"
+    }
+  },
+  "legalMeasure": {
+    "en": "WBGT read every hour. Large construction sites, shipyards and the process industry need a meter on site; others may use the myENV app.",
+    "hi": "हर घंटे पढ़ा गया WBGT। बड़े निर्माण स्थल, शिपयार्ड और प्रोसेस उद्योग को मौके पर मीटर चाहिए; बाकी myENV ऐप देख सकते हैं।"
+  },
+  "clauses": [
+    {
+      "id": "sg-2023-10",
+      "article": "MOM press release, 24 October 2023, paragraph 4",
+      "quote": {
+        "lang": "en",
+        "text": "is 32 or higher, a minimum rest break of 10 minutes hourly under shade has to be provided to workers carrying out heavy physical activities."
+      },
+      "translation": {
+        "en": "is 32 or higher, a minimum rest break of 10 minutes hourly under shade has to be provided to workers carrying out heavy physical activities.",
+        "hi": "WBGT 32 या उससे ज़्यादा हो तो भारी शारीरिक काम करने वालों को छाया में हर घंटे कम से कम 10 मिनट का आराम देना होगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.mom.gov.sg/newsroom/press-releases/2023/1024-enhanced-measures-to-reduce-heat-stress-for-outdoor-workers",
+        "sha256": "ee10f03e2e0d467df97110fdf3e48c18ebd2d683e2dfaa9e5c8feea745185e6e",
+        "readOn": "2026-12-24",
+        "file": "sg/mom-press-2023-10-24.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "work": [
+                "heavy",
+                "very-heavy"
+              ]
+            }
+          },
+          {
+            "measure": "wbgt_c",
+            "op": "gte",
+            "value": 32,
+            "unit": "C",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 10,
+        "everyMinutes": 60,
+        "paid": true,
+        "mayBeSplit": false,
+        "mayBeCombined": false,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "10 minutes' rest every hour",
+          "hi": "हर घंटे 10 मिनट आराम"
+        }
+      },
+      "exceptions": [],
+      "support": [
+        {
+          "article": "MOM FAQ, splitting the break",
+          "quote": {
+            "lang": "en",
+            "text": "No, the rest duration should be continuous and not broken into shorter durations."
+          },
+          "translation": {
+            "en": "No, the rest duration should be continuous and not broken into shorter durations.",
+            "hi": "नहीं, आराम लगातार होना चाहिए, उसे छोटे टुकड़ों में नहीं बाँटना चाहिए।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mom.gov.sg/faqs-on-heat-stress-measures-for-outdoor-work",
+            "sha256": "1e5c3f5efccf421e12b7407da947c2a421112e1b032ad941b5d5570580725bd4",
+            "readOn": "2026-12-24",
+            "file": "sg/mom-faq.html"
+          }
+        },
+        {
+          "article": "MOM FAQ, 100 minutes of work then 20 of rest",
+          "quote": {
+            "lang": "en",
+            "text": "No, the hourly rest break should be adhered to."
+          },
+          "translation": {
+            "en": "No, the hourly rest break should be adhered to.",
+            "hi": "नहीं, हर घंटे के आराम का पालन होना चाहिए।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mom.gov.sg/faqs-on-heat-stress-measures-for-outdoor-work",
+            "sha256": "1e5c3f5efccf421e12b7407da947c2a421112e1b032ad941b5d5570580725bd4",
+            "readOn": "2026-12-24",
+            "file": "sg/mom-faq.html"
+          }
+        },
+        {
+          "article": "MOM FAQ, a scheduled 15-minute tea break",
+          "quote": {
+            "lang": "en",
+            "text": "No, if workers are already given tea break for a particular hour of work, you do not need to provide additional paid rest break to mitigate heat stress."
+          },
+          "translation": {
+            "en": "No, if workers are already given tea break for a particular hour of work, you do not need to provide additional paid rest break to mitigate heat stress.",
+            "hi": "नहीं, अगर काम के उस घंटे में चाय का विराम पहले से दिया जा रहा है तो गर्मी के लिए अलग से भुगतान वाला आराम देना ज़रूरी नहीं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mom.gov.sg/faqs-on-heat-stress-measures-for-outdoor-work",
+            "sha256": "1e5c3f5efccf421e12b7407da947c2a421112e1b032ad941b5d5570580725bd4",
+            "readOn": "2026-12-24",
+            "file": "sg/mom-faq.html"
+          }
+        },
+        {
+          "article": "MOM FAQ, whether the breaks are paid",
+          "quote": {
+            "lang": "en",
+            "text": "Yes, the rest breaks should be considered paid working hours as workers may continue to take direction from employers during this period."
+          },
+          "translation": {
+            "en": "Yes, the rest breaks should be considered paid working hours as workers may continue to take direction from employers during this period.",
+            "hi": "हाँ, आराम के इन विरामों को भुगतान वाला काम का समय माना जाए, क्योंकि इस दौरान भी कामगार नियोक्ता के निर्देश में रह सकते हैं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mom.gov.sg/faqs-on-heat-stress-measures-for-outdoor-work",
+            "sha256": "1e5c3f5efccf421e12b7407da947c2a421112e1b032ad941b5d5570580725bd4",
+            "readOn": "2026-12-24",
+            "file": "sg/mom-faq.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg-2023-15",
+      "article": "MOM press release, 24 October 2023, \"Rest\", above the table (the table gives 15 minutes an hour for heavy work at WBGT 33 or more)",
+      "quote": {
+        "lang": "en",
+        "text": "It is recommended to provide longer rest periods as the WBGT increases"
+      },
+      "translation": {
+        "en": "It is recommended to provide longer rest periods as the WBGT increases",
+        "hi": "WBGT बढ़ने पर आराम का समय और लंबा रखने की सलाह दी जाती है।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.mom.gov.sg/newsroom/press-releases/2023/1024-enhanced-measures-to-reduce-heat-stress-for-outdoor-workers",
+        "sha256": "ee10f03e2e0d467df97110fdf3e48c18ebd2d683e2dfaa9e5c8feea745185e6e",
+        "readOn": "2026-12-24",
+        "file": "sg/mom-press-2023-10-24.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "work": [
+                "heavy",
+                "very-heavy"
+              ]
+            }
+          },
+          {
+            "measure": "wbgt_c",
+            "op": "gte",
+            "value": 33,
+            "unit": "C",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "recommended",
+        "minutes": 15,
+        "everyMinutes": 60,
+        "paid": true,
+        "mayBeSplit": false,
+        "mayBeCombined": false,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "15 minutes' rest every hour (recommended)",
+          "hi": "हर घंटे 15 मिनट आराम (सलाह)"
+        }
+      },
+      "exceptions": []
+    },
+    {
+      "id": "sg-2023-drink",
+      "article": "MOM press release, 24 October 2023, \"Drink\"",
+      "quote": {
+        "lang": "en",
+        "text": "Rehydrate at least hourly, and drink a recommended intake of 300ml per hour or more depending on the rate of water loss based on work intensity."
+      },
+      "translation": {
+        "en": "Rehydrate at least hourly, and drink a recommended intake of 300ml per hour or more depending on the rate of water loss based on work intensity.",
+        "hi": "कम से कम हर घंटे पानी पिएँ; काम की मेहनत के हिसाब से हर घंटे 300 मिलीलीटर या ज़्यादा पीने की सलाह है।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.mom.gov.sg/newsroom/press-releases/2023/1024-enhanced-measures-to-reduce-heat-stress-for-outdoor-workers",
+        "sha256": "ee10f03e2e0d467df97110fdf3e48c18ebd2d683e2dfaa9e5c8feea745185e6e",
+        "readOn": "2026-12-24",
+        "file": "sg/mom-press-2023-10-24.html"
+      },
+      "when": {
+        "setting": {
+          "where": [
+            "outdoor-sun"
+          ]
+        }
+      },
+      "duty": {
+        "kind": "water",
+        "strength": "required",
+        "everyMinutes": 60,
+        "text": {
+          "en": "water at least every hour",
+          "hi": "कम से कम हर घंटे पानी"
+        }
+      },
+      "exceptions": []
+    }
+  ],
+  "notes": [
+    "The figures are set by the ministry and enforced through the general duty in the Workplace Safety and Health Act. They are not written in the Act itself.",
+    "The ministry's four published answers about breaks: a break may not be split; 20 minutes after 100 minutes of work does not do; a tea break in that hour counts; the breaks are paid time.",
+    "In this release hourly drinking has no WBGT value, so it applies at every hour of outdoor work. The value of 31 °C came in September 2024.",
+    "The table also recommends rest for light work: 5 to 10 minutes from 32 °C and 10 minutes from 33 °C."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/sg-2023.json",
+    "lawyerReviewed": false
+  }
+}

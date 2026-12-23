@@ -1,0 +1,90 @@
+{
+  "id": "in-2026",
+  "law": "in",
+  "country": "IN",
+  "name": {
+    "en": "India",
+    "hi": "भारत"
+  },
+  "instrument": "Occupational Safety, Health and Working Conditions (Central) Rules, 2026, G.S.R. 345(E)",
+  "authority": "Government of India, Ministry of Labour and Employment",
+  "kind": "binding",
+  "inForce": {
+    "from": "2026-05-08",
+    "to": null
+  },
+  "scope": {
+    "en": "Building and construction work where the central government is the authority. States make their own rules, which we have not read.",
+    "hi": "भवन और निर्माण का वह काम जहाँ केंद्र सरकार प्राधिकारी है। राज्य अपने नियम बनाते हैं, जो हमने नहीं पढ़े।"
+  },
+  "legalMeasure": {
+    "en": "Nothing is measured: the rule names no temperature and no index.",
+    "hi": "कुछ नापना तय नहीं: नियम में न कोई तापमान है, न कोई सूचकांक।"
+  },
+  "clauses": [
+    {
+      "id": "in-31-vii",
+      "article": "Occupational Safety, Health and Working Conditions (Central) Rules, 2026, rule 31(vii), gazette page 163",
+      "quote": {
+        "lang": "en",
+        "text": "where part of the risk arises from the metabolic heat produced during work or from direct exposure to sunlight and high outdoor air temperatures, and when other methods of eliminating the risk are impracticable, a work-rest cycle for exposed employees, preferably in a shaded, cooler resting space shall be provided to allow the employee to recover"
+      },
+      "translation": {
+        "en": "where part of the risk arises from the metabolic heat produced during work or from direct exposure to sunlight and high outdoor air temperatures, and when other methods of eliminating the risk are impracticable, a work-rest cycle for exposed employees, preferably in a shaded, cooler resting space shall be provided to allow the employee to recover",
+        "hi": "जहाँ जोखिम का कुछ हिस्सा काम से शरीर में बनने वाली गर्मी से, या सीधी धूप और बाहर के ऊँचे तापमान से आता हो, और जोखिम हटाने के दूसरे तरीके व्यावहारिक न हों, वहाँ ऐसे कर्मचारियों के लिए काम और आराम का चक्र रखा जाएगा, हो सके तो छायादार और ठंडी जगह में, ताकि कर्मचारी सँभल सके।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Occupational_Safety_Rules,%202026.pdf",
+        "sha256": "708fc0fb3f70c9037ee38b756c0c1b80c73a486b7d55c5f6543894c04bcbf77f",
+        "readOn": "2026-12-24",
+        "file": "in/osh-central-rules-2026.pdf"
+      },
+      "when": null,
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "text": {
+          "en": "provide a work-rest cycle; no temperature and no minutes are given",
+          "hi": "काम और आराम का चक्र रखना; न तापमान दिया है, न मिनट"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Applies when other ways of removing the risk are impracticable.",
+          "hi": "तब लागू जब जोखिम हटाने के दूसरे तरीके व्यावहारिक न हों।"
+        }
+      ],
+      "support": [
+        {
+          "article": "Occupational Safety, Health and Working Conditions (Central) Rules, 2026, rule 31(iv), gazette page 162",
+          "quote": {
+            "lang": "en",
+            "text": "whenever heat stress, cold or wet conditions are such that they can lead to impairment of health or extreme discomfort, preventive measures are taken, such as-"
+          },
+          "translation": {
+            "en": "whenever heat stress, cold or wet conditions are such that they can lead to impairment of health or extreme discomfort, preventive measures are taken, such as-",
+            "hi": "जब भी गर्मी, ठंड या नमी की स्थिति ऐसी हो कि सेहत बिगड़ सकती हो या बहुत तकलीफ़ हो सकती हो, तो बचाव के उपाय किए जाएँगे, जैसे",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Occupational_Safety_Rules,%202026.pdf",
+            "sha256": "708fc0fb3f70c9037ee38b756c0c1b80c73a486b7d55c5f6543894c04bcbf77f",
+            "readOn": "2026-12-24",
+            "file": "in/osh-central-rules-2026.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Rule 31(vii) asks for a work-rest cycle but gives no temperature, no index and no minutes, so there is nothing to evaluate hour by hour.",
+    "Rule 31(iv) asks for preventive measures whenever heat stress can harm health, also without a number.",
+    "Read at PRS Legislative Research, which hosts a copy of the gazette."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/in-2026.json",
+    "lawyerReviewed": false
+  }
+}

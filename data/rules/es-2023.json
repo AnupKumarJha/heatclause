@@ -1,0 +1,79 @@
+{
+  "id": "es-2023",
+  "law": "es",
+  "country": "ES",
+  "name": {
+    "en": "Spain",
+    "hi": "स्पेन"
+  },
+  "instrument": "Real Decreto 486/1997, disposición adicional única (added by Real Decreto-ley 4/2023)",
+  "authority": "Government of Spain",
+  "kind": "binding",
+  "inForce": {
+    "from": "2023-05-13",
+    "to": null
+  },
+  "scope": {
+    "en": "Open-air work, and workplaces that cannot be closed because of what is done there.",
+    "hi": "खुले में काम, और ऐसे कार्यस्थल जिन्हें काम की वजह से बंद नहीं किया जा सकता।"
+  },
+  "covers": {
+    "where": [
+      "outdoor-sun"
+    ],
+    "reason": {
+      "en": "This provision is for open-air work.",
+      "hi": "यह प्रावधान खुले के काम के लिए है।"
+    }
+  },
+  "legalMeasure": {
+    "en": "The official weather warning level, from the state agency AEMET or a regional service. No temperature.",
+    "hi": "सरकारी मौसम चेतावनी का स्तर, AEMET या क्षेत्रीय सेवा से। कोई तापमान नहीं।"
+  },
+  "clauses": [
+    {
+      "id": "es-da-3",
+      "article": "Real Decreto 486/1997, disposición adicional única, 3",
+      "quote": {
+        "lang": "es",
+        "text": "En el supuesto en el que se emita por la Agencia Estatal de Meteorología o, en su caso, el órgano autonómico correspondiente en el caso de las comunidades autónomas que cuenten con dicho servicio, un aviso de fenómenos meteorológicos adversos de nivel naranja o rojo, y las medidas preventivas anteriores no garanticen la protección de las personas trabajadoras, resultará obligatoria la adaptación de las condiciones de trabajo, incluida la reducción o modificación de las horas de desarrollo de la jornada prevista."
+      },
+      "translation": {
+        "en": "If the State Meteorological Agency, or the regional body where one exists, issues an orange or red warning of adverse weather, and the preventive measures above do not guarantee the protection of the workers, it shall be obligatory to adapt the working conditions, including reducing or changing the hours of the planned working day.",
+        "hi": "अगर राज्य मौसम एजेंसी, या जहाँ क्षेत्रीय निकाय हो वहाँ वह, खराब मौसम की नारंगी या लाल चेतावनी जारी करे और ऊपर के बचाव के उपाय कामगारों की सुरक्षा पक्की न करें, तो काम की शर्तें बदलना अनिवार्य होगा, जिसमें तय कामकाजी दिन के घंटे घटाना या बदलना शामिल है।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1997-8669",
+        "sha256": "bdd2ac9f82265bdd9c528b676f756028f4c42e5f37b934550d845a4a1bb8c9e9",
+        "readOn": "2026-12-24",
+        "file": "es-api/rd486.xml"
+      },
+      "when": {
+        "given": "official_warning",
+        "in": [
+          "orange",
+          "red"
+        ]
+      },
+      "duty": {
+        "kind": "adapt",
+        "strength": "required",
+        "text": {
+          "en": "adapt the work, with shorter or changed hours, where other measures do not protect workers",
+          "hi": "जहाँ दूसरे उपाय कामगारों को न बचाएँ, वहाँ काम बदलना, घंटे घटाना या बदलना"
+        }
+      },
+      "exceptions": []
+    }
+  ],
+  "notes": [
+    "Two conditions must hold: an orange or red warning, and other measures that do not guarantee protection. Only the first can be checked here.",
+    "Paragraph 2 also requires certain tasks to be barred in the worst hours where protection cannot be guaranteed otherwise. It gives no number."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/es-2023.json",
+    "lawyerReviewed": false
+  }
+}

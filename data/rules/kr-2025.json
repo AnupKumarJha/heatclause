@@ -1,0 +1,189 @@
+{
+  "id": "kr-2025",
+  "law": "kr",
+  "country": "KR",
+  "name": {
+    "en": "South Korea",
+    "hi": "दक्षिण कोरिया"
+  },
+  "instrument": "산업안전보건기준에 관한 규칙 (Rules on Occupational Safety and Health Standards), Articles 559, 560 and 562",
+  "authority": "Ministry of Employment and Labor",
+  "kind": "binding",
+  "inForce": {
+    "from": "2025-07-17",
+    "to": null
+  },
+  "scope": {
+    "en": "Prolonged work at a workplace, indoors or outdoors, where the apparent temperature reaches 31 °C. The rule does not say how long 'prolonged' is.",
+    "hi": "अंदर या बाहर का वह लंबा काम जहाँ महसूस होने वाला तापमान 31 °C तक पहुँचे। नियम यह नहीं बताता कि 'लंबा' कितना है।"
+  },
+  "legalMeasure": {
+    "en": "Apparent temperature measured 1.2 to 1.5 metres above the floor. For outdoor work that moves about, the weather agency's published figure may be used (Annex 13-2).",
+    "hi": "फ़र्श से 1.2 से 1.5 मीटर ऊपर महसूस होने वाला तापमान। जगह बदलते बाहरी काम में मौसम एजेंसी का प्रकाशित आँकड़ा भी चलेगा (परिशिष्ट 13-2)।"
+  },
+  "clauses": [
+    {
+      "id": "kr-560-3",
+      "article": "산업안전보건기준에 관한 규칙, Article 560(3)",
+      "quote": {
+        "lang": "ko",
+        "text": "체감온도 33도 이상인 작업장소에서 폭염작업을 하는 경우에는 매 2시간 이내에 20분 이상의 휴식을 주어야 한다."
+      },
+      "translation": {
+        "en": "Where workers do heat-wave work at a workplace whose apparent temperature is 33 degrees or more, a rest of at least 20 minutes shall be given within every 2 hours.",
+        "hi": "जिस कार्यस्थल पर महसूस होने वाला तापमान 33 डिग्री या ज़्यादा हो और वहाँ लू में काम हो रहा हो, वहाँ हर 2 घंटे के भीतर कम से कम 20 मिनट का आराम देना होगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제560조",
+        "sha256": "2f834cb31fc12e16265167f822001362fbc6efce913844197058daefff0994fd",
+        "readOn": "2026-12-24",
+        "file": "kr/full.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "longWork": true
+            }
+          },
+          {
+            "measure": "kma_apparent_c",
+            "op": "gte",
+            "value": 33,
+            "unit": "C",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 20,
+        "everyMinutes": 120,
+        "text": {
+          "en": "20 minutes' rest within every 2 hours",
+          "hi": "हर 2 घंटे के भीतर 20 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Where rest is very hard to give because of the work, and personal cooling is supplied and used instead.",
+          "hi": "जहाँ काम की प्रकृति से आराम देना बहुत कठिन हो और उसकी जगह निजी ठंडक का सामान दिया और इस्तेमाल किया गया हो।"
+        }
+      ],
+      "support": [
+        {
+          "article": "산업안전보건기준에 관한 규칙, Article 559(4)",
+          "quote": {
+            "lang": "ko",
+            "text": "31도 이상이 되는 작업장소에서의 장시간 작업을 말한다."
+          },
+          "translation": {
+            "en": "[\"Heat-wave work\"] means prolonged work at a workplace where [the apparent temperature] is 31 degrees or more.",
+            "hi": "[\"लू में काम\"] का मतलब है ऐसे कार्यस्थल पर लंबे समय का काम जहाँ [महसूस होने वाला तापमान] 31 डिग्री या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제559조",
+            "sha256": "2f834cb31fc12e16265167f822001362fbc6efce913844197058daefff0994fd",
+            "readOn": "2026-12-24",
+            "file": "kr/full.html"
+          }
+        },
+        {
+          "article": "산업안전보건기준에 관한 규칙, Article 560(3), proviso",
+          "quote": {
+            "lang": "ko",
+            "text": "다만, 작업의 성질상 휴식을 부여하기 매우 곤란하여 개인용 냉방 또는 통풍장치를 지급ㆍ가동하거나 개인용 보냉장구를 지급ㆍ착용하게 하는 등으로 근로자의 체온 상승을 줄일 수 있는 조치를 한 경우에는 그렇지 않다."
+          },
+          "translation": {
+            "en": "This does not apply where, because rest is very hard to give owing to the nature of the work, measures that limit the rise in body temperature have been taken, such as supplying and running personal cooling or ventilation devices or having workers wear personal cooling gear.",
+            "hi": "काम की प्रकृति के कारण आराम देना बहुत कठिन हो और निजी ठंडक या हवा के उपकरण देकर चलाए गए हों, या शरीर ठंडा रखने का निजी सामान पहनाया गया हो, जिससे शरीर का तापमान बढ़ना घटे, तो यह लागू नहीं होता।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제560조",
+            "sha256": "2f834cb31fc12e16265167f822001362fbc6efce913844197058daefff0994fd",
+            "readOn": "2026-12-24",
+            "file": "kr/full.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kr-560-2",
+      "article": "산업안전보건기준에 관한 규칙, Article 560(2)",
+      "quote": {
+        "lang": "ko",
+        "text": "사업주는 근로자가 폭염작업을 하는 경우에는 다음 각 호의 어느 하나 이상에 해당하는 조치를 해야 한다."
+      },
+      "translation": {
+        "en": "Where workers do heat-wave work, the employer shall take one or more of the following measures. [1. cooling or ventilation; 2. changing the hours or otherwise cutting exposure; 3. suitable rest]",
+        "hi": "कामगार लू में काम करें तो नियोक्ता नीचे दिए उपायों में से एक या ज़्यादा करेगा। [1. ठंडक या हवा का इंतज़ाम; 2. काम का समय बदलना या गर्मी से सामना घटाना; 3. उचित आराम]",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제560조",
+        "sha256": "2f834cb31fc12e16265167f822001362fbc6efce913844197058daefff0994fd",
+        "readOn": "2026-12-24",
+        "file": "kr/full.html"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "longWork": true
+            }
+          },
+          {
+            "measure": "kma_apparent_c",
+            "op": "gte",
+            "value": 31,
+            "unit": "C",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "one-of",
+        "strength": "required",
+        "text": {
+          "en": "cooling, changed hours or rest (at least one)",
+          "hi": "ठंडक, बदला हुआ समय या आराम (कम से कम एक)"
+        }
+      },
+      "exceptions": [],
+      "support": [
+        {
+          "article": "산업안전보건기준에 관한 규칙, Article 559(4)",
+          "quote": {
+            "lang": "ko",
+            "text": "31도 이상이 되는 작업장소에서의 장시간 작업을 말한다."
+          },
+          "translation": {
+            "en": "[\"Heat-wave work\"] means prolonged work at a workplace where [the apparent temperature] is 31 degrees or more.",
+            "hi": "[\"लू में काम\"] का मतलब है ऐसे कार्यस्थल पर लंबे समय का काम जहाँ [महसूस होने वाला तापमान] 31 डिग्री या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제559조",
+            "sha256": "2f834cb31fc12e16265167f822001362fbc6efce913844197058daefff0994fd",
+            "readOn": "2026-12-24",
+            "file": "kr/full.html"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Articles 560(2) and 560(3) were inserted on 17 July 2025.",
+    "If cooling or changed hours leave the work at 31 °C or more, suitable rest must be given (Article 560(2), second sentence).",
+    "The summer formula of the Korean weather agency is used. The agency publishes this measure for May to September."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/kr-2025.json",
+    "lawyerReviewed": false
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": "cn-2012",
+  "law": "cn",
+  "country": "CN",
+  "name": {
+    "en": "China",
+    "hi": "चीन"
+  },
+  "instrument": "Administrative Measures on Heatstroke Prevention and Cooling, 安监总安健〔2012〕89号",
+  "authority": "State Administration of Work Safety; Ministry of Health; Ministry of Human Resources and Social Security; All-China Federation of Trade Unions",
+  "kind": "binding",
+  "inForce": {
+    "from": "2012-06-29",
+    "to": null
+  },
+  "scope": {
+    "en": "Open-air work in hot weather for any employer.",
+    "hi": "गर्म मौसम में किसी भी नियोक्ता का खुले में होने वाला काम।"
+  },
+  "covers": {
+    "where": [
+      "outdoor-sun"
+    ],
+    "reason": {
+      "en": "Only open-air work is covered by this article.",
+      "hi": "यह अनुच्छेद केवल खुले में होने वाले काम पर है।"
+    }
+  },
+  "legalMeasure": {
+    "en": "The day's highest temperature as forecast that day by a weather station of prefecture level or above. Not a reading on site.",
+    "hi": "उस दिन ज़िला स्तर या उससे ऊपर के मौसम केंद्र का पूर्वानुमानित अधिकतम तापमान। मौके की रीडिंग नहीं।"
+  },
+  "clauses": [
+    {
+      "id": "cn-8-1",
+      "article": "安监总安健〔2012〕89号, Article 8(1)1",
+      "quote": {
+        "lang": "zh",
+        "text": "日最高气温达到40℃以上，应当停止当日室外露天作业"
+      },
+      "translation": {
+        "en": "Where the daily maximum temperature reaches 40 °C or more, outdoor open-air work shall stop for that day.",
+        "hi": "दिन का अधिकतम तापमान 40 °C या उससे ज़्यादा हो तो उस दिन खुले में होने वाला काम रोकना होगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+        "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+        "readOn": "2026-12-24",
+        "file": "cn/tid-hk.pdf"
+      },
+      "when": {
+        "measure": "day_max_air_c",
+        "op": "gte",
+        "value": 40,
+        "unit": "C",
+        "averaging": "day-max",
+        "proxy": "The day's official forecast maximum"
+      },
+      "duty": {
+        "kind": "stop",
+        "strength": "required",
+        "text": {
+          "en": "stop open-air work for the day",
+          "hi": "उस दिन खुले का काम रोकना"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Emergencies: safety of life and property, or the public interest.",
+          "hi": "आपात काम: जान-माल की सुरक्षा या जनहित।"
+        }
+      ],
+      "support": [
+        {
+          "article": "安监总安健〔2012〕89号, Article 8(1)",
+          "quote": {
+            "lang": "zh",
+            "text": "用人单位应当根据地市级以上气象主管部门所属气象台当日发布的预报气温，调整作业时间，但因人身财产安全和公众利益需要紧急处理的除外"
+          },
+          "translation": {
+            "en": "The employer shall adjust working time according to the forecast temperature issued that day by a weather station of prefecture level or above, except for emergencies involving safety of life or property or the public interest.",
+            "hi": "नियोक्ता उस दिन ज़िला स्तर या उससे ऊपर के मौसम केंद्र के जारी पूर्वानुमान तापमान के अनुसार काम का समय बदलेगा; जान-माल की सुरक्षा और जनहित के आपात काम इसका अपवाद हैं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        },
+        {
+          "article": "安监总安健〔2012〕89号, Article 24",
+          "quote": {
+            "lang": "zh",
+            "text": "本办法所称“以上”摄氏度（℃）含本数，“以下”摄氏度（℃）不含本数。"
+          },
+          "translation": {
+            "en": "In these Measures, \"以上\" a temperature includes that number and \"以下\" a temperature does not.",
+            "hi": "इन नियमों में \"以上\" में वह संख्या शामिल है और \"以下\" में वह संख्या शामिल नहीं है।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-8-2",
+      "article": "安监总安健〔2012〕89号, Article 8(1)2",
+      "quote": {
+        "lang": "zh",
+        "text": "日最高气温达到37℃以上、40℃以下时，用人单位全天安排劳动者室外露天作业时间累计不得超过6小时，连续作业时间不得超过国家规定，且在气温最高时段3小时内不得安排室外露天作业"
+      },
+      "translation": {
+        "en": "Where the daily maximum is 37 °C or more but below 40 °C, outdoor open-air work shall not total more than 6 hours in the day, continuous work shall not exceed the national limit, and no outdoor open-air work shall be arranged in the 3 hours of highest temperature.",
+        "hi": "दिन का अधिकतम तापमान 37 °C या ज़्यादा पर 40 °C से कम हो तो खुले में काम पूरे दिन में कुल 6 घंटे से ज़्यादा नहीं होगा, लगातार काम राष्ट्रीय सीमा से ज़्यादा नहीं होगा, और सबसे गर्म 3 घंटों में खुले में काम नहीं कराया जाएगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+        "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+        "readOn": "2026-12-24",
+        "file": "cn/tid-hk.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "measure": "day_max_air_c",
+            "op": "gte",
+            "value": 37,
+            "unit": "C",
+            "averaging": "day-max",
+            "proxy": "The day's official forecast maximum"
+          },
+          {
+            "measure": "day_max_air_c",
+            "op": "lt",
+            "value": 40,
+            "unit": "C",
+            "averaging": "day-max",
+            "proxy": "The day's official forecast maximum"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "limit-hours",
+        "strength": "required",
+        "maxHours": 6,
+        "notInHottestHours": 3,
+        "text": {
+          "en": "no more than 6 hours of open-air work, and none in the hottest 3 hours",
+          "hi": "खुले में 6 घंटे से ज़्यादा काम नहीं, और सबसे गर्म 3 घंटों में बिल्कुल नहीं"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Emergencies: safety of life and property, or the public interest.",
+          "hi": "आपात काम: जान-माल की सुरक्षा या जनहित।"
+        }
+      ],
+      "support": [
+        {
+          "article": "安监总安健〔2012〕89号, Article 8(1)",
+          "quote": {
+            "lang": "zh",
+            "text": "用人单位应当根据地市级以上气象主管部门所属气象台当日发布的预报气温，调整作业时间，但因人身财产安全和公众利益需要紧急处理的除外"
+          },
+          "translation": {
+            "en": "The employer shall adjust working time according to the forecast temperature issued that day by a weather station of prefecture level or above, except for emergencies involving safety of life or property or the public interest.",
+            "hi": "नियोक्ता उस दिन ज़िला स्तर या उससे ऊपर के मौसम केंद्र के जारी पूर्वानुमान तापमान के अनुसार काम का समय बदलेगा; जान-माल की सुरक्षा और जनहित के आपात काम इसका अपवाद हैं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        },
+        {
+          "article": "安监总安健〔2012〕89号, Article 24",
+          "quote": {
+            "lang": "zh",
+            "text": "本办法所称“以上”摄氏度（℃）含本数，“以下”摄氏度（℃）不含本数。"
+          },
+          "translation": {
+            "en": "In these Measures, \"以上\" a temperature includes that number and \"以下\" a temperature does not.",
+            "hi": "इन नियमों में \"以上\" में वह संख्या शामिल है और \"以下\" में वह संख्या शामिल नहीं है।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-8-3",
+      "article": "安监总安健〔2012〕89号, Article 8(1)3",
+      "quote": {
+        "lang": "zh",
+        "text": "日最高气温达到35℃以上、37℃以下时，用人单位应当采取换班轮休等方式，缩短劳动者连续作业时间，并且不得安排室外露天作业劳动者加班。"
+      },
+      "translation": {
+        "en": "Where the daily maximum is 35 °C or more but below 37 °C, the employer shall shorten continuous work by rotating shifts and rests, and shall not arrange overtime for outdoor open-air workers.",
+        "hi": "दिन का अधिकतम तापमान 35 °C या ज़्यादा पर 37 °C से कम हो तो नियोक्ता पाली बदलकर और बारी-बारी से आराम देकर लगातार काम का समय घटाएगा, और खुले में काम करने वालों से ओवरटाइम नहीं कराएगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+        "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+        "readOn": "2026-12-24",
+        "file": "cn/tid-hk.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "measure": "day_max_air_c",
+            "op": "gte",
+            "value": 35,
+            "unit": "C",
+            "averaging": "day-max",
+            "proxy": "The day's official forecast maximum"
+          },
+          {
+            "measure": "day_max_air_c",
+            "op": "lt",
+            "value": 37,
+            "unit": "C",
+            "averaging": "day-max",
+            "proxy": "The day's official forecast maximum"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "rotate",
+        "strength": "required",
+        "text": {
+          "en": "rotate workers, shorten continuous work, no overtime",
+          "hi": "बारी-बारी से काम, लगातार काम कम, ओवरटाइम नहीं"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Emergencies: safety of life and property, or the public interest.",
+          "hi": "आपात काम: जान-माल की सुरक्षा या जनहित।"
+        }
+      ],
+      "support": [
+        {
+          "article": "安监总安健〔2012〕89号, Article 8(1)",
+          "quote": {
+            "lang": "zh",
+            "text": "用人单位应当根据地市级以上气象主管部门所属气象台当日发布的预报气温，调整作业时间，但因人身财产安全和公众利益需要紧急处理的除外"
+          },
+          "translation": {
+            "en": "The employer shall adjust working time according to the forecast temperature issued that day by a weather station of prefecture level or above, except for emergencies involving safety of life or property or the public interest.",
+            "hi": "नियोक्ता उस दिन ज़िला स्तर या उससे ऊपर के मौसम केंद्र के जारी पूर्वानुमान तापमान के अनुसार काम का समय बदलेगा; जान-माल की सुरक्षा और जनहित के आपात काम इसका अपवाद हैं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        },
+        {
+          "article": "安监总安健〔2012〕89号, Article 24",
+          "quote": {
+            "lang": "zh",
+            "text": "本办法所称“以上”摄氏度（℃）含本数，“以下”摄氏度（℃）不含本数。"
+          },
+          "translation": {
+            "en": "In these Measures, \"以上\" a temperature includes that number and \"以下\" a temperature does not.",
+            "hi": "इन नियमों में \"以上\" में वह संख्या शामिल है और \"以下\" में वह संख्या शामिल नहीं है।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.tid.gov.hk/archive/english/aboutus/tradecircular/cic/asia/2012/files/ci2012520a.pdf",
+            "sha256": "1dd39d78f31030726c71095432cf0aae67d926830c75f40478d090e9e26cb722",
+            "readOn": "2026-12-24",
+            "file": "cn/tid-hk.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The rule runs on the official forecast issued that day. A temperature that was reached is only a stand-in for it, so without the typed forecast the strongest answer is 'may apply'.",
+    "Article 24 settles the edges: 以上 includes the number and 以下 does not.",
+    "Article 8(3) also bars pregnant women and minors from open-air work on days of 35 °C or more, and Article 8(4) bars cutting pay for heat stoppages. Both are noted, not evaluated.",
+    "Read in the copy published by Hong Kong's Trade and Industry Department.",
+    "Provinces may set detailed rules (Article 22). We have not read them."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/cn-2012.json",
+    "lawyerReviewed": false
+  }
+}

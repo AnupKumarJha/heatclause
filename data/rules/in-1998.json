@@ -1,0 +1,66 @@
+{
+  "id": "in-1998",
+  "law": "in",
+  "country": "IN",
+  "name": {
+    "en": "India",
+    "hi": "भारत"
+  },
+  "instrument": "Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Central Rules, 1998",
+  "authority": "Government of India, Ministry of Labour",
+  "kind": "binding",
+  "inForce": {
+    "from": "1998-11-19",
+    "to": "2026-05-07"
+  },
+  "scope": {
+    "en": "Building and construction work where the central government is the authority. States have their own rules, which we have not read.",
+    "hi": "भवन और निर्माण का वह काम जहाँ केंद्र सरकार प्राधिकारी है। राज्यों के अपने नियम हैं, जो हमने नहीं पढ़े।"
+  },
+  "legalMeasure": {
+    "en": "Temperature inside an excavation or tunnelling chamber, read once an hour by dry and wet bulb.",
+    "hi": "खुदाई या सुरंग के कक्ष के अंदर का तापमान, हर घंटे सूखे और गीले बल्ब से।"
+  },
+  "clauses": [
+    {
+      "id": "in-1998-165",
+      "article": "Building and Other Construction Workers Central Rules, 1998, rule 165 (copy at Indian Kanoon)",
+      "quote": {
+        "lang": "en",
+        "text": "the temperature in any working chamber at an excavation or tunnelling work where building workers are employed does not exceed twenty-nine degree centigrade"
+      },
+      "translation": {
+        "en": "the temperature in any working chamber at an excavation or tunnelling work where building workers are employed does not exceed twenty-nine degree centigrade",
+        "hi": "खुदाई या सुरंग के काम के जिस कक्ष में भवन कामगार लगे हों वहाँ का तापमान उनतीस डिग्री सेंटीग्रेड से ज़्यादा न हो।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://indiankanoon.org/doc/49335675/",
+        "sha256": "8905b46019b4dbcc34b6d81e0c1c5c53d34d59aeff1e3d384ac7fffe16f09960",
+        "readOn": "2026-12-24",
+        "file": "in-bocw/bocw-central-rules-1998-indiankanoon.txt"
+      },
+      "when": null,
+      "duty": {
+        "kind": "limit-exceeded",
+        "strength": "required",
+        "text": {
+          "en": "keep tunnel and excavation chambers at 29 °C or below",
+          "hi": "सुरंग और खुदाई के कक्ष का तापमान 29 °C या उससे कम रखना"
+        }
+      },
+      "exceptions": []
+    }
+  ],
+  "notes": [
+    "Rule 165 is the only working temperature in this text. It is for tunnel and excavation chambers, so it is quoted and not evaluated for work in the sun.",
+    "The whole text was searched for heat, sun, temperature, climate, thermal and shade. No limit for work in the open was found.",
+    "Read at Indian Kanoon, which is not an official publisher.",
+    "The 2026 central rules replaced these on 8 May 2026."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/in-1998.json",
+    "lawyerReviewed": false
+  }
+}

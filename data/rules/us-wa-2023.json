@@ -1,0 +1,257 @@
+{
+  "id": "us-wa-2023",
+  "law": "us-wa",
+  "country": "US",
+  "name": {
+    "en": "Washington State",
+    "hi": "वॉशिंगटन राज्य"
+  },
+  "instrument": "Washington Administrative Code 296-62-095 to 296-62-09560, Outdoor heat exposure",
+  "authority": "Washington State Department of Labor and Industries",
+  "kind": "binding",
+  "inForce": {
+    "from": "2023-07-17",
+    "to": null
+  },
+  "scope": {
+    "en": "Outdoor work, except farm work and firefighting, which have their own chapters. Being outdoors for 15 minutes or less in an hour is left out.",
+    "hi": "बाहर का काम, खेती और अग्निशमन को छोड़कर, जिनके अपने अध्याय हैं। एक घंटे में 15 मिनट या उससे कम बाहर रहना शामिल नहीं।"
+  },
+  "covers": {
+    "where": [
+      "outdoor-sun"
+    ],
+    "sector": [
+      "construction",
+      "other"
+    ],
+    "reason": {
+      "en": "These sections are for outdoor work outside agriculture. Farm work has its own chapter, 296-307, which we have not encoded.",
+      "hi": "ये धाराएँ खेती के अलावा बाहर के काम की हैं। खेती का अपना अध्याय 296-307 है, जो यहाँ शामिल नहीं।"
+    }
+  },
+  "legalMeasure": {
+    "en": "Outdoor air temperature.",
+    "hi": "बाहर की हवा का तापमान।"
+  },
+  "clauses": [
+    {
+      "id": "wa-t2-100",
+      "article": "WAC 296-62-09547, Table 2, row 2",
+      "quote": {
+        "lang": "en",
+        "text": "At or above 100°F15 minutes/1 hour"
+      },
+      "translation": {
+        "en": "At or above 100 °F: 15 minutes / 1 hour",
+        "hi": "100 °F या उससे ऊपर: हर 1 घंटे में 15 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09547",
+        "sha256": "a57116d4ff73c451f585a8395b0d79386f9cc567543cc6928de5d7a827dbb00b",
+        "readOn": "2026-12-24",
+        "file": "us-wa/wac-296-62-09547.html"
+      },
+      "when": {
+        "measure": "air_c",
+        "op": "gte",
+        "value": 100,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 15,
+        "everyMinutes": 60,
+        "paid": true,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "15 minutes' rest every hour",
+          "hi": "हर घंटे 15 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Controls such as air-conditioning or cooler hours that keep exposure below 90 °F.",
+          "hi": "एयर-कंडीशनिंग या ठंडे समय जैसे उपाय जो सामना 90 °F से नीचे रखें।"
+        },
+        {
+          "en": "Emergency response work.",
+          "hi": "आपात राहत का काम।"
+        }
+      ],
+      "support": [
+        {
+          "article": "WAC 296-62-09547",
+          "quote": {
+            "lang": "en",
+            "text": "The employer must implement the following high heat procedures when the temperature is at or above 90 degrees Fahrenheit, unless engineering or administrative controls (such as air-conditioning or scheduling work at cooler times of the day) are used to lower employees' exposure below 90 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "The employer must implement the following high heat procedures when the temperature is at or above 90 degrees Fahrenheit, unless engineering or administrative controls (such as air-conditioning or scheduling work at cooler times of the day) are used to lower employees' exposure below 90 degrees Fahrenheit.",
+            "hi": "तापमान 90 डिग्री फ़ारेनहाइट या उससे ऊपर हो तो नियोक्ता को ये तेज़ गर्मी की प्रक्रियाएँ लागू करनी होंगी, सिवाय तब जब इंजीनियरिंग या प्रबंधन के उपायों (जैसे एयर-कंडीशनिंग या दिन के ठंडे समय में काम) से कर्मचारियों का सामना 90 डिग्री से नीचे लाया गया हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09547",
+            "sha256": "a57116d4ff73c451f585a8395b0d79386f9cc567543cc6928de5d7a827dbb00b",
+            "readOn": "2026-12-24",
+            "file": "us-wa/wac-296-62-09547.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-t2-90",
+      "article": "WAC 296-62-09547, Table 2, row 1",
+      "quote": {
+        "lang": "en",
+        "text": "At or above 90°F10 minutes/2 hours"
+      },
+      "translation": {
+        "en": "At or above 90 °F: 10 minutes / 2 hours",
+        "hi": "90 °F या उससे ऊपर: हर 2 घंटे में 10 मिनट",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09547",
+        "sha256": "a57116d4ff73c451f585a8395b0d79386f9cc567543cc6928de5d7a827dbb00b",
+        "readOn": "2026-12-24",
+        "file": "us-wa/wac-296-62-09547.html"
+      },
+      "when": {
+        "measure": "air_c",
+        "op": "gte",
+        "value": 90,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "rest",
+        "strength": "required",
+        "minutes": 10,
+        "everyMinutes": 120,
+        "paid": true,
+        "existingBreaksCount": true,
+        "text": {
+          "en": "10 minutes' rest every 2 hours",
+          "hi": "हर 2 घंटे में 10 मिनट आराम"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Controls such as air-conditioning or cooler hours that keep exposure below 90 °F.",
+          "hi": "एयर-कंडीशनिंग या ठंडे समय जैसे उपाय जो सामना 90 °F से नीचे रखें।"
+        },
+        {
+          "en": "Emergency response work.",
+          "hi": "आपात राहत का काम।"
+        }
+      ],
+      "support": [
+        {
+          "article": "WAC 296-62-09547",
+          "quote": {
+            "lang": "en",
+            "text": "The employer must implement the following high heat procedures when the temperature is at or above 90 degrees Fahrenheit, unless engineering or administrative controls (such as air-conditioning or scheduling work at cooler times of the day) are used to lower employees' exposure below 90 degrees Fahrenheit."
+          },
+          "translation": {
+            "en": "The employer must implement the following high heat procedures when the temperature is at or above 90 degrees Fahrenheit, unless engineering or administrative controls (such as air-conditioning or scheduling work at cooler times of the day) are used to lower employees' exposure below 90 degrees Fahrenheit.",
+            "hi": "तापमान 90 डिग्री फ़ारेनहाइट या उससे ऊपर हो तो नियोक्ता को ये तेज़ गर्मी की प्रक्रियाएँ लागू करनी होंगी, सिवाय तब जब इंजीनियरिंग या प्रबंधन के उपायों (जैसे एयर-कंडीशनिंग या दिन के ठंडे समय में काम) से कर्मचारियों का सामना 90 डिग्री से नीचे लाया गया हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09547",
+            "sha256": "a57116d4ff73c451f585a8395b0d79386f9cc567543cc6928de5d7a827dbb00b",
+            "readOn": "2026-12-24",
+            "file": "us-wa/wac-296-62-09547.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-09530",
+      "article": "WAC 296-62-09530(1)",
+      "quote": {
+        "lang": "en",
+        "text": "Employers of employees exposed to temperatures at or above those listed in Table 1 of this section must:"
+      },
+      "translation": {
+        "en": "Employers of employees exposed to temperatures at or above those listed in Table 1 of this section must:",
+        "hi": "जिन नियोक्ताओं के कर्मचारी इस धारा की सारणी 1 में दिए तापमान या उससे ऊपर काम करते हों, उन्हें ये करना होगा:",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09530",
+        "sha256": "a0f46893ab58d2331c25139c52e2d6389bf070ba91629911caad2e416f0d77ee",
+        "readOn": "2026-12-24",
+        "file": "us-wa/wac-296-62-09530.html"
+      },
+      "when": {
+        "measure": "air_c",
+        "op": "gte",
+        "value": 80,
+        "unit": "F",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "procedure",
+        "strength": "required",
+        "text": {
+          "en": "a heat programme with water, shade and emergency steps",
+          "hi": "पानी, छाया और आपात कदमों वाला गर्मी कार्यक्रम"
+        }
+      },
+      "exceptions": [],
+      "support": [
+        {
+          "article": "WAC 296-62-09530, Table 1, row 2",
+          "quote": {
+            "lang": "en",
+            "text": "All other clothing 80°F"
+          },
+          "translation": {
+            "en": "All other clothing: 80 °F",
+            "hi": "बाकी सभी कपड़े: 80 °F",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09530",
+            "sha256": "a0f46893ab58d2331c25139c52e2d6389bf070ba91629911caad2e416f0d77ee",
+            "readOn": "2026-12-24",
+            "file": "us-wa/wac-296-62-09530.html"
+          }
+        },
+        {
+          "article": "WAC 296-62-09510(4)",
+          "quote": {
+            "lang": "en",
+            "text": "Does not apply to work within the scope of chapter 296-305 WAC, Safety standards for firefighters or chapter 296-307 WAC, Safety standards for agriculture."
+          },
+          "translation": {
+            "en": "Does not apply to work within the scope of chapter 296-305 WAC, Safety standards for firefighters or chapter 296-307 WAC, Safety standards for agriculture.",
+            "hi": "अध्याय 296-305 WAC (अग्निशमन कर्मी) और अध्याय 296-307 WAC (खेती) के दायरे के काम पर लागू नहीं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-62-09510",
+            "sha256": "afa336047b470bd74921be265e80ae3fc13097642a01182db374a1e098979a05",
+            "readOn": "2026-12-24",
+            "file": "us-wa/wac-296-62-09510.html"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "In non-breathable clothing the first threshold is 52 °F instead of 80 °F. That is stated, not evaluated.",
+    "The rule says its Table 1 temperatures were made from Washington data and do not suit other states. We show them elsewhere only to compare the laws."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/us-wa-2023.json",
+    "lawyerReviewed": false
+  }
+}

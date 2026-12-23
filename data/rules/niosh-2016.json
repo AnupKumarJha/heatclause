@@ -1,0 +1,117 @@
+{
+  "id": "niosh-2016",
+  "law": "niosh",
+  "country": "US",
+  "name": {
+    "en": "Health limit (NIOSH, not a law)",
+    "hi": "स्वास्थ्य सीमा (NIOSH, कानून नहीं)"
+  },
+  "instrument": "NIOSH Publication 2016-106, Criteria for a Recommended Standard: Occupational Exposure to Heat and Hot Environments",
+  "authority": "US National Institute for Occupational Safety and Health",
+  "kind": "guidance",
+  "inForce": {
+    "from": "2016-02-01",
+    "to": null
+  },
+  "scope": {
+    "en": "A recommendation for healthy workers in ordinary clothes. It binds no one.",
+    "hi": "साधारण कपड़ों में स्वस्थ कामगारों के लिए सिफ़ारिश। यह किसी पर बाध्यकारी नहीं।"
+  },
+  "legalMeasure": {
+    "en": "WBGT averaged over one hour, against a limit that falls as the work gets harder.",
+    "hi": "एक घंटे का औसत WBGT, ऐसी सीमा के मुकाबले जो काम भारी होने पर घटती है।"
+  },
+  "clauses": [
+    {
+      "id": "niosh-rel",
+      "article": "NIOSH Publication 2016-106, section 8.1, page 93",
+      "quote": {
+        "lang": "en",
+        "text": "REL [°C-WBGT] = 56.7 − 11.5 log10 M [W]"
+      },
+      "translation": {
+        "en": "REL [°C-WBGT] = 56.7 − 11.5 log10 M [W]",
+        "hi": "REL [°C-WBGT] = 56.7 − 11.5 log10 M [W]",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+        "sha256": "db50cd0d8c9ac921e6eacad550ba9ed34629891ace4035ccbeffc44fd8ba5ea3",
+        "readOn": "2026-12-24",
+        "file": "niosh2/n.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "usedToHeat": true
+            }
+          },
+          {
+            "nioshLimit": "REL"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "limit-exceeded",
+        "strength": "recommended",
+        "text": {
+          "en": "over the health limit for people used to the heat",
+          "hi": "गर्मी के आदी लोगों की स्वास्थ्य सीमा से ऊपर"
+        }
+      },
+      "exceptions": []
+    },
+    {
+      "id": "niosh-ral",
+      "article": "NIOSH Publication 2016-106, section 8.1, page 93",
+      "quote": {
+        "lang": "en",
+        "text": "RAL [°C-WBGT] = 59.9 − 14.1 log10 M [W]"
+      },
+      "translation": {
+        "en": "RAL [°C-WBGT] = 59.9 − 14.1 log10 M [W]",
+        "hi": "RAL [°C-WBGT] = 59.9 − 14.1 log10 M [W]",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+        "sha256": "db50cd0d8c9ac921e6eacad550ba9ed34629891ace4035ccbeffc44fd8ba5ea3",
+        "readOn": "2026-12-24",
+        "file": "niosh2/n.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "usedToHeat": false
+            }
+          },
+          {
+            "nioshLimit": "RAL"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "limit-exceeded",
+        "strength": "recommended",
+        "text": {
+          "en": "over the health limit for people new to the heat",
+          "hi": "गर्मी में नए लोगों की स्वास्थ्य सीमा से ऊपर"
+        }
+      },
+      "exceptions": []
+    }
+  ],
+  "notes": [
+    "This line is here because a law that asks for nothing at some hour says nothing about health at that hour.",
+    "Work rates: light 180 W, moderate 300 W, heavy 415 W, very heavy 520 W, for a 70 kg worker (Oregon's Appendix A, Table 1.1, reprinting federal OSHA).",
+    "The printed limits assume ordinary clothing. Overalls or rain suits lower them.",
+    "Read through the Internet Archive, because the original address refused the download."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/niosh-2016.json",
+    "lawyerReviewed": false
+  }
+}

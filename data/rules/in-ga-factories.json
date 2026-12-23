@@ -1,0 +1,204 @@
+{
+  "id": "in-ga-factories",
+  "law": "in-ga",
+  "country": "IN",
+  "name": {
+    "en": "Goa (factories)",
+    "hi": "गोवा (कारखाने)"
+  },
+  "instrument": "Goa Factories Rules, 1985, rule 24",
+  "authority": "Government of Goa",
+  "kind": "state-unconfirmed",
+  "inForce": {
+    "from": null,
+    "to": null
+  },
+  "scope": {
+    "en": "Work-rooms of factories in Goa. Whether this rule still stands after the Factories Act was replaced on 21 November 2025 is not confirmed.",
+    "hi": "गोवा के कारखानों के काम के कमरे। 21 नवंबर 2025 को कारखाना अधिनियम बदलने के बाद यह नियम लागू है या नहीं, इसकी पुष्टि नहीं हुई।"
+  },
+  "covers": {
+    "where": [
+      "indoor"
+    ],
+    "reason": {
+      "en": "Reads a wet bulb inside a factory room. A room cannot be estimated from weather.",
+      "hi": "यह कारखाने के कमरे के अंदर का वेट-बल्ब देखता है। कमरे का अनुमान मौसम से नहीं लग सकता।"
+    },
+    "hideOutside": true
+  },
+  "legalMeasure": {
+    "en": "Wet-bulb temperature in the work-room, 1.5 metres above the floor, against the dry bulb or a black globe if that is hotter.",
+    "hi": "काम के कमरे में फ़र्श से 1.5 मीटर ऊपर वेट-बल्ब तापमान, सूखे बल्ब या उससे गर्म काले ग्लोब के मुकाबले।"
+  },
+  "clauses": [
+    {
+      "id": "ga-24",
+      "article": "Goa Factories Rules 1985, rule 24(1), page 33",
+      "quote": {
+        "lang": "en",
+        "text": "In any factory the maximum wet-bulb temperature of air in a work-room at a height of 1.5 metres above the floor level shall not exceed 30 degrees centigrade and adequate air movement of at least 30 metres per minute shall be provided"
+      },
+      "translation": {
+        "en": "In any factory the maximum wet-bulb temperature of air in a work-room at a height of 1.5 metres above the floor level shall not exceed 30 degrees centigrade and adequate air movement of at least 30 metres per minute shall be provided",
+        "hi": "किसी भी कारखाने में काम के कमरे में फ़र्श से 1.5 मीटर ऊपर हवा का अधिकतम वेट-बल्ब तापमान 30 डिग्री सेंटीग्रेड से ज़्यादा नहीं होगा और कम से कम 30 मीटर प्रति मिनट की हवा की आवाजाही रखी जाएगी।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://ifbgoa.goa.gov.in/sites/default/files/Goa%20Factories%20Rules%201985%20updated%20upto%2016th%20Amendment.pdf",
+        "sha256": "bcf515e6b908d32c4b2dc255e43e6bd9c3320470268ee85e054f5e8c53f46e8f",
+        "readOn": "2026-12-24",
+        "file": "in-ga/goa-factories-rules.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "where": [
+                "indoor"
+              ]
+            }
+          },
+          {
+            "measure": "wet_bulb_c",
+            "op": "gt",
+            "value": 30,
+            "unit": "C",
+            "averaging": "instant"
+          }
+        ]
+      },
+      "duty": {
+        "kind": "limit-exceeded",
+        "strength": "required",
+        "text": {
+          "en": "the room is over the 30 °C wet-bulb limit",
+          "hi": "कमरा 30 °C वेट-बल्ब की सीमा से ऊपर है"
+        }
+      },
+      "exceptions": []
+    },
+    {
+      "id": "ga-24-schedule",
+      "article": "Goa Factories Rules 1985, rule 24(1), Schedule, page 33",
+      "quote": {
+        "lang": "en",
+        "text": "in relation to dry-bulb temperature, the wet-bulb temperature in the workroom at the said height shall not exceed that shown in the Schedule annexed hereto, or as regards a dry-bulb readings, that specified in relation to the higher of these two dry-bulb readings"
+      },
+      "translation": {
+        "en": "in relation to dry-bulb temperature, the wet-bulb temperature in the workroom at the said height shall not exceed that shown in the Schedule annexed hereto, or as regards a dry-bulb readings, that specified in relation to the higher of these two dry-bulb readings",
+        "hi": "काम के कमरे में उसी ऊँचाई पर वेट-बल्ब तापमान, सूखे तापमान के हिसाब से, साथ की अनुसूची में दी सीमा से ज़्यादा नहीं होगा; बीच के सूखे तापमान पर दोनों में से ऊँचे वाले तापमान की सीमा लगेगी।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://ifbgoa.goa.gov.in/sites/default/files/Goa%20Factories%20Rules%201985%20updated%20upto%2016th%20Amendment.pdf",
+        "sha256": "bcf515e6b908d32c4b2dc255e43e6bd9c3320470268ee85e054f5e8c53f46e8f",
+        "readOn": "2026-12-24",
+        "file": "in-ga/goa-factories-rules.pdf"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "where": [
+                "indoor"
+              ]
+            }
+          },
+          {
+            "schedule": [
+              {
+                "from": 30,
+                "to": 34,
+                "maxWetBulb": 29
+              },
+              {
+                "from": 35,
+                "to": 39,
+                "maxWetBulb": 28.5
+              },
+              {
+                "from": 40,
+                "to": 44,
+                "maxWetBulb": 28
+              },
+              {
+                "from": 45,
+                "to": 47,
+                "maxWetBulb": 27.5
+              }
+            ],
+            "shadeAbove": 27
+          }
+        ]
+      },
+      "duty": {
+        "kind": "limit-exceeded",
+        "strength": "required",
+        "text": {
+          "en": "the room is over the wet-bulb limit for its dry-bulb temperature",
+          "hi": "कमरा अपने सूखे तापमान के लिए तय वेट-बल्ब सीमा से ऊपर है"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Short exposure of up to an hour followed by enough rest in a cooler place, in processes that must be very hot.",
+          "hi": "बहुत गर्म प्रक्रियाओं में एक घंटे तक का काम, जिसके बाद ठंडी जगह पर पर्याप्त आराम हो।"
+        },
+        {
+          "en": "Written exemption from the Chief Inspector.",
+          "hi": "मुख्य निरीक्षक की लिखित छूट।"
+        }
+      ],
+      "support": [
+        {
+          "article": "Goa Factories Rules 1985, rule 24(1), first proviso, page 33",
+          "quote": {
+            "lang": "en",
+            "text": "exceeds the dry-bulb temperature of air, the temperature so recorded by the globe thermometer shall be taken in place of the dry-bulb temperature"
+          },
+          "translation": {
+            "en": "exceeds the dry-bulb temperature of air, the temperature so recorded by the globe thermometer shall be taken in place of the dry-bulb temperature",
+            "hi": "(ग्लोब का तापमान) हवा के सूखे तापमान से ज़्यादा हो तो सूखे तापमान की जगह ग्लोब थर्मामीटर का तापमान लिया जाएगा।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://ifbgoa.goa.gov.in/sites/default/files/Goa%20Factories%20Rules%201985%20updated%20upto%2016th%20Amendment.pdf",
+            "sha256": "bcf515e6b908d32c4b2dc255e43e6bd9c3320470268ee85e054f5e8c53f46e8f",
+            "readOn": "2026-12-24",
+            "file": "in-ga/goa-factories-rules.pdf"
+          }
+        },
+        {
+          "article": "Goa Factories Rules 1985, rule 24(1), second proviso, page 34",
+          "quote": {
+            "lang": "en",
+            "text": "when the reading of the wet-bulb temperature outside in the shade exceeds 27 degrees centigrade, the value of the wet-bulb temperature allowed in the Schedule for a given dry-bulb temperature may be correspondingly exceed to the same extent"
+          },
+          "translation": {
+            "en": "when the reading of the wet-bulb temperature outside in the shade exceeds 27 degrees centigrade, the value of the wet-bulb temperature allowed in the Schedule for a given dry-bulb temperature may be correspondingly exceed to the same extent",
+            "hi": "बाहर छाया में वेट-बल्ब तापमान 27 डिग्री सेंटीग्रेड से ज़्यादा हो तो अनुसूची की सीमा भी उतनी ही बढ़ाई जा सकती है।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://ifbgoa.goa.gov.in/sites/default/files/Goa%20Factories%20Rules%201985%20updated%20upto%2016th%20Amendment.pdf",
+            "sha256": "bcf515e6b908d32c4b2dc255e43e6bd9c3320470268ee85e054f5e8c53f46e8f",
+            "readOn": "2026-12-24",
+            "file": "in-ga/goa-factories-rules.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Between two bands the text takes the higher dry-bulb reading, so 34.5 °C uses the 35 to 39 row.",
+    "The proviso on a hot day outside raises the Schedule's value. It does not mention the flat 30 °C, so the flat limit is read as staying. A lawyer may read it differently.",
+    "Above 47 °C dry bulb the Schedule gives no value. Only the flat 30 °C is evaluated there.",
+    "A site meter usually gives a naturally ventilated wet bulb. The rule was written for a whirling hygrometer, which can read lower in still air."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/in-ga-factories.json",
+    "lawyerReviewed": false
+  }
+}

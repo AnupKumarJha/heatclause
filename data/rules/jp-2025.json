@@ -1,0 +1,221 @@
+{
+  "id": "jp-2025",
+  "law": "jp",
+  "country": "JP",
+  "name": {
+    "en": "Japan",
+    "hi": "जापान"
+  },
+  "instrument": "労働安全衛生規則 第612条の2 (Ordinance on Industrial Safety and Health, Article 612-2), with circular 基発0520第6号",
+  "authority": "Ministry of Health, Labour and Welfare",
+  "kind": "binding",
+  "inForce": {
+    "from": "2025-06-01",
+    "to": "2026-03-31"
+  },
+  "scope": {
+    "en": "Work in a hot place, indoors or outdoors, expected to last 1 hour or more at a stretch or more than 4 hours in a day.",
+    "hi": "गर्म जगह पर, अंदर या बाहर, वह काम जो लगातार 1 घंटे या ज़्यादा, या दिन में 4 घंटे से ज़्यादा चलने वाला हो।"
+  },
+  "legalMeasure": {
+    "en": "WBGT or air temperature measured where the work is done. For airy outdoor work a weather forecast or the ministry's heat site may be used if it allows a judgement.",
+    "hi": "काम की जगह पर नापा WBGT या हवा का तापमान। हवादार बाहरी काम में मौसम का पूर्वानुमान या मंत्रालय की वेबसाइट भी चलेगी, अगर उससे फ़ैसला हो सके।"
+  },
+  "clauses": [
+    {
+      "id": "jp-612-2-2025",
+      "article": "労働安全衛生規則 第六百十二条の二 第1項 (text in force 1 June 2025 to 31 March 2026)",
+      "quote": {
+        "lang": "ja",
+        "text": "事業者は、暑熱な場所において連続して行われる作業等熱中症を生ずるおそれのある作業を行うときは、あらかじめ、当該作業に従事する者が熱中症の自覚症状を有する場合又は当該作業に従事する者に熱中症が生じた疑いがあることを当該作業に従事する他の者が発見した場合にその旨の報告をさせる体制を整備し、当該作業に従事する者に対し、当該体制を周知させなければならない。"
+      },
+      "translation": {
+        "en": "When carrying out work that may cause heat stroke, such as work done continuously in a hot place, the employer shall in advance set up a system for reporting when a person doing the work feels symptoms of heat stroke, or when another person finds someone suspected of having it, and shall make that system known to the people doing the work.",
+        "hi": "गर्म जगह पर लगातार होने वाले काम जैसे, लू लगने की आशंका वाले काम से पहले नियोक्ता ऐसी व्यवस्था बनाएगा कि काम करने वाले को लू के लक्षण महसूस हों, या कोई दूसरा किसी में लू का शक देखे, तो उसकी सूचना दी जाए; और यह व्यवस्था काम करने वालों को बताई जाएगी।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-Pa_3-Ch_5-At_612_2",
+        "sha256": "c4960e4991bf719a90b807d26224e159a06269c55850f76503a4fa7da9069cd6",
+        "readOn": "2026-12-24",
+        "file": "jp-egov/full-2025-06-01.xml"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "longWork": true
+            }
+          },
+          {
+            "any": [
+              {
+                "measure": "wbgt_c",
+                "op": "gte",
+                "value": 28,
+                "unit": "C",
+                "averaging": "instant"
+              },
+              {
+                "measure": "air_c",
+                "op": "gte",
+                "value": 31,
+                "unit": "C",
+                "averaging": "instant"
+              }
+            ]
+          }
+        ]
+      },
+      "duty": {
+        "kind": "procedure",
+        "strength": "required",
+        "text": {
+          "en": "a system for reporting heat illness, ready and explained",
+          "hi": "लू की सूचना देने की व्यवस्था, तैयार और सबको बताई हुई"
+        }
+      },
+      "exceptions": [],
+      "support": [
+        {
+          "article": "基発0520第6号, 20 May 2025, 第3-1(1)イ",
+          "quote": {
+            "lang": "ja",
+            "text": "「暑熱な場所」とは、湿球黒球温度（WBGT）が28度以上又は気温が31度以上の場所をいい"
+          },
+          "translation": {
+            "en": "A \"hot place\" means a place where the wet-bulb globe temperature (WBGT) is 28 degrees or more, or the air temperature is 31 degrees or more.",
+            "hi": "\"गर्म जगह\" का मतलब वह जगह है जहाँ वेट-बल्ब ग्लोब तापमान (WBGT) 28 डिग्री या ज़्यादा हो, या हवा का तापमान 31 डिग्री या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mhlw.go.jp/content/001490909.pdf",
+            "sha256": "73f5bd365128cf6a033293b6d2e64bbbd469bf38bed1a3e0e73a2a9d3d688615",
+            "readOn": "2026-12-24",
+            "file": "jp/kihatsu0520-6.pdf"
+          }
+        },
+        {
+          "article": "基発0520第6号, 20 May 2025, 第3-1(1)イ",
+          "quote": {
+            "lang": "ja",
+            "text": "継続して１時間以上又は１日当たり４時間を超えて行われることが見込まれる作業をいうこと。"
+          },
+          "translation": {
+            "en": "It means work expected to be done there for 1 hour or more at a stretch, or for more than 4 hours in a day.",
+            "hi": "इसका मतलब वह काम है जो वहाँ लगातार 1 घंटे या ज़्यादा, या दिन में 4 घंटे से ज़्यादा चलने का अनुमान हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mhlw.go.jp/content/001490909.pdf",
+            "sha256": "73f5bd365128cf6a033293b6d2e64bbbd469bf38bed1a3e0e73a2a9d3d688615",
+            "readOn": "2026-12-24",
+            "file": "jp/kihatsu0520-6.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jp-612-2-2025-b",
+      "article": "労働安全衛生規則 第六百十二条の二 第2項 (text in force 1 June 2025 to 31 March 2026)",
+      "quote": {
+        "lang": "ja",
+        "text": "事業者は、暑熱な場所において連続して行われる作業等熱中症を生ずるおそれのある作業を行うときは、あらかじめ、作業場ごとに、当該作業からの離脱、身体の冷却、必要に応じて医師の診察又は処置を受けさせることその他熱中症の症状の悪化を防止するために必要な措置の内容及びその実施に関する手順を定め、当該作業に従事する者に対し、当該措置の内容及びその実施に関する手順を周知させなければならない。"
+      },
+      "translation": {
+        "en": "When carrying out work that may cause heat stroke, such as work done continuously in a hot place, the employer shall in advance, for each workplace, set out the steps for leaving the work, cooling the body, being examined or treated by a doctor where needed, and other measures that keep heat stroke from getting worse, and shall make those steps known to the people doing the work.",
+        "hi": "गर्म जगह पर लगातार होने वाले काम जैसे, लू लगने की आशंका वाले काम से पहले नियोक्ता हर कार्यस्थल के लिए ये कदम तय करेगा: काम से हटना, शरीर को ठंडा करना, ज़रूरत हो तो डॉक्टर से जाँच या इलाज, और हालत बिगड़ने से रोकने के दूसरे उपाय; और ये कदम काम करने वालों को बताएगा।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-Pa_3-Ch_5-At_612_2",
+        "sha256": "c4960e4991bf719a90b807d26224e159a06269c55850f76503a4fa7da9069cd6",
+        "readOn": "2026-12-24",
+        "file": "jp-egov/full-2025-06-01.xml"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "longWork": true
+            }
+          },
+          {
+            "any": [
+              {
+                "measure": "wbgt_c",
+                "op": "gte",
+                "value": 28,
+                "unit": "C",
+                "averaging": "instant"
+              },
+              {
+                "measure": "air_c",
+                "op": "gte",
+                "value": 31,
+                "unit": "C",
+                "averaging": "instant"
+              }
+            ]
+          }
+        ]
+      },
+      "duty": {
+        "kind": "procedure",
+        "strength": "required",
+        "text": {
+          "en": "written steps for leaving work, cooling and medical care, ready and explained",
+          "hi": "काम से हटने, ठंडक और इलाज के लिखित कदम, तैयार और सबको बताए हुए"
+        }
+      },
+      "exceptions": [],
+      "support": [
+        {
+          "article": "基発0520第6号, 20 May 2025, 第3-1(1)イ",
+          "quote": {
+            "lang": "ja",
+            "text": "「暑熱な場所」とは、湿球黒球温度（WBGT）が28度以上又は気温が31度以上の場所をいい"
+          },
+          "translation": {
+            "en": "A \"hot place\" means a place where the wet-bulb globe temperature (WBGT) is 28 degrees or more, or the air temperature is 31 degrees or more.",
+            "hi": "\"गर्म जगह\" का मतलब वह जगह है जहाँ वेट-बल्ब ग्लोब तापमान (WBGT) 28 डिग्री या ज़्यादा हो, या हवा का तापमान 31 डिग्री या ज़्यादा हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mhlw.go.jp/content/001490909.pdf",
+            "sha256": "73f5bd365128cf6a033293b6d2e64bbbd469bf38bed1a3e0e73a2a9d3d688615",
+            "readOn": "2026-12-24",
+            "file": "jp/kihatsu0520-6.pdf"
+          }
+        },
+        {
+          "article": "基発0520第6号, 20 May 2025, 第3-1(1)イ",
+          "quote": {
+            "lang": "ja",
+            "text": "継続して１時間以上又は１日当たり４時間を超えて行われることが見込まれる作業をいうこと。"
+          },
+          "translation": {
+            "en": "It means work expected to be done there for 1 hour or more at a stretch, or for more than 4 hours in a day.",
+            "hi": "इसका मतलब वह काम है जो वहाँ लगातार 1 घंटे या ज़्यादा, या दिन में 4 घंटे से ज़्यादा चलने का अनुमान हो।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://www.mhlw.go.jp/content/001490909.pdf",
+            "sha256": "73f5bd365128cf6a033293b6d2e64bbbd469bf38bed1a3e0e73a2a9d3d688615",
+            "readOn": "2026-12-24",
+            "file": "jp/kihatsu0520-6.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The article itself has no number. The 28 °C and 31 °C come from circular 基発0520第6号 of 20 May 2025, which explains 'hot place'.",
+    "It asks for preparation. It sets no rest time and does not stop work."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/jp-2025.json",
+    "lawyerReviewed": false
+  }
+}

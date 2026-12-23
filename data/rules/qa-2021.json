@@ -1,0 +1,151 @@
+{
+  "id": "qa-2021",
+  "law": "qa",
+  "country": "QA",
+  "name": {
+    "en": "Qatar",
+    "hi": "क़तर"
+  },
+  "instrument": "Ministerial Decision 17 of 2021 on precautions to protect workers from heat stress",
+  "authority": "Minister of Administrative Development, Labour and Social Affairs",
+  "kind": "binding",
+  "inForce": {
+    "from": "2021-05-27",
+    "to": null
+  },
+  "scope": {
+    "en": "Workplaces in Qatar. The midday ban is for work in the sun or in open places without shade and ventilation. Oil and gas projects are left out.",
+    "hi": "क़तर के कार्यस्थल। दोपहर की रोक धूप में या बिना छाया और हवा वाली खुली जगहों के काम के लिए है। तेल और गैस परियोजनाएँ बाहर हैं।"
+  },
+  "legalMeasure": {
+    "en": "The WBGT announced by the Ministry, or read by the company on site with an approved device.",
+    "hi": "मंत्रालय का घोषित WBGT, या कंपनी का मौके पर मान्य यंत्र से पढ़ा WBGT।"
+  },
+  "clauses": [
+    {
+      "id": "qa-4-9",
+      "article": "Ministerial Decision 17 of 2021, Article 4(9)",
+      "quote": {
+        "lang": "ar",
+        "text": "رصد وتسجيل مستويات الظروف المناخية في مكان العمل، وإيقاف العمل في أماكن العمل التي يزيد مؤشر الحرارة لجهاز البُصيلمة الرطبة الكروية على (32,1) درجة."
+      },
+      "translation": {
+        "en": "Monitor and record the climatic conditions at the workplace, and stop work in workplaces where the wet-bulb globe temperature index exceeds (32.1) degrees.",
+        "hi": "कार्यस्थल की मौसमी स्थिति पर नज़र रखना और उसे दर्ज करना, और जिन कार्यस्थलों पर वेट-बल्ब ग्लोब तापमान सूचकांक (32.1) डिग्री से ज़्यादा हो वहाँ काम रोकना।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://almeezan.qa/legislations/ministerial-decision/2021/17/general",
+        "sha256": "cd7f4f3e170676615d3c9f229450d1ec3f5e0519ca71a3837b869c369dc2eb85",
+        "readOn": "2026-12-24",
+        "file": "qa-ar/legislation.json"
+      },
+      "when": {
+        "measure": "wbgt_c",
+        "op": "gt",
+        "value": 32.1,
+        "unit": "C",
+        "averaging": "instant"
+      },
+      "duty": {
+        "kind": "stop",
+        "strength": "required",
+        "text": {
+          "en": "stop work",
+          "hi": "काम रोकना"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Companies working on oil and gas projects are outside this decision (Article 8).",
+          "hi": "तेल और गैस परियोजनाओं की कंपनियाँ इस फ़ैसले के बाहर हैं (अनुच्छेद 8)।"
+        }
+      ],
+      "support": [
+        {
+          "article": "Ministerial Decision 17 of 2021, Article 8",
+          "quote": {
+            "lang": "ar",
+            "text": "لا تسري أحكام هذا القرار على الأعمال التي تؤديها الشركات التي تعمل في مشروعات النفط والغاز"
+          },
+          "translation": {
+            "en": "The provisions of this Decision do not apply to work done by companies working on oil and gas projects.",
+            "hi": "इस फ़ैसले के नियम उन कंपनियों के काम पर लागू नहीं होते जो तेल और गैस परियोजनाओं में काम करती हैं।",
+            "status": "machine-drafted"
+          },
+          "source": {
+            "url": "https://almeezan.qa/legislations/ministerial-decision/2021/17/general",
+            "sha256": "cd7f4f3e170676615d3c9f229450d1ec3f5e0519ca71a3837b869c369dc2eb85",
+            "readOn": "2026-12-24",
+            "file": "qa-ar/legislation.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qa-2",
+      "article": "Ministerial Decision 17 of 2021, Article 2",
+      "quote": {
+        "lang": "ar",
+        "text": "تُحدد ساعات العمل، للأعمال التي تؤدى تحت الشمس أو في أماكن العمل المكشوفة وفي غير أماكن العمل المظللة والمزودة بالتهوية، خلال المدة من (1) يونيو وحتى (15) سبتمبر من كل عام، بحيث لا يجوز مباشرة العمل في الفترة من الساعة العاشرة صباحاً حتى الساعة الثالثة والنصف مساءً."
+      },
+      "translation": {
+        "en": "For work done under the sun, or in open workplaces that are not shaded and ventilated, working hours from 1 June to 15 September each year are set so that work may not be carried out from ten in the morning until half past three in the afternoon.",
+        "hi": "धूप में या ऐसी खुली जगहों पर होने वाले काम के लिए जो छायादार और हवादार नहीं हैं, हर साल 1 जून से 15 सितंबर तक काम के घंटे ऐसे तय होंगे कि सुबह दस बजे से दोपहर साढ़े तीन बजे तक काम नहीं किया जा सकता।",
+        "status": "machine-drafted"
+      },
+      "source": {
+        "url": "https://almeezan.qa/legislations/ministerial-decision/2021/17/general",
+        "sha256": "cd7f4f3e170676615d3c9f229450d1ec3f5e0519ca71a3837b869c369dc2eb85",
+        "readOn": "2026-12-24",
+        "file": "qa-ar/legislation.json"
+      },
+      "when": {
+        "all": [
+          {
+            "setting": {
+              "where": [
+                "outdoor-sun"
+              ]
+            }
+          },
+          {
+            "season": {
+              "from": "06-01",
+              "to": "09-15"
+            }
+          },
+          {
+            "clock": {
+              "from": "10:00",
+              "to": "15:30"
+            }
+          }
+        ]
+      },
+      "duty": {
+        "kind": "stop",
+        "strength": "required",
+        "text": {
+          "en": "no work from 10:00 to 15:30",
+          "hi": "10:00 से 15:30 तक काम नहीं"
+        }
+      },
+      "exceptions": [
+        {
+          "en": "Companies working on oil and gas projects are outside this decision (Article 8).",
+          "hi": "तेल और गैस परियोजनाओं की कंपनियाँ इस फ़ैसले के बाहर हैं (अनुच्छेद 8)।"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The Arabic says 'exceeds'. The ILO's table of thresholds prints the same number with 'at least'.",
+    "The ministry's announced value may differ from any estimate made here."
+  ],
+  "encoded": {
+    "first": "2026-12-24, AI model (Claude), first reading of the text",
+    "second": "2026-12-24, AI model (Claude), read again from the text; see data/second-reading/qa-2021.json",
+    "lawyerReviewed": false
+  }
+}
