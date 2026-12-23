@@ -1,0 +1,266 @@
+{
+ "note": "A applied; O may apply, estimate over the limit; u may apply, estimate under the limit; . did not apply. Columns are local clock hours 00-23, each read at half past.",
+ "hours": [
+  {
+   "hour": 0,
+   "air_c": 32.2,
+   "rh": 71,
+   "wbgt_c": 28.92,
+   "wbgt_lo": 28.02,
+   "wbgt_hi": 30.72,
+   "heat_index_f": 106.5,
+   "kma_c": 33.6
+  },
+  {
+   "hour": 1,
+   "air_c": 31.8,
+   "rh": 73,
+   "wbgt_c": 28.78,
+   "wbgt_lo": 27.88,
+   "wbgt_hi": 30.58,
+   "heat_index_f": 105.6,
+   "kma_c": 33.4
+  },
+  {
+   "hour": 2,
+   "air_c": 31.5,
+   "rh": 74,
+   "wbgt_c": 28.61,
+   "wbgt_lo": 27.71,
+   "wbgt_hi": 30.41,
+   "heat_index_f": 104.6,
+   "kma_c": 33.1
+  },
+  {
+   "hour": 3,
+   "air_c": 30.8,
+   "rh": 77,
+   "wbgt_c": 28.29,
+   "wbgt_lo": 27.39,
+   "wbgt_hi": 30.09,
+   "heat_index_f": 102.6,
+   "kma_c": 32.7
+  },
+  {
+   "hour": 4,
+   "air_c": 30.4,
+   "rh": 78,
+   "wbgt_c": 28.01,
+   "wbgt_lo": 27.11,
+   "wbgt_hi": 29.81,
+   "heat_index_f": 100.9,
+   "kma_c": 32.3
+  },
+  {
+   "hour": 5,
+   "air_c": 30.3,
+   "rh": 79,
+   "wbgt_c": 28.09,
+   "wbgt_lo": 26.69,
+   "wbgt_hi": 30.19,
+   "heat_index_f": 100.9,
+   "kma_c": 32.3
+  },
+  {
+   "hour": 6,
+   "air_c": 32.2,
+   "rh": 76,
+   "wbgt_c": 30.18,
+   "wbgt_lo": 28.68,
+   "wbgt_hi": 31.88,
+   "heat_index_f": 110.1,
+   "kma_c": 34
+  },
+  {
+   "hour": 7,
+   "air_c": 33.6,
+   "rh": 75,
+   "wbgt_c": 32.21,
+   "wbgt_lo": 29.71,
+   "wbgt_hi": 34.01,
+   "heat_index_f": 118.2,
+   "kma_c": 35.4
+  },
+  {
+   "hour": 8,
+   "air_c": 34.9,
+   "rh": 71,
+   "wbgt_c": 33.41,
+   "wbgt_lo": 30.91,
+   "wbgt_hi": 35.21,
+   "heat_index_f": 123,
+   "kma_c": 36.4
+  },
+  {
+   "hour": 9,
+   "air_c": 35.6,
+   "rh": 64,
+   "wbgt_c": 33.55,
+   "wbgt_lo": 31.05,
+   "wbgt_hi": 35.25,
+   "heat_index_f": 120.3,
+   "kma_c": 36.4
+  },
+  {
+   "hour": 10,
+   "air_c": 36.8,
+   "rh": 54,
+   "wbgt_c": 33.65,
+   "wbgt_lo": 31.45,
+   "wbgt_hi": 35.35,
+   "heat_index_f": 117.2,
+   "kma_c": 36.7
+  },
+  {
+   "hour": 11,
+   "air_c": 38.3,
+   "rh": 49,
+   "wbgt_c": 34.43,
+   "wbgt_lo": 32.23,
+   "wbgt_hi": 36.13,
+   "heat_index_f": 120,
+   "kma_c": 37.6
+  },
+  {
+   "hour": 12,
+   "air_c": 39.5,
+   "rh": 46,
+   "wbgt_c": 35.06,
+   "wbgt_lo": 32.86,
+   "wbgt_hi": 36.76,
+   "heat_index_f": 123,
+   "kma_c": 38.5
+  },
+  {
+   "hour": 13,
+   "air_c": 40.1,
+   "rh": 44,
+   "wbgt_c": 35.41,
+   "wbgt_lo": 32.51,
+   "wbgt_hi": 36.91,
+   "heat_index_f": 123.8,
+   "kma_c": 38.8
+  },
+  {
+   "hour": 14,
+   "air_c": 40.5,
+   "rh": 41,
+   "wbgt_c": 35.25,
+   "wbgt_lo": 31.25,
+   "wbgt_hi": 36.75,
+   "heat_index_f": 122.3,
+   "kma_c": 38.8
+  },
+  {
+   "hour": 15,
+   "air_c": 40.6,
+   "rh": 40,
+   "wbgt_c": 34.55,
+   "wbgt_lo": 30.55,
+   "wbgt_hi": 36.05,
+   "heat_index_f": 121.7,
+   "kma_c": 38.8
+  },
+  {
+   "hour": 16,
+   "air_c": 40,
+   "rh": 42,
+   "wbgt_c": 33.91,
+   "wbgt_lo": 31.21,
+   "wbgt_hi": 36.01,
+   "heat_index_f": 121,
+   "kma_c": 38.4
+  },
+  {
+   "hour": 17,
+   "air_c": 36.7,
+   "rh": 55,
+   "wbgt_c": 31.84,
+   "wbgt_lo": 30.34,
+   "wbgt_hi": 33.54,
+   "heat_index_f": 117.6,
+   "kma_c": 36.7
+  },
+  {
+   "hour": 18,
+   "air_c": 35,
+   "rh": 60,
+   "wbgt_c": 30.23,
+   "wbgt_lo": 28.83,
+   "wbgt_hi": 32.33,
+   "heat_index_f": 113.1,
+   "kma_c": 35.5
+  },
+  {
+   "hour": 19,
+   "air_c": 33.5,
+   "rh": 66,
+   "wbgt_c": 29.51,
+   "wbgt_lo": 28.61,
+   "wbgt_hi": 31.31,
+   "heat_index_f": 109.9,
+   "kma_c": 34.5
+  },
+  {
+   "hour": 20,
+   "air_c": 32.8,
+   "rh": 73,
+   "wbgt_c": 29.74,
+   "wbgt_lo": 28.84,
+   "wbgt_hi": 31.54,
+   "heat_index_f": 111.4,
+   "kma_c": 34.4
+  },
+  {
+   "hour": 21,
+   "air_c": 33.7,
+   "rh": 71,
+   "wbgt_c": 30.35,
+   "wbgt_lo": 29.45,
+   "wbgt_hi": 32.15,
+   "heat_index_f": 115.2,
+   "kma_c": 35.1
+  },
+  {
+   "hour": 22,
+   "air_c": 33,
+   "rh": 71,
+   "wbgt_c": 29.68,
+   "wbgt_lo": 28.78,
+   "wbgt_hi": 31.48,
+   "heat_index_f": 111,
+   "kma_c": 34.4
+  },
+  {
+   "hour": 23,
+   "air_c": 31.9,
+   "rh": 74,
+   "wbgt_c": 29,
+   "wbgt_lo": 28.1,
+   "wbgt_hi": 30.8,
+   "heat_index_f": 106.9,
+   "kma_c": 33.6
+  }
+ ],
+ "rows": {
+  "qa-4-9 WBGT>32.1": ".......OOOOOOOOOOuu..u..",
+  "sg WBGT>=31": "......uOOOOOOOOOOOuuuuu.",
+  "sg WBGT>=32": ".......OOOOOOOOOOuu..u..",
+  "sg WBGT>=33": ".......uOOOOOOOOOu......",
+  "ca air>80F": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "ca air>=95F": ".......uuOOAAAAAAOOuuuu.",
+  "wa air>=80F": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "wa air>=90F": "uuuuuuuOOAAAAAAAAAOOOOOu",
+  "wa air>=100F": ".........uuOOOOOOu......",
+  "or HI>=80": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "or HI>=90": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "or HI>=95": "AAAAOOAAAAAAAAAAAAAAAAAA",
+  "or HI>=100": "AOOOOOAAAAAAAAAAAAAAAAAA",
+  "or HI>=105": "OOuuuuOAAAAAAAAAAAAOAAOO",
+  "kr AT>=31 (law began 2025-07-17)": "AAAAOOAAAAAAAAAAAAAAAAAA",
+  "kr AT>=33 (law began 2025-07-17)": "OOOuuuOAAAAAAAAAAAAOOAOO",
+  "jp hot place (law began 2025-06-01)": "AOOOOOAAAAAAAAAAAAAAAAAA",
+  "niosh REL 415W >26.592": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "niosh RAL 415W >22.986": "AAAAAAAAAAAAAAAAAAAAAAAA"
+ }
+}

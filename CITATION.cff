@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it.
 title: HeatClause
-abstract: Same heat, different law: hour by hour, what each country's heat-at-work rule required, with the clause quoted.
+abstract: "Same heat, different law: hour by hour, what each country's heat-at-work rule required, with the clause quoted."
 type: software
 authors:
   - given-names: Anup Kumar
