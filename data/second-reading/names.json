@@ -1,0 +1,59 @@
+{
+ "note": "The second reader named the Japanese clauses before the rule files existed. Each difference the comparison finds is settled here in words.",
+ "clauses": {
+  "jp-612-2-2025": "jp-2025-1",
+  "jp-612-2-2025-b": "jp-2025-2",
+  "jp-612-2-2026": "jp-2026-1",
+  "jp-612-2-2026-b": "jp-2026-2"
+ },
+ "settled": [
+  {
+   "rule": "in-1998",
+   "clause": "in-1998-165",
+   "fact": "limits",
+   "settled": "Both readers found 29 °C. It is a limit for the air of a tunnel, which this tool does not evaluate, so the rule file quotes it and leaves the condition empty."
+  },
+  {
+   "rule": "in-ga-factories",
+   "clause": "ga-24",
+   "fact": "schedule",
+   "settled": "One rule, two limits. The rule files split it: ga-24 is the flat 30 °C, ga-24-schedule is the table."
+  },
+  {
+   "rule": "in-ga-factories",
+   "clause": "ga-24",
+   "fact": "shadeAbove",
+   "settled": "As above. The allowance for damp air outside belongs to the table only: the proviso raises \"the maximum wet-bulb temperature allowed\" in the Schedule."
+  },
+  {
+   "rule": "in-ga-factories",
+   "clause": "ga-24-schedule",
+   "fact": "clause",
+   "settled": "As above. The numbers are the same as in the second reading of ga-24."
+  },
+  {
+   "rule": "us-ca-2015",
+   "clause": "ca-e",
+   "fact": "sectors",
+   "settled": "The section also lists landscaping, oil and gas, and heavy transport. The tool offers three kinds of work, so for \"other\" it answers \"cannot say\" instead of yes or no."
+  },
+  {
+   "rule": "us-or-2022",
+   "clause": "or-b",
+   "fact": "clause",
+   "settled": "The second reader left out plan B because it sets no number of its own. The rule file names it so that the reader sees all three plans, and does not evaluate it."
+  },
+  {
+   "rule": "us-or-2022",
+   "clause": "or-3",
+   "fact": "limits",
+   "settled": "The 90 °F is the exemption for rest and light work, which ends there. The second reader wrote it as a remark."
+  },
+  {
+   "rule": "us-or-2022",
+   "clause": "or-4",
+   "fact": "limits",
+   "settled": "As for or-3."
+  }
+ ]
+}
