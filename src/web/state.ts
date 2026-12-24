@@ -46,7 +46,7 @@ function parsePlace(s: string): { city: City | null; place: Place } | null {
 /** Reads an address. Anything it does not understand falls back to the opening day, never to an error. */
 export function parseView(hash: string): View {
   const [path = '', ...rest] = hash.replace(/^#/, '').split('&');
-  const [where = '', date = '', hour = ''] = decodeURIComponent(path).split('/');
+  const [where = '', date = '', hour = ''] = path.replaceAll('%2C', ',').split('/');
   const found = parsePlace(where);
   if (!found || !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date)))
     return parseView(`${OPENING}${rest.length ? `&${rest.join('&')}` : ''}`);

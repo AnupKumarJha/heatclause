@@ -17,15 +17,26 @@ export function Sheet({ title, onClose, children, subject }: Props) {
   const t = useText();
   const wide = useWide();
   const box = useRef<HTMLDialogElement>(null);
+  /** Where the keyboard was, so that closing puts it back. */
+  const opener = useRef<Element | null>(null);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
+    opener.current ??= document.activeElement;
     if (el.open) el.close();
     if (wide) el.show();
     else el.showModal();
   }, [wide]);
+  useEffect(
+    () => () => {
+      if (opener.current instanceof HTMLElement && opener.current.isConnected) opener.current.focus();
+    },
+    [],
+  );
   useEffect(() => {
     const el = box.current;
+    if (document.activeElement && !el?.contains(document.activeElement))
+      opener.current = document.activeElement;
     el?.scrollTo(0, 0);
     el?.querySelector('h2')?.focus({ preventScroll: true });
   }, [subject]);

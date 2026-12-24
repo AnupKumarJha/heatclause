@@ -58,8 +58,9 @@ function useView() {
   const [view, setView] = useState(() => parseView(location.hash));
   const [open, setOpen] = useState<Open | null>(null);
   useEffect(() => {
-    const state = open ? { open } : null;
-    history.replaceState(state, '', formatView(view));
+    // Browsers refuse an address that changes too often, and a drag across the day would do that.
+    const timer = setTimeout(() => history.replaceState(open ? { open } : null, '', formatView(view)), 120);
+    return () => clearTimeout(timer);
   }, [view, open]);
   useEffect(() => {
     const back = () => {

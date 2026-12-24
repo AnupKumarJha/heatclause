@@ -43,6 +43,30 @@ const walk = (node) => {
 for (const f of readdirSync(join(root, 'data/rules')))
   walk(JSON.parse(readFileSync(join(root, 'data/rules', f), 'utf8')));
 
+/** The characters a font can draw, read from its character map (formats 4 and 12, which are all these fonts use). */
+function drawn(font) {
+  const u16 = (o) => font.readUInt16BE(o);
+  const u32 = (o) => font.readUInt32BE(o);
+  const found = new Set();
+  const tables = Array.from({ length: u16(4) }, (_, i) => 12 + i * 16);
+  const cmap = u32(tables.find((o) => font.toString('latin1', o, o + 4) === 'cmap') + 8);
+  for (let i = 0; i < u16(cmap + 2); i++) {
+    const at = cmap + u32(cmap + 4 + i * 8 + 4);
+    if (u16(at) === 12)
+      for (let g = at + 16; g < at + 16 + u32(at + 12) * 12; g += 12)
+        for (let c = u32(g); c <= u32(g + 4); c++) found.add(c);
+    if (u16(at) === 4) {
+      const n = u16(at + 6);
+      for (let s = 0; s < n; s += 2)
+        for (let c = u16(at + 16 + n + s); c <= u16(at + 14 + s) && c < 0xffff; c++) found.add(c);
+    }
+  }
+  return found;
+}
+
+// The Chinese file lacks the one-character ℃. The Japanese font draws it, and style.css lists it second for Chinese.
+if (used.zh.delete('℃')) used.ja.add('℃');
+
 const out = join(root, 'src/web/fonts');
 mkdirSync(out, { recursive: true });
 for (const [name, file] of Object.entries(WHOLE))
@@ -51,6 +75,9 @@ for (const [lang, file] of Object.entries(FONTS)) {
   const font = readFileSync(require.resolve(`@fontsource/${file}`));
   // Letters and digits below U+0250 come from Noto Serif, so that numbers look the same in every statute.
   const text = [...used[lang]].filter((c) => c.codePointAt(0) > 0x24f).join('');
+  const can = drawn(await subsetFont(font, text, { targetFormat: 'truetype' }));
+  const missing = [...text].filter((c) => !can.has(c.codePointAt(0)));
+  if (missing.length) throw new Error(`The ${lang} font cannot draw: ${missing.join(' ')}`);
   const small = await subsetFont(font, text, { targetFormat: 'woff2' });
   writeFileSync(join(out, `${lang}.woff2`), small);
   console.log(`${lang}: ${[...text].length} characters, ${Math.round(small.length / 1024)} KB`);
