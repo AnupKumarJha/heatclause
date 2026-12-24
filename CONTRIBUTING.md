@@ -16,7 +16,7 @@ npm run dev      # the site, with live reload
 npm run verify   # lint, types, tests, build and proof: what a pull request must pass
 ```
 
-Node 20 or newer. There is no server, database or API key.
+Node 22 or newer. There is no server, database or API key.
 
 ## Rules for changes
 

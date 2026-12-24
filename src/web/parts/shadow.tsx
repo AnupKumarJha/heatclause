@@ -60,7 +60,14 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
   const chosen = columns.findIndex((c) => at >= c.startUtc && at < c.endUtc);
   const body = standing(x(at), ground, tall);
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      role={label ? 'img' : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : 'true'}
+    >
       <clipPath id={clip}>
         <path d={dark} />
       </clipPath>

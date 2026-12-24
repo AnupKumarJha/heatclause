@@ -10,7 +10,15 @@
     "url": "git+https://github.com/AnupKumarJha/heatclause.git"
   },
   "bugs": "https://github.com/AnupKumarJha/heatclause/issues",
-  "keywords": [],
+  "keywords": [
+    "heat",
+    "wbgt",
+    "labour-law",
+    "occupational-safety",
+    "rules-as-code",
+    "climate",
+    "open-data"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"

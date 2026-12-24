@@ -221,6 +221,13 @@ const kr = (kmaC: number) => hourOf('kr-2025', { kmaC: exact(kmaC) });
 const krDuty = (id: string) => rule('kr-2025').clauses.find((c) => c.id === id)?.duty as Duty;
 const krLaw = async (date: string) => lawOf(await day('seoul', date, 12), 'kr').status;
 
+/** Two statuses in words, so that the proof page reads without knowing the library's names. */
+const inWords: Record<string, string> = {
+  notInForce: 'not yet in force',
+  evaluated: 'in force',
+};
+const began = (before: string, after: string) => [before, after].map((x) => inWords[x] ?? x).join(', then ');
+
 const korea: Group = {
   id: 'korea',
   title: 'South Korea: apparent temperature',
@@ -254,8 +261,8 @@ const korea: Group = {
       'K4',
       'The rule began on 17 July 2025: asked on the 16th and the 17th',
       { ...clauseSource('kr-2025', 'kr-560-3'), where: 'amendment note 신설 2025. 7. 17.' },
-      'notInForce, evaluated',
-      async () => `${await krLaw('2025-07-16')}, ${await krLaw('2025-07-17')}`,
+      'not yet in force, then in force',
+      async () => began(await krLaw('2025-07-16'), await krLaw('2025-07-17')),
     ),
   ],
 };
@@ -285,15 +292,18 @@ const japan: Group = {
       'J4',
       'The rule began on 1 June 2025',
       clauseSource('jp-2025', 'jp-612-2-2025'),
-      'notInForce, evaluated',
-      async () => `${(await jpOn('2025-05-31')).status}, ${(await jpOn('2025-06-01')).status}`,
+      'not yet in force, then in force',
+      async () => began((await jpOn('2025-05-31')).status, (await jpOn('2025-06-01')).status),
     ),
     check(
       'J5',
       'Its wording changed on 1 April 2026',
       clauseSource('jp-2026', 'jp-612-2-2026'),
-      'jp-2025, jp-2026',
-      async () => `${(await jpOn('2026-03-31')).version}, ${(await jpOn('2026-04-01')).version}`,
+      'the 2025 text, then the 2026 text',
+      async () =>
+        [await jpOn('2026-03-31'), await jpOn('2026-04-01')]
+          .map((r) => (r.version ?? 'none').replace(/^jp-(\d+)$/, 'the $1 text'))
+          .join(', then '),
     ),
   ],
 };
@@ -447,28 +457,30 @@ const india: Group = {
       'N1',
       "India's 1998 temperature is for tunnels, with nothing for work in the sun",
       clauseSource('in-1998', 'in-1998-165'),
-      'noNumber; 29 °C for tunnels',
+      'no number for work in the sun; 29 °C for tunnels',
       async () => {
         const r = lawOf(await day('patna', '2024-05-30', 13), 'in');
         const quote = rule('in-1998').clauses[0]?.quote.text ?? '';
         const tunnels = /twenty-nine degree centigrade/.test(quote) && /tunnelling/.test(quote);
-        return `${r.status}; ${tunnels ? '29 °C for tunnels' : 'not found'}`;
+        return `${r.status === 'noNumber' ? 'no number for work in the sun' : r.status}; ${tunnels ? '29 °C for tunnels' : 'not found'}`;
       },
     ),
     check(
       'N2',
       'The 2026 central rules start on 8 May 2026 and give no number',
       { ...clauseSource('in-2026', 'in-31-vii'), where: 'G.S.R. 345(E), rule 31(vii)' },
-      'in-1998 noNumber, in-2026 noNumber',
+      '7 May: 1998 rules, no number; 8 May: 2026 rules, no number',
       async () =>
         (
           await Promise.all(
             ['2026-05-07', '2026-05-08'].map(async (d) => {
               const r = lawOf(await day('patna', d, 13), 'in');
-              return `${r.version} ${r.status}`;
+              const rules =
+                r.version === 'in-1998' ? '1998 rules' : r.version === 'in-2026' ? '2026 rules' : r.version;
+              return `${Number(d.slice(8))} May: ${rules}, ${r.status === 'noNumber' ? 'no number' : r.status}`;
             }),
           )
-        ).join(', '),
+        ).join('; '),
     ),
   ],
 };
