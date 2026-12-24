@@ -32,6 +32,8 @@ export const S = {
   noNumberHere: { en: 'No number for this work.', hi: 'इस काम के लिए कोई संख्या नहीं।' },
   noDuty: { en: 'no duty found at this hour', hi: 'इस घंटे कोई कर्तव्य नहीं मिला' },
   mayApply: { en: 'may have applied: {duty}', hi: 'लागू हो सकता था: {duty}' },
+  ifHere: { en: 'If these laws applied here:', hi: 'अगर ये कानून यहाँ लागू होते:' },
+  ifPlan: { en: '{duty}, if the employer chose {plan}', hi: '{duty}, अगर नियोक्ता ने {plan} चुनी हो' },
   noHome: {
     en: 'No heat rule for this place is encoded here.',
     hi: 'इस जगह का कोई गर्मी नियम यहाँ शामिल नहीं है।',
@@ -39,6 +41,10 @@ export const S = {
   wbgtLine: {
     en: 'WBGT {v}, probably {lo} to {hi}. WBGT is one number for heat, humidity, sun and wind.',
     hi: 'WBGT {v}, शायद {lo} से {hi}। WBGT गर्मी, नमी, धूप और हवा का एक साझा अंक है।',
+  },
+  wbgtHigh: {
+    en: 'WBGT {v}, though a meter could have read anything from {lo} to {hi}. WBGT is one number for heat, humidity, sun and wind.',
+    hi: 'WBGT {v}, पर मीटर {lo} से {hi} के बीच कुछ भी दिखा सकता था। WBGT गर्मी, नमी, धूप और हवा का एक साझा अंक है।',
   },
   wbgtMeter: {
     en: 'WBGT {v}, read on a meter. WBGT is one number for heat, humidity, sun and wind.',
@@ -48,9 +54,13 @@ export const S = {
     en: 'This hour uses your meter reading. The other hours are estimated from weather data.',
     hi: 'इस घंटे में आपकी मीटर रीडिंग ली गई है। बाकी घंटे मौसम के आँकड़ों से अनुमान हैं।',
   },
-  meterAgreed: {
-    en: 'When our WBGT estimates were over {limit} °C, a meter agreed in {a} of {b} hours.',
-    hi: 'जब हमारे WBGT अनुमान {limit} °C से ऊपर थे, {b} में से {a} घंटों में मीटर सहमत था।',
+  meterMostly: {
+    en: 'Of {b} estimates of {limit} °C or more tried against meters in Japan and Singapore, the meter reached {limit} °C too in {a}.',
+    hi: 'जापान और सिंगापुर में {limit} °C या ज़्यादा के {b} अनुमान मीटर से मिलाए गए। {a} में मीटर भी {limit} °C तक पहुँचा।',
+  },
+  meterRarely: {
+    en: 'An estimate this high usually reads too hot. Of {b} estimates of {limit} °C or more tried against meters in Japan and Singapore, the meter reached {limit} °C in only {a}, and half were at least {gap} °C too hot.',
+    hi: 'इतना ऊँचा अनुमान अक्सर असल से ज़्यादा होता है। जापान और सिंगापुर में {limit} °C या ज़्यादा के {b} अनुमान मीटर से मिलाए गए: मीटर सिर्फ़ {a} में {limit} °C तक पहुँचा, और आधे अनुमान कम से कम {gap} °C ज़्यादा थे।',
   },
   noWeather: { en: 'No weather for this hour.', hi: 'इस घंटे का मौसम का आँकड़ा नहीं है।' },
 
@@ -92,21 +102,36 @@ export const S = {
     hi: 'जो कानून लागू था, उसकी रेखा से छाया नीचे लटकती है। छाया जितनी गहरी, काम में उतना बड़ा बदलाव: काम रोकना, फिर आराम, फिर प्रक्रियाएँ, फिर छाया और पानी। चुप कानून तेज़ धूप में एक नंगी रेखा है।',
   },
   keyApplied: { en: 'Applied', hi: 'लागू था' },
-  keyOver: { en: 'May have applied, estimate over the limit', hi: 'लागू हो सकता था, अनुमान सीमा से ऊपर' },
+  keyOver: {
+    en: 'May have applied, the estimate is over the limit or a condition cannot be checked',
+    hi: 'लागू हो सकता था, अनुमान सीमा से ऊपर है या कोई शर्त जाँची नहीं जा सकती',
+  },
   keyUnder: {
     en: 'May have applied, estimate just under',
     hi: 'लागू हो सकता था, अनुमान सीमा से थोड़ा नीचे',
   },
-  keyUnknown: { en: 'Cannot say', hi: 'कह नहीं सकते' },
-  keyNot: { en: 'No duty found', hi: 'कोई कर्तव्य नहीं मिला' },
-  keyNotYet: { en: 'Not yet law', hi: 'तब कानून नहीं था' },
-  ill: {
-    en: 'Someone ill from heat now? Move them to shade, cool them with water, call emergency services. In India: 112.',
-    hi: 'कोई अभी गर्मी से बीमार है? उसे छाया में ले जाएँ, पानी से ठंडा करें, आपात सेवा को बुलाएँ। भारत में: 112.',
+  keyUnknown: {
+    en: 'Cannot say, for want of a reading or of the law of that day',
+    hi: 'कह नहीं सकते, क्योंकि रीडिंग या उस दिन का कानून हमारे पास नहीं है',
   },
+  keyNot: { en: 'No duty found', hi: 'कोई कर्तव्य नहीं मिला' },
+  keyNotCovered: { en: 'Not for this kind of work', hi: 'इस तरह के काम के लिए नहीं' },
+  ill: {
+    en: 'Someone ill from heat now? Move them to shade, cool them with water, call emergency services.',
+    hi: 'कोई अभी गर्मी से बीमार है? उसे छाया में ले जाएँ, पानी से ठंडा करें, आपात सेवा को बुलाएँ।',
+  },
+  illIndia: { en: 'In India: 112.', hi: 'भारत में: 112.' },
   weatherBy: { en: 'Weather data by Open-Meteo.com (ECMWF)', hi: 'मौसम के आँकड़े: Open-Meteo.com (ECMWF)' },
   sunUp: { en: 'The sun is {el}° up at {time}.', hi: '{time} पर सूरज {el}° ऊपर है।' },
   sunDown: { en: 'The sun is down at {time}.', hi: '{time} पर सूरज डूबा हुआ है।' },
+  sunUpMid: {
+    en: 'Drawn for {time}, the middle of the hour, with the sun {el}° up.',
+    hi: 'चित्र {time} का है, यानी घंटे के बीच का। सूरज {el}° ऊपर है।',
+  },
+  sunDownMid: {
+    en: 'Drawn for {time}, the middle of the hour. The sun is down.',
+    hi: 'चित्र {time} का है, यानी घंटे के बीच का। सूरज डूबा हुआ है।',
+  },
   shadowLong: {
     en: 'A person 1.6 m tall casts a shadow {m} long.',
     hi: '1.6 मीटर लंबे व्यक्ति की छाया {m} लंबी है।',
@@ -129,8 +154,35 @@ export const S = {
   howClose: { en: 'How close', hi: 'कितना पास' },
   limit: { en: 'Limit: {limit}.', hi: 'सीमा: {limit}।' },
   estimateIs: { en: 'Estimate {v}, probably {lo} to {hi}.', hi: 'अनुमान {v}, शायद {lo} से {hi}।' },
+  estimateHigh: {
+    en: 'Estimate {v}, though a meter could have read anything from {lo} to {hi}.',
+    hi: 'अनुमान {v}, पर मीटर {lo} से {hi} के बीच कुछ भी दिखा सकता था।',
+  },
   readingIs: { en: 'Reading {v}.', hi: 'रीडिंग {v}।' },
   readingWithin: { en: 'Reading {v}, within {lo} to {hi}.', hi: 'रीडिंग {v}, {lo} से {hi} के बीच।' },
+  pickOne: {
+    en: 'The employer had to pick one of these plans',
+    hi: 'नियोक्ता को इनमें से एक योजना चुननी थी',
+  },
+  pickOneNote: {
+    en: 'We do not know which plan was chosen, so none of them is certain. For each we show what it asked at this hour.',
+    hi: 'हमें नहीं पता कि कौन-सी योजना चुनी गई, इसलिए कोई भी पक्की नहीं है। हर एक के नीचे लिखा है कि उसने इस घंटे क्या माँगा।',
+  },
+  planAsked: { en: 'If this plan was chosen: {duty}.', hi: 'अगर यह योजना चुनी गई हो: {duty}।' },
+  planMay: {
+    en: 'If this plan was chosen, it may have asked for {duty}.',
+    hi: 'अगर यह योजना चुनी गई हो, तो इसकी माँग यह हो सकती थी: {duty}।',
+  },
+  planNothing: {
+    en: 'This plan asked for nothing at this hour.',
+    hi: 'इस योजना ने इस घंटे कुछ नहीं माँगा।',
+  },
+  planUnknown: { en: 'Cannot say what this plan asked.', hi: 'इस योजना ने क्या माँगा, कह नहीं सकते।' },
+  planNotWorked: {
+    en: 'Not worked out here. The notes below say why.',
+    hi: 'यहाँ नहीं आँकी गई। वजह नीचे टिप्पणियों में है।',
+  },
+  planText: { en: 'All rows of {plan}, as written', hi: '{plan} की सारी पंक्तियाँ, जैसी लिखी हैं' },
   noTest: {
     en: 'The text gives no number to compare an hour with, so it is quoted and not evaluated.',
     hi: 'पाठ में ऐसी कोई संख्या नहीं जिससे किसी घंटे की तुलना हो, इसलिए इसे उद्धृत किया गया है, जाँचा नहीं गया।',
@@ -182,11 +234,17 @@ export const S = {
   day: { en: 'Day', hi: 'दिन' },
   held: { en: 'Held on this site: {a} to {b}.', hi: 'इस साइट पर मौजूद: {a} से {b}।' },
   hottest: { en: 'Go to the hottest day held', hi: 'सबसे गर्म दिन पर जाएँ' },
-  getWeather: { en: 'Get weather from Open-Meteo', hi: 'Open-Meteo से मौसम लाएँ' },
+  getWeather: { en: 'Get this day from Open-Meteo', hi: 'Open-Meteo से इस दिन का मौसम लाएँ' },
   getting: { en: 'Asking Open-Meteo', hi: 'Open-Meteo से पूछा जा रहा है' },
   sends: {
-    en: 'This sends the place, rounded to about 1 km, and the date to archive-api.open-meteo.com. Nothing else leaves your phone.',
+    en: 'This sends the place, rounded to about 1 km, and the dates to archive-api.open-meteo.com. Nothing else leaves your phone.',
     hi: 'इससे जगह (लगभग 1 किमी तक गोल की हुई) और तारीख़ archive-api.open-meteo.com को जाती है। फ़ोन से और कुछ बाहर नहीं जाता।',
+  },
+  getMonth: { en: 'Get all of {month}', hi: '{month} का पूरा महीना लाएँ' },
+  getSpan: { en: 'Get {a} to {b}', hi: '{a} से {b} तक का मौसम लाएँ' },
+  oneDay: {
+    en: 'One day cannot say how often. Get more weather from Open-Meteo to count a month or a season.',
+    hi: 'एक दिन से यह पता नहीं चलता कि कितनी बार। महीना या पूरा मौसम गिनने के लिए Open-Meteo से और आँकड़े लाएँ।',
   },
   offline: {
     en: 'You are offline. The 13 cities still work.',
@@ -243,6 +301,16 @@ export const S = {
   time: { en: 'Time', hi: 'समय' },
   moreRows: { en: 'and {n} more', hi: 'और {n} पंक्तियाँ' },
   useMany: { en: 'Use {n} readings', hi: '{n} रीडिंग लें' },
+  useOne: { en: 'Use 1 reading', hi: '1 रीडिंग लें' },
+  farOne: {
+    en: 'The weather data puts WBGT between {lo} and {hi} at this hour, and this reading is {v}. Check the figure and the unit.',
+    hi: 'मौसम के आँकड़ों से इस घंटे का WBGT {lo} से {hi} के बीच है, और यह रीडिंग {v} है। अंक और इकाई जाँच लें।',
+  },
+  farAnyway: { en: 'The reading is right, use it', hi: 'रीडिंग सही है, इसे लें' },
+  farMany: {
+    en: '{n} of these WBGT readings are far outside what the weather data gives for their hour, the first at {time}. Check the column and the unit before you use them.',
+    hi: 'इनमें से {n} WBGT रीडिंग अपने घंटे के मौसम के आँकड़ों से बहुत दूर हैं, पहली {time} की। लेने से पहले कॉलम और इकाई जाँच लें।',
+  },
   otherDays: {
     en: 'None of these readings are from {date}. Using them opens {first}.',
     hi: 'इनमें से कोई रीडिंग {date} की नहीं है। इन्हें लेने पर {first} खुलेगा।',
@@ -252,8 +320,8 @@ export const S = {
   yourDraft: { en: 'Your draft. Not a law.', hi: 'आपका मसौदा। यह कानून नहीं है।' },
   draftTitle: { en: 'The missing line', hi: 'खाली पंक्ति' },
   draftIntro: {
-    en: 'India’s rules give no number for work in the sun. Write one, and see which hours it would have reached.',
-    hi: 'भारत के नियमों में धूप में काम के लिए कोई संख्या नहीं है। एक लिखें, और देखें कि वह किन घंटों तक पहुँचती।',
+    en: 'India’s central rules give no number for work in the sun. Write one, and see which hours it would have reached.',
+    hi: 'भारत के केंद्रीय नियमों में धूप में काम के लिए कोई संख्या नहीं है। एक लिखें, और देखें कि वह किन घंटों तक पहुँचती।',
   },
   measure: { en: 'What is measured', hi: 'क्या नापा जाए' },
   reaches: { en: 'reaches', hi: 'तक पहुँचे' },
@@ -278,7 +346,10 @@ export const S = {
     en: 'How often it would have reached {place}, {a} to {b}',
     hi: '{place} में यह कितनी बार पहुँचती, {a} से {b}',
   },
-  oftenDay: { en: 'How often it would have reached this one day', hi: 'इस एक दिन में यह कितनी बार पहुँचती' },
+  oftenDay: {
+    en: 'Hours it would have reached in {place} on {a}',
+    hi: '{place} में {a} को यह कितने घंटों तक पहुँचती',
+  },
   hoursCount: {
     en: '{h} hours on {d} days had weather to test.',
     hi: '{d} दिनों के {h} घंटों का मौसम जाँचा गया।',
@@ -288,8 +359,8 @@ export const S = {
   colOver: { en: 'May have, hours', hi: 'शायद लागू, घंटे' },
   colDays: { en: 'Days with either', hi: 'दोनों में से कोई, दिन' },
   colNote: {
-    en: '“May have” counts hours when the estimate was over the limit but only a meter could settle it. At 32 °C WBGT a meter agreed in only 246 of 2,047 such hours. Each encoded line is counted as if it applied here, on today’s text.',
-    hi: '“शायद लागू” वे घंटे हैं जब अनुमान सीमा से ऊपर था पर पक्का मीटर से ही होता। 32 °C WBGT पर मीटर ऐसे 2,047 में से केवल 246 घंटों में सहमत था। हर कानूनी पंक्ति आज के पाठ से गिनी गई है, मानो वह यहाँ लागू होती।',
+    en: '“May have” counts hours when the estimate was over the limit but only a meter could settle it. At 32 °C WBGT a meter agreed in only {a} of {b} such hours. Each encoded line is counted as if it applied here, on today’s text.',
+    hi: '“शायद लागू” वे घंटे हैं जब अनुमान सीमा से ऊपर था पर पक्का मीटर से ही होता। 32 °C WBGT पर मीटर ऐसे {b} में से केवल {a} घंटों में सहमत था। हर कानूनी पंक्ति आज के पाठ से गिनी गई है, मानो वह यहाँ लागू होती।',
   },
   yourLine: { en: 'Your line', hi: 'आपकी पंक्ति' },
   counting: { en: 'Counting the season', hi: 'पूरा मौसम गिना जा रहा है' },
@@ -342,25 +413,35 @@ export const sentence = (text: string): string => tidy(text.replace(/^./, (c) =>
 
 /**
  * How often a meter met a WBGT limit in hours when the estimate was over it but could not say "applied".
- * From the table in docs/VALIDATION.md, section 3, "What the states were worth".
+ * `gap` is how much hotter than the meter the middle one was. From data/study.json, which a test compares.
  */
-export const METER_AGREED: Record<number, [met: string, of: string]> = {
-  28: ['8,081', '11,025'],
-  29: ['6,385', '9,595'],
-  30: ['3,903', '7,258'],
-  31: ['1,518', '4,453'],
-  32: ['246', '2,047'],
+export const METER_AGREED: Record<number, { met: number; of: number; gap: number }> = {
+  28: { met: 8369, of: 11346, gap: 1.1 },
+  29: { met: 6637, of: 9878, gap: 1.2 },
+  30: { met: 3933, of: 7303, gap: 1.4 },
+  31: { met: 1523, of: 4464, gap: 1.7 },
+  32: { met: 246, of: 2048, gap: 2.5 },
 };
+
+/** What an estimate at or over a WBGT limit was worth when it was tried against meters, as a sentence and its values. */
+export function agreedWords(limitC: number): { text: Bi; values: Record<string, string | number> } | null {
+  const limit = Math.min(32, Math.floor(limitC));
+  const m = METER_AGREED[limit];
+  if (!m) return null;
+  const values = { limit, a: m.met.toLocaleString('en'), b: m.of.toLocaleString('en'), gap: m.gap };
+  return { text: m.met * 2 < m.of ? S.meterRarely : S.meterMostly, values };
+}
 
 /** Puts values into "{name}" gaps. */
 export const fill = (text: string, values: Record<string, string | number>): string =>
   text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
 
-/** "Oregon's law", but "India's rules" and "Singapore's rule", because not all of them are statutes. */
+/** "Oregon's law", but "India's central rules" and "Singapore's rule", because not all of them are statutes. */
 export function lawOf(law: string, name: Bi): Bi {
-  const noun = law === 'in' ? 'rules' : /^(us|qa)/.test(law) ? 'law' : 'rule';
+  if (law === 'in') return { en: 'India’s central rules', hi: 'भारत के केंद्रीय नियम' };
+  const noun = /^(us|qa)/.test(law) ? 'law' : 'rule';
   const plain = name.en.replace(' State', '');
-  return { en: `${plain}’s ${noun}`, hi: `${name.hi} ${law === 'in' ? 'के नियम' : 'का नियम'}` };
+  return { en: `${plain}’s ${noun}`, hi: `${name.hi} का नियम` };
 }
 
 /** "Thu 30 May 2024". Written out here because phones disagree on how Hindi dates look. */

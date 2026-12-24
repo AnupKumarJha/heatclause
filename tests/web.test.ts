@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_DRAFT, RULES } from '../src/core/index.ts';
-import { curtain, lying, standing } from '../src/web/figure.ts';
+import { curtain, lying, standing, sunAside } from '../src/web/figure.ts';
 import { testWords } from '../src/web/limits.ts';
 import { formatView, OPENING, parseView, typedNumber } from '../src/web/state.ts';
-import { clockWords, fill, S, tidy, weekday } from '../src/web/words.ts';
+import { monthOf } from '../src/web/weather.ts';
+import { clockWords, fill, lawOf, METER_AGREED, S, tidy, weekday } from '../src/web/words.ts';
 
 describe('the address', () => {
   it('opens on Patna, 30 May 2024, at one in the afternoon', () => {
@@ -109,5 +110,55 @@ describe('the words', () => {
       expect(text, f).not.toMatch(/\b(un)?safe\b|\b(il)?legal(ly)?\b|complian|violat|\bbreach/i);
       expect(text, f).not.toMatch(/सुरक्षित|वैध|अनुपालन|उल्लंघन/);
     }
+  });
+});
+
+describe('what the page says about its own evidence', () => {
+  it('quotes the study’s figures as the study has them', () => {
+    const { states } = JSON.parse(readFileSync('data/study.json', 'utf8')) as {
+      states: { limit: number; mayOver: number; mayOverMet: number; mayOverMedianGap: number }[];
+    };
+    expect(METER_AGREED).toEqual(
+      Object.fromEntries(
+        states.map((s) => [s.limit, { met: s.mayOverMet, of: s.mayOver, gap: s.mayOverMedianGap }]),
+      ),
+    );
+  });
+  it('never calls a day before our texts "not yet law", nor India’s central rules India’s', () => {
+    const said = JSON.stringify(S);
+    expect(said).not.toMatch(/not yet law|तब कानून नहीं था/i);
+    expect(said).not.toMatch(/India’s rules|भारत के नियमों/);
+    expect(lawOf('in', { en: 'India, central rules', hi: 'भारत, केंद्रीय नियम' }).en).toBe(
+      'India’s central rules',
+    );
+  });
+});
+
+describe('the sun and a short shadow in the drawing', () => {
+  it('keeps the sun clear of the person at every height', () => {
+    const [tall, r] = [96, 96 / 5.4];
+    for (let up = 0; up <= 210; up += 2)
+      for (const azimuth of [70, 110, 250, 290]) {
+        const aside = Math.abs(sunAside(up, tall, r, azimuth));
+        // The person is 0.2 of their height to each side at the widest.
+        expect(up - r >= tall || aside >= r + tall * 0.2).toBe(true);
+      }
+    expect(sunAside(10, tall, r, 90)).toBeLessThan(0);
+    expect(sunAside(10, tall, r, 270)).toBeGreaterThan(0);
+    expect(sunAside(200, tall, r, 90)).toBeCloseTo(0);
+  });
+  it('draws a short shadow as a pool, not as a second person', () => {
+    const points = (el: number) => lying(0, 0, 96, { elevation: el, azimuth: 200 }, 1).split('L').length;
+    expect(points(80)).toBe(48);
+    expect(points(40)).toBeGreaterThan(200);
+  });
+});
+
+describe('a longer run of weather', () => {
+  it('is the whole month, or as much of it as is over', () => {
+    const now = Date.parse('2026-12-25T10:00Z');
+    expect(monthOf('2026-05-20', now)).toEqual({ from: '2026-05-01', to: '2026-05-31' });
+    expect(monthOf('2024-02-10', now)).toEqual({ from: '2024-02-01', to: '2024-02-29' });
+    expect(monthOf('2026-12-03', now)).toEqual({ from: '2026-12-01', to: '2026-12-24' });
   });
 });

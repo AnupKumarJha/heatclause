@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import { type Column, type Place, sunPosition } from '../../core/index.ts';
-import { curtain, lying, standing } from '../figure.ts';
+import { curtain, lying, standing, sunAside } from '../figure.ts';
 
 const wideQuery = () => window.matchMedia('(min-width: 1000px)');
 
@@ -30,7 +30,16 @@ interface Frame {
 }
 const PHONE = { height: 216, left: 16, right: 16, ground: 166, tall: 72, every: 3 };
 const WIDE = { height: 298, left: 344, right: 24, ground: 228, tall: 96, every: 1 };
-export const PAPER: Frame = { ...WIDE, width: 1000, height: 190, left: 160, right: 0, ground: 145, tall: 64 };
+export const PAPER: Frame = {
+  ...WIDE,
+  width: 1000,
+  height: 172,
+  left: 160,
+  right: 0,
+  ground: 145,
+  tall: 64,
+  every: 0,
+};
 
 interface Day {
   place: Place;
@@ -57,6 +66,7 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
   }, [start, end, width, ground, left, right, place.lat, place.lon]);
 
   const sun = sunPosition(at, place.lat, place.lon);
+  const [up, radius] = [(sun.elevation / 90) * (ground - 18), tall / 5.4];
   const chosen = columns.findIndex((c) => at >= c.startUtc && at < c.endUtc);
   const body = standing(x(at), ground, tall);
   return (
@@ -74,7 +84,12 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
       <rect class="day" width={width} height={height} />
       <path class="ink" d={dark} />
       {sun.elevation > 0 && (
-        <circle class="sun" cx={x(at)} cy={ground - (sun.elevation / 90) * (ground - 18)} r={tall / 5.4} />
+        <circle
+          class="sun"
+          cx={x(at) + sunAside(up, tall, radius, sun.azimuth)}
+          cy={ground - up}
+          r={radius}
+        />
       )}
       <path class="ink person" d={body} />
       {sun.elevation > 0 && (

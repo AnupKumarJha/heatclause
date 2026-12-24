@@ -119,6 +119,7 @@ function Proof() {
     busy.current = true;
     setState('running');
     setResults(new Map());
+    delete document.documentElement.dataset.proof;
     const pause = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 130;
     const seen = new Map<string, Result>();
     for (const check of ALL) {
@@ -127,6 +128,9 @@ function Proof() {
       await new Promise((next) => setTimeout(next, pause));
     }
     setState('done');
+    const { total, match, differs, fail, error } = summarise([...seen.values()]);
+    // For a script that checks the live site: the same totals the page shows.
+    document.documentElement.dataset.proof = JSON.stringify({ total, match, differs, fail: fail + error });
     busy.current = false;
   }
   const at = DAWN + ((NOON - DAWN) * landed.length) / n;

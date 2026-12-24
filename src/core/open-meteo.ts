@@ -24,8 +24,11 @@ export function checkPlace(lat: number, lon: number): Bi | null {
   return null;
 }
 
+/** The last day the archive is sure to hold in full. */
+export const lastDay = (now: number): string => iso(now - DAY);
+
 export function checkDay(date: string, now: number): Bi | null {
-  const last = iso(now - DAY);
+  const last = lastDay(now);
   if (date >= FIRST_DAY && date <= last) return null;
   return {
     en: `Weather is available from ${FIRST_DAY} to ${last}.`,
@@ -33,15 +36,19 @@ export function checkDay(date: string, now: number): Bi | null {
   };
 }
 
-/** Three days around the one asked for, so that every local hour is there in any time zone. */
-export function weatherUrl(lat: number, lon: number, date: string, now: number): string {
-  const t = Date.parse(`${date}T00:00Z`);
+/**
+ * The days asked for and one more at each end, so that every local hour is there in any time zone.
+ *
+ * @param to the last day, when more than one is wanted
+ */
+export function weatherUrl(lat: number, lon: number, date: string, now: number, to = date): string {
+  const [t, end] = [date, to].map((d) => Date.parse(`${d}T00:00Z`)) as [number, number];
   const query = new URLSearchParams({
     // Two decimals is about a kilometre: enough for a 9 km model, and less than a building site's exact address.
     latitude: lat.toFixed(2),
     longitude: lon.toFixed(2),
     start_date: iso(t - DAY),
-    end_date: iso(Math.min(t, now - 2 * DAY) + DAY),
+    end_date: iso(Math.min(end, now - 2 * DAY) + DAY),
     hourly: 'temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,shortwave_radiation',
     wind_speed_unit: 'ms',
     timezone: 'GMT',

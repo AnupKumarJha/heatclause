@@ -60,12 +60,17 @@ function Bar({ page }: { page: PageName }) {
   );
 }
 
-function Foot() {
+function Foot({ page }: { page: PageName }) {
   const t = useText();
   const lang = useLang();
   return (
     <footer class="foot">
-      <p class="ill">{t(S.ill)}</p>
+      {/* The first page knows the place, and says this itself with the number for it. */}
+      {page !== 'main' && (
+        <p class="ill">
+          {t(S.ill)} {t(S.illIndia)}
+        </p>
+      )}
       <p>
         <a href="./sources">{t(S.sources)}</a>
         <a href={REPO}>GitHub</a>
@@ -93,7 +98,7 @@ function Shell({ page, children }: { page: PageName; children: ComponentChildren
     <Language.Provider value={{ lang, set }}>
       <Bar page={page} />
       {children}
-      <Foot />
+      <Foot page={page} />
     </Language.Provider>
   );
 }

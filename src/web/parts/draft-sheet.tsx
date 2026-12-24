@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
+  type City,
   type Clause,
   checkDraft,
   countSeason,
@@ -13,7 +14,6 @@ import {
   type Estimator,
   localClock,
   type Place,
-  type Reading,
   RULES,
   type RuleVersion,
   type SeasonCount,
@@ -24,7 +24,9 @@ import {
 } from '../../core/index.ts';
 import { dayMonth, testWords } from '../limits.ts';
 import { typedNumber } from '../state.ts';
-import { S, tidy } from '../words.ts';
+import { inSeason, type Weather } from '../weather.ts';
+import { agreedWords, S, tidy } from '../words.ts';
+import { AskWeather, longer } from './ask-weather.tsx';
 import { Pick, Typed } from './field.tsx';
 import { today } from './law-sheet.tsx';
 import { download, Statute, useLang, useText } from './shell.tsx';
@@ -38,7 +40,11 @@ interface Props {
   column: number;
   place: Place;
   placeName: string;
-  readings: Reading[];
+  weather: Weather;
+  city: City | null;
+  /** The day shown on the page. */
+  date: string;
+  onWeather: () => void;
   setting: Partial<Setting>;
   estimator: Estimator;
 }
@@ -66,13 +72,26 @@ function Count({
   draft,
   place,
   placeName,
-  readings,
+  weather,
+  city,
+  date,
+  onWeather,
   setting,
   estimator,
 }: Omit<Props, 'onDraft' | 'onRemove' | 'cells' | 'column'>) {
   const t = useText();
   const lang = useLang();
   const [lines, setLines] = useState<Line[] | null>(null);
+  const { from, to } = weather;
+  // A run of weather begins and ends in Greenwich, so it holds pieces of the days on either side. Those are not counted.
+  const readings = useMemo(
+    () =>
+      weather.readings.filter((r) => {
+        const day = localClock(r.utc, place.zone).date;
+        return from <= day && day <= to;
+      }),
+    [weather, place.zone],
+  );
   useEffect(() => {
     // The first count of a season runs the heat model over every hour. Waiting for the hand to pause keeps typing smooth.
     const timer = setTimeout(() => {
@@ -93,13 +112,16 @@ function Count({
 
   if (!lines) return <p aria-live="polite">{t(S.counting)}</p>;
   const total = lines[0]?.count;
-  const from = readings[0] && dateWords(localClock(readings[0].utc, place.zone).date, lang);
-  const to =
-    readings.at(-1) && dateWords(localClock((readings.at(-1) as Reading).utc, place.zone).date, lang);
-  const season = (total?.days ?? 0) > 3;
+  const one = from === to;
+  const [a, b] = [dateWords(from, lang), dateWords(to, lang)];
+  const agreed = agreedWords(32)?.values;
+  // The bundled seasons are what there is for their days. Anything fetched can be made longer.
+  const more = inSeason(city, date)
+    ? []
+    : longer(date, draft.season, lang, t).filter((r) => r.span.from < from || r.span.to > to);
   return (
     <div class="counts" aria-live="polite">
-      <h3>{season ? t(S.often, { place: placeName, a: from ?? '', b: to ?? '' }) : t(S.oftenDay)}</h3>
+      <h3>{t(one ? S.oftenDay : S.often, { place: placeName, a, b })}</h3>
       {total && <p class="note">{t(S.hoursCount, { h: total.hours.toLocaleString('en'), d: total.days })}</p>}
       <table>
         <thead>
@@ -124,7 +146,13 @@ function Count({
           ))}
         </tbody>
       </table>
-      <p class="note">{t(S.colNote)}</p>
+      <p class="note">{t(S.colNote, agreed)}</p>
+      {more.length > 0 && (
+        <>
+          {one && <p>{t(S.oneDay)}</p>}
+          <AskWeather requests={more} place={() => place} onDone={onWeather} />
+        </>
+      )}
     </div>
   );
 }

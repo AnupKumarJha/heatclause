@@ -48,6 +48,7 @@ export {
   checkDay,
   checkPlace,
   FIRST_DAY,
+  lastDay,
   OPEN_METEO,
   readWeather,
   readZone,

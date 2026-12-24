@@ -21,13 +21,17 @@ import {
   type Lang,
   type LawResult,
   lawWords,
+  localClock,
   NOT_ADVICE,
   type Reading,
   RULES,
   type RuleVersion,
   type Setting,
+  STATE_RULES,
   sunPosition,
+  WBGT_HIGH_C,
 } from '../core/index.ts';
+import { PERSON_M } from './figure.ts';
 import { DraftSheet } from './parts/draft-sheet.tsx';
 import { Agreed, LawSheet, Stale, today } from './parts/law-sheet.tsx';
 import { MeterSheet } from './parts/meter-sheet.tsx';
@@ -38,7 +42,7 @@ import { Sheet } from './parts/sheet.tsx';
 import { download, mount, useLang, useText } from './parts/shell.tsx';
 import { type Cell, cellOf, Hatches, hasWeather, lawCells, overHealth, Strip } from './parts/strip.tsx';
 import { formatView, parseView, type View } from './state.ts';
-import { citySeason, inSeason, keepMeter, keptMeter, keptWeather } from './weather.ts';
+import { citySeason, type Weather as Held, inSeason, keepMeter, keptMeter, keptWeather } from './weather.ts';
 import {
   clockWords,
   lawOf,
@@ -97,20 +101,20 @@ function useView() {
   return { view, change, open, show, close };
 }
 
-type Weather = { readings: Reading[] } | 'loading' | 'missing' | 'failed';
+type Weather = Held | 'loading' | 'missing' | 'failed';
 
 function useWeather(view: View, tries: number): Weather {
   const [weather, set] = useState<Weather>('loading');
   const held = inSeason(view.city, view.date);
   useEffect(() => {
     let live = true;
-    if (held && view.city) {
-      citySeason(view.city)
-        .then((readings) => live && set({ readings }))
+    const city = view.city;
+    if (held && city) {
+      citySeason(city)
+        .then((readings) => live && set({ readings, from: city.from, to: city.to }))
         .catch(() => live && set('failed'));
     } else {
-      const kept = keptWeather(view.place, view.date);
-      set(kept ? { readings: kept } : 'missing');
+      set(keptWeather(view.place, view.date) ?? 'missing');
     }
     return () => {
       live = false;
@@ -181,7 +185,8 @@ function Answer(p: {
   );
   const end = lang === 'hi' ? '।' : '.';
   const short = ({ clause, hour: h }: Found) => {
-    const duty = clause.duty.text[lang];
+    const text = clause.duty.text[lang];
+    const duty = clause.option ? t(S.ifPlan, { duty: text, plan: clause.option }) : text;
     if (h.state === 'applied') return duty;
     if (h.lean === 'under') return t(S.justUnder);
     return clause.duty.kind === 'stop' ? t(S.mayStop) : t(S.mayApply, { duty });
@@ -194,8 +199,6 @@ function Answer(p: {
       : home && lawText(home, day.setting, column, hour, false, lang).replace(/^./, (c) => c.toLowerCase());
   const homeLine = home && homeText ? line(home, homeText) : <p class="plain">{t(S.noHome)}</p>;
   const twice = may && may.law === applied?.law ? may : undefined;
-  // A law that answers for its own country comes first. A silent one comes last, where its silence shows.
-  const homeFirst = home?.status === 'evaluated';
   const w = hour.wbgt;
   const metered = hour.readings.some((r) => r.from === 'meter');
   const air = hour.air ? ` ${hour.air.value.toFixed(1)} °C.` : '';
@@ -207,20 +210,21 @@ function Answer(p: {
           {lang === 'hi' ? `${p.placeName} में ${time}।` : `${time} in ${p.placeName}.`}
           {tidy(air)}
         </h1>
-        {homeFirst && homeLine}
+        {/* The place's own law comes first. The others never applied there, and a picture of this block must say so. */}
+        {homeLine}
+        {(applied || may) && <p class="plain">{t(S.ifHere)}</p>}
         {applied && line(applied.law, [applied, ...(twice ? [twice] : [])].map(short).join('; ') + end)}
         {may && !twice && line(may.law, short(may) + end)}
         {!applied && !may && <p>{t(hasWeather(hour) ? S.noneApplied : S.noWeather)}</p>}
         {!applied && !may && hasWeather(hour) && (
           <p class="plain">{healthWords(day.health, hour, column, t)}</p>
         )}
-        {!homeFirst && homeLine}
       </div>
       <p class="advice">{t(NOT_ADVICE)}</p>
       <p class="small">
         {t(metered ? S.someMeter : ESTIMATED)}{' '}
         {w &&
-          t(w.from === 'meter' ? S.wbgtMeter : S.wbgtLine, {
+          t(w.from === 'meter' ? S.wbgtMeter : w.value >= WBGT_HIGH_C ? S.wbgtHigh : S.wbgtLine, {
             v: `${w.value.toFixed(1)} °C`,
             lo: w.lo.toFixed(1),
             hi: `${w.hi.toFixed(1)} °C`,
@@ -279,7 +283,7 @@ function Key() {
     [S.keyUnder, [{ sure: 0, maybe: 4, lean: 'under' }]],
     [S.keyUnknown, [{ sure: 0, maybe: 0, lean: 'over', unknown: true }]],
     [S.keyNot, [{ sure: 0, maybe: 0, lean: 'over' }]],
-    [S.keyNotYet, null, true],
+    [S.keyNotCovered, null, true],
   ];
   return (
     <section class="key">
@@ -351,15 +355,28 @@ function Main() {
 
   const sun = sunPosition(at, view.place.lat, view.place.lon);
   const half = clockWords(here.hour, 30, lang);
-  const long = 1.6 / Math.tan((Math.max(sun.elevation, 0.5) * Math.PI) / 180);
+  const long = PERSON_M / Math.tan((Math.max(sun.elevation, 0.5) * Math.PI) / 180);
   const metres =
     long < 1
       ? `${Math.round(long * 100)} ${lang === 'hi' ? 'सेमी' : 'cm'}`
       : `${long.toFixed(long < 10 ? 1 : 0)} ${lang === 'hi' ? 'मीटर' : 'm'}`;
+  // The person stands in the middle of the hour. Where the weather is for another minute, the caption says which is drawn.
+  const readAt = day?.hours[column]?.clock.minute ?? 0;
   const sunWords =
     sun.elevation > 0
-      ? [t(S.sunUp, { el: Math.round(sun.elevation), time: half }), t(S.shadowLong, { m: metres })]
-      : [t(S.sunDown, { time: half })];
+      ? [
+          t(readAt === 30 ? S.sunUp : S.sunUpMid, { el: Math.round(sun.elevation), time: half }),
+          t(S.shadowLong, { m: metres }),
+        ]
+      : [t(readAt === 30 ? S.sunDown : S.sunDownMid, { time: half })];
+
+  /** The range the weather data alone gives for the hour of a reading, to set a typed figure against. */
+  function estimateAt(utc: number) {
+    if (typeof weather !== 'object' || !estimator || setting.where === 'indoor') return undefined;
+    const hourOf = (x: number) => Math.floor(x / 36e5);
+    const near = weather.readings.filter((r) => hourOf(r.utc) === hourOf(utc));
+    return estimator.hour(view.place, near, setting.where, localClock(utc, view.place.zone)).wbgt;
+  }
 
   function addReadings(added: Reading[], date: string) {
     const taken = new Set(added.map((r) => r.utc));
@@ -389,6 +406,7 @@ function Main() {
     if (possible && outcome) out.push(clauseWords(outcome, possible.duty.text, hour, lang));
     if (l.status === 'noNumber' && rule?.clauses[0])
       out.push(t(S.itSays, { duty: rule.clauses[0].duty.text[lang] }));
+    if (l.law === 'in') out.push(t(STATE_RULES));
     return out;
   };
   const startDraft = () => {
@@ -519,7 +537,7 @@ function Main() {
                       name={l.name[lang]}
                       words={wordsOf(l)}
                       cells={lawCells(l, ruleOf(l))}
-                      broken={l.status === 'notInForce' || l.status === 'outOfScope'}
+                      broken={l.status === 'outOfScope'}
                       column={column}
                       fresh={fresh}
                       rule={ruleOf(l)}
@@ -566,6 +584,9 @@ function Main() {
             </p>
           </>
         )}
+        <p class="ill">
+          {t(S.ill)} {view.place.homeLaw === 'in' && <a href="https://112.gov.in/">{t(S.illIndia)}</a>}
+        </p>
       </main>
 
       {open?.sheet === 'place' && (
@@ -584,6 +605,7 @@ function Main() {
             zone={view.place.zone}
             utc={here.startUtc + (hour?.clock.minute ?? 0) * 6e4}
             count={meter.length}
+            estimateAt={estimateAt}
             onReadings={addReadings}
             onRemove={() => {
               keepMeter(view.place, []);
@@ -607,7 +629,10 @@ function Main() {
             column={column}
             place={view.place}
             placeName={placeName}
-            readings={weather.readings}
+            weather={weather}
+            city={view.city}
+            date={view.date}
+            onWeather={() => setTries((n) => n + 1)}
             setting={view.setting}
             estimator={estimator}
           />

@@ -257,7 +257,7 @@ button.inline {
 .foot p + p {
   margin-top: 8px;
 }
-.foot .ill {
+.ill {
   color: var(--ink);
   font-size: 17px;
   line-height: 26px;
@@ -1256,6 +1256,20 @@ hr {
   .record ul {
     margin-top: 4px;
     padding-left: 12px;
+  }
+  .record td.across {
+    text-align: start;
+    font-style: italic;
+  }
+  .record .home-law {
+    margin-top: 4px;
+    padding: 2px 8px 4px;
+    border: 0.5px solid #777;
+  }
+  .record .statute {
+    font-size: 11px;
+    line-height: 16px;
+    margin-top: 2px;
   }
   .record .fine {
     font-size: 7.5px;

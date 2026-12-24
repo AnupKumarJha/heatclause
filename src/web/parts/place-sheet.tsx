@@ -2,7 +2,6 @@ import { useState } from 'preact/hooks';
 import {
   type Bi,
   CITIES,
-  checkDay,
   checkPlace,
   DEFAULT_SETTING,
   dateWords,
@@ -13,8 +12,9 @@ import {
   type Setting,
 } from '../../core/index.ts';
 import { typedNumber, type View } from '../state.ts';
-import { citySeason, fetchWeather, inSeason, keptWeather } from '../weather.ts';
+import { citySeason, inSeason, keptWeather } from '../weather.ts';
 import { S, SECTOR_WORDS, USED_WORDS, WARNING_WORDS, WHERE_WORDS, WORK_WORDS } from '../words.ts';
+import { AskWeather, longer } from './ask-weather.tsx';
 import { Pick, Typed } from './field.tsx';
 import { useLang, useText } from './shell.tsx';
 
@@ -43,8 +43,7 @@ export function PlaceSheet({ view, onView, onWeather, onClose }: Props) {
   const [home, setHome] = useState(view.place.homeLaw ?? '');
   const [date, setDate] = useState(view.date);
   const [forecast, setForecast] = useState(view.setting.forecastHighC?.toString() ?? '');
-  const [busy, setBusy] = useState(false);
-  const [wrong, setWrong] = useState<{ where: 'lat' | 'lon' | 'ask'; text: Bi | string } | null>(null);
+  const [wrong, setWrong] = useState<{ where: 'lat' | 'lon'; text: Bi } | null>(null);
   const city = CITIES.find((c) => c.id === where) ?? null;
   const held = inSeason(city, date);
   const kept = city && !held ? keptWeather(city.place, date) : undefined;
@@ -72,31 +71,24 @@ export function PlaceSheet({ view, onView, onWeather, onClose }: Props) {
       onView({ city, place: city.place, date: d });
   }
 
-  async function ask() {
-    const point = city ? city.place : { lat: typedNumber(lat), lon: typedNumber(lon) };
-    if (Number.isNaN(point.lat)) return setWrong({ where: 'lat', text: S.notNumber });
-    if (Number.isNaN(point.lon)) return setWrong({ where: 'lon', text: S.notNumber });
-    const badPlace = checkPlace(point.lat, point.lon);
-    if (badPlace) return setWrong({ where: Math.abs(point.lat) > 66 ? 'lat' : 'lon', text: badPlace });
-    const badDay = checkDay(date || '-', Date.now());
-    if (badDay) return setWrong({ where: 'ask', text: badDay });
-    if (!navigator.onLine) return setWrong({ where: 'ask', text: S.offline });
-    setBusy(true);
-    setWrong(null);
-    try {
-      const { zone } = await fetchWeather(point, date);
-      onWeather();
-      onView({ city, place: city ? city.place : { ...point, zone, homeLaw: home || undefined }, date });
-      onClose();
-    } catch (e) {
-      // A browser reports a dropped connection as a TypeError with words of its own.
-      setWrong({ where: 'ask', text: e instanceof TypeError ? S.offline : (e as Error).message });
-    }
-    setBusy(false);
+  /** The place to ask about, or null with the fault shown beside its field. */
+  function point() {
+    if (city) return city.place;
+    const p = { lat: typedNumber(lat), lon: typedNumber(lon) };
+    const bad = Number.isNaN(p.lat)
+      ? ({ where: 'lat', text: S.notNumber } as const)
+      : Number.isNaN(p.lon)
+        ? ({ where: 'lon', text: S.notNumber } as const)
+        : null;
+    const badPlace = checkPlace(p.lat, p.lon);
+    const fault =
+      bad ??
+      (badPlace && { where: Math.abs(p.lat) > 66 ? ('lat' as const) : ('lon' as const), text: badPlace });
+    setWrong(fault);
+    return fault ? null : p;
   }
 
-  const say = (field: string) =>
-    wrong?.where === field ? (typeof wrong.text === 'string' ? wrong.text : t(wrong.text)) : undefined;
+  const say = (field: string) => (wrong?.where === field ? t(wrong.text) : undefined);
   const options = <T extends string>(words: Record<T, Bi>) =>
     (Object.keys(words) as T[]).map((value) => ({ value, label: words[value][lang] }));
   const laws = LAW_ORDER.filter((l) => l !== 'in-ga').map((law) => ({
@@ -148,16 +140,20 @@ export function PlaceSheet({ view, onView, onWeather, onClose }: Props) {
         </p>
       )}
       {!held && !kept && (
-        <div class="ask">
-          <button type="button" class="main" onClick={ask} disabled={busy}>
-            {t(busy ? S.getting : S.getWeather)}
-          </button>
-          <p class="note">{t(S.sends)}</p>
-        </div>
+        <AskWeather
+          requests={[
+            { span: { from: date, to: date }, label: t(S.getWeather) },
+            ...(date ? longer(date, null, lang, t) : []),
+          ]}
+          place={point}
+          onDone={(zone) => {
+            const p = city?.place ?? { lat: typedNumber(lat), lon: typedNumber(lon), zone };
+            onWeather();
+            onView({ city, place: city ? city.place : { ...p, zone, homeLaw: home || undefined }, date });
+            onClose();
+          }}
+        />
       )}
-      <p class="wrong" role="alert">
-        {say('ask')}
-      </p>
 
       <hr />
       <Pick

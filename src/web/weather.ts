@@ -1,5 +1,6 @@
 import {
   type City,
+  lastDay,
   type PackedCity,
   type Place,
   type Reading,
@@ -24,45 +25,78 @@ export async function citySeason(city: City): Promise<Reading[]> {
 export const inSeason = (city: City | null, date: string): boolean =>
   Boolean(city && date >= city.from && date <= city.to);
 
-interface Kept {
-  key: string;
-  zone: string;
+/** Days of a place's own calendar, both included. */
+export interface Span {
+  from: string;
+  to: string;
+}
+export interface Weather extends Span {
   readings: Reading[];
 }
+
+/** One hour as it is stored: the time, then the five weather values, with null for a missing one. */
+type Row = [utc: number, ...values: (number | null)[]];
+const VALUES = ['airC', 'rh', 'pressureHpa', 'windMs', 'solarWm2'] as const;
+interface Kept extends Span {
+  place: string;
+  zone: string;
+  rows: Row[];
+}
 const KEPT = 'heatclause.weather';
-const keyOf = (p: { lat: number; lon: number }, date: string) =>
-  `${p.lat.toFixed(2)},${p.lon.toFixed(2)}/${date}`;
+const placeKey = (p: { lat: number; lon: number }) => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
+
+const pack = (r: Reading): Row => [r.utc, ...VALUES.map((v) => r[v] ?? null)];
+const unpack = ([utc, ...values]: Row): Reading => ({
+  utc,
+  from: 'estimate',
+  ...Object.fromEntries(VALUES.flatMap((v, i) => (values[i] == null ? [] : [[v, values[i]]]))),
+});
 
 function keptAll(): Kept[] {
   try {
-    return JSON.parse(localStorage.getItem(KEPT) ?? '[]') as Kept[];
+    const all = JSON.parse(localStorage.getItem(KEPT) ?? '[]') as Kept[];
+    return all.filter((k) => Array.isArray(k.rows));
   } catch {
     return [];
   }
 }
 
-/** Weather fetched earlier on this device, so that a day once looked up opens again without a connection. */
-export const keptWeather = (p: Place, date: string): Reading[] | undefined =>
-  keptAll().find((k) => k.key === keyOf(p, date))?.readings;
+/** The longest run of weather fetched earlier on this device that holds the day, so that it opens without a connection. */
+export function keptWeather(p: Place, date: string): Weather | undefined {
+  const best = keptAll()
+    .filter((k) => k.place === placeKey(p) && k.from <= date && date <= k.to)
+    .sort((a, b) => b.rows.length - a.rows.length)[0];
+  return best && { from: best.from, to: best.to, readings: best.rows.map(unpack) };
+}
+
+/** The whole month around a day, or as much of it as is over. */
+export function monthOf(date: string, now: number): Span {
+  const [y, m] = date.split('-').map(Number) as [number, number];
+  const end = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+  const last = lastDay(now);
+  return { from: `${date.slice(0, 7)}-01`, to: [end, last].sort()[0] as string };
+}
 
 /** Asks Open-Meteo. Only ever called from a button that says so. */
 export async function fetchWeather(
   p: { lat: number; lon: number; zone?: string },
-  date: string,
-): Promise<{ zone: string; readings: Reading[] }> {
+  span: Span,
+): Promise<{ zone: string }> {
   const ask = async (url: string): Promise<unknown> => (await fetch(url)).json();
   const [zone, readings] = await Promise.all([
-    p.zone ?? ask(zoneUrl(p.lat, p.lon, date)).then(readZone),
-    ask(weatherUrl(p.lat, p.lon, date, Date.now())).then(readWeather),
+    p.zone ?? ask(zoneUrl(p.lat, p.lon, span.from)).then(readZone),
+    ask(weatherUrl(p.lat, p.lon, span.from, Date.now(), span.to)).then(readWeather),
   ]);
-  const key = keyOf(p, date);
+  const place = placeKey(p);
+  const mine: Kept = { place, ...span, zone, rows: readings.map(pack) };
+  const others = keptAll().filter((k) => !(k.place === place && k.from >= span.from && k.to <= span.to));
   try {
-    const list = [{ key, zone, readings }, ...keptAll().filter((k) => k.key !== key)].slice(0, 20);
-    localStorage.setItem(KEPT, JSON.stringify(list));
+    localStorage.setItem(KEPT, JSON.stringify([mine, ...others].slice(0, 20)));
   } catch {
-    // Full or switched off: the day still shows, it is just not kept.
+    // Full: the older runs make room for the one just asked for.
+    localStorage.setItem(KEPT, JSON.stringify([mine]));
   }
-  return { zone, readings };
+  return { zone };
 }
 
 const METER = 'heatclause.meter';

@@ -1,10 +1,11 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import {
   type Bi,
   dateWords,
   decodeCsv,
   localClock,
   type MeterCsv,
+  type Quantity,
   RANGES,
   type Reading,
   readMeterCsv,
@@ -32,11 +33,16 @@ interface Props {
   /** The instant a typed reading is filed under. */
   utc: number;
   count: number;
+  /** What the weather data alone gives for the hour of an instant. */
+  estimateAt: (utc: number) => Quantity | undefined;
   onReadings: (added: Reading[], first: string) => void;
   onRemove: () => void;
 }
 
-export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Props) {
+/** Further than this outside the estimated range, a reading is more likely a slip of the hand than the heat. */
+const FAR = 5;
+
+export function MeterSheet({ date, zone, utc, count, estimateAt, onReadings, onRemove }: Props) {
   const t = useText();
   const lang = useLang();
   const [unit, setUnit] = useState<'C' | 'F'>('C');
@@ -50,6 +56,14 @@ export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Pro
   });
   const [wrong, setWrong] = useState<Partial<Record<Field | 'all', string>>>({});
   const [file, setFile] = useState<MeterCsv | null>(null);
+  /** The figure a visitor has been asked to look at again. */
+  const [asked, setAsked] = useState<{ reading: Reading; text: string } | null>(null);
+
+  /** The estimated range a WBGT reading lies far outside of, if it does. */
+  function farFrom(r: Reading): Quantity | undefined {
+    const q = r.wbgtC === undefined ? undefined : estimateAt(r.utc);
+    return q && ((r.wbgtC as number) < q.lo - FAR || (r.wbgtC as number) > q.hi + FAR) ? q : undefined;
+  }
 
   function save(e: Event) {
     e.preventDefault();
@@ -79,7 +93,15 @@ export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Pro
       r.wbgtC !== undefined || r.airC !== undefined || (r.wetBulbC !== undefined && r.globeC !== undefined);
     if (!enough && !Object.keys(bad).length) bad.all = t(S.meterEmpty);
     setWrong(bad);
-    if (!Object.keys(bad).length) onReadings([r], date);
+    setAsked(null);
+    if (Object.keys(bad).length) return;
+    const far = farFrom(r);
+    if (!far) return onReadings([r], date);
+    const show = (c: number) => `${(unit === 'F' ? toF(c) : c).toFixed(1)} °${unit}`;
+    setAsked({
+      reading: r,
+      text: t(S.farOne, { lo: show(far.lo), hi: show(far.hi), v: show(r.wbgtC as number) }),
+    });
   }
 
   const input = (f: Field) => (
@@ -88,12 +110,17 @@ export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Pro
       name={f}
       label={FIELDS[f]}
       value={typed[f]}
-      onInput={(v) => setTyped({ ...typed, [f]: v })}
+      onInput={(v) => {
+        setTyped({ ...typed, [f]: v });
+        setAsked(null);
+      }}
       wrong={wrong[f]}
     />
   );
   const read = (text: string) => setFile(text.trim() ? readMeterCsv(text, zone) : null);
   const first = file?.readings[0] ? localClock(file.readings[0].utc, zone).date : '';
+  const far = useMemo(() => file?.readings.filter(farFrom) ?? [], [file]);
+  const farFirst = far[0] && localClock(far[0].utc, zone);
   const sameDay = file?.readings.some((r) => localClock(r.utc, zone).date === date);
 
   return (
@@ -121,9 +148,21 @@ export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Pro
         <p class="wrong" role="alert">
           {wrong.all}
         </p>
-        <button type="submit" class="main">
-          {t(S.useReading)}
-        </button>
+        {asked && (
+          <p class="wrong" role="alert">
+            {asked.text}
+          </p>
+        )}
+        <div class="actions">
+          <button type="submit" class="main">
+            {t(S.useReading)}
+          </button>
+          {asked && (
+            <button type="button" onClick={() => onReadings([asked.reading], date)}>
+              {t(S.farAnyway)}
+            </button>
+          )}
+        </div>
       </form>
       {count > 0 && (
         <button type="button" onClick={onRemove}>
@@ -195,12 +234,20 @@ export function MeterSheet({ date, zone, utc, count, onReadings, onRemove }: Pro
                 {t(S.otherDays, { date: dateWords(date, lang), first: dateWords(first, lang) })}
               </p>
             )}
+            {farFirst && (
+              <p class="wrong">
+                {t(S.farMany, {
+                  n: far.length,
+                  time: `${farFirst.date} ${clockWords(farFirst.hour, farFirst.minute, lang)}`,
+                })}
+              </p>
+            )}
             <button
               type="button"
               class="main"
               onClick={() => onReadings(file.readings, sameDay ? date : first)}
             >
-              {t(S.useMany, { n: file.readings.length })}
+              {file.readings.length === 1 ? t(S.useOne) : t(S.useMany, { n: file.readings.length })}
             </button>
           </>
         )}

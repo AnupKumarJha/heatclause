@@ -97,6 +97,8 @@ function smooth(points: [number, number][], steps = 4): [number, number][] {
   });
 }
 const BODY = smooth(OUTLINE);
+/** Height of the person drawn, in metres. */
+export const PERSON_M = 1.6;
 
 const path = (points: [number, number][]) =>
   `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
@@ -106,7 +108,8 @@ export const standing = (x: number, ground: number, height: number): string =>
 
 /**
  * The person's shadow on the ground, seen from the side the noon sun shines from. The body is treated as an outline
- * turned to face the sun, so that its shadow keeps a width when the sun is due east or west.
+ * turned to face the sun, so that its shadow keeps a width when the sun is due east or west. A shadow under a metre long
+ * would look like a second person lying down, so it is drawn as a pool of shade of the same reach.
  *
  * @param mirror -1 south of the equator, where the picture looks north but still runs from morning on the left
  */
@@ -122,12 +125,37 @@ export function lying(
   const [sin, toward] = [Math.sin(sun.azimuth * rad), -mirror * Math.cos(sun.azimuth * rad)];
   // The ground is seen at a slant, so depth is drawn at about a third of its length.
   const slant = 0.35;
+  if (PERSON_M * reach < 1) {
+    const [far, wide] = [(height * reach) / 2, height * 0.21];
+    const [cx, cy] = [x + far * sin, ground + slant * far * toward];
+    const [rx, ry] = [wide + far * Math.abs(sin), slant * (wide + far * Math.abs(toward))];
+    return path(
+      Array.from({ length: 48 }, (_, i) => {
+        const a = (i * Math.PI) / 24;
+        return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+      }),
+    );
+  }
   return path(
     BODY.map(([u, y]) => {
       const [across, along] = [(u * height) / 100, (Math.max(0, y) * height * reach) / 100];
       return [x + along * sin + across * toward, ground + slant * (along * toward + across * -sin)];
     }),
   );
+}
+
+/**
+ * How far to the side of the person the sun is drawn. High up it stands over them; low down it would hide behind them, so
+ * it moves to the side it shines from, which is the left in the morning.
+ *
+ * @param up height of the sun's centre over the ground
+ * @param radius of the sun
+ */
+export function sunAside(up: number, height: number, radius: number, azimuth: number): number {
+  const clear = height + 2 * radius;
+  const share = Math.max(0, Math.min(1, (clear - up) / radius));
+  const side = Math.sin((azimuth * Math.PI) / 180) >= 0 ? -1 : 1;
+  return side * share * (radius + height * 0.26);
 }
 
 /** How far the dark hangs down for a given sun: all the way at night, almost nothing when the sun is overhead. */

@@ -7,16 +7,22 @@ import {
   dateWords,
   daysBetween,
   type HourInput,
+  type LawHour,
   type LawResult,
   type Measure,
+  notReadWords,
+  type PlanHour,
+  plansAt,
   type Quantity,
   RULES,
   type RuleVersion,
   readOn,
   STALE_AFTER_DAYS,
+  STATE_RULES,
+  WBGT_HIGH_C,
 } from '../../core/index.ts';
 import { testWords } from '../limits.ts';
-import { METER_AGREED, S, tidy } from '../words.ts';
+import { agreedWords, S, tidy } from '../words.ts';
 import { Statute, useLang, useText } from './shell.tsx';
 
 export const today = (): string => {
@@ -55,10 +61,11 @@ function heldFor(measure: Measure, unit: 'C' | 'F', hour: HourInput, day: DayRes
   return { ...q, value: f(q.value), lo: f(q.lo), hi: f(q.hi) };
 }
 
-function Held({ q, unit }: { q: Quantity; unit: string }) {
+function Held({ q, unit, measure }: { q: Quantity; unit: string; measure: Measure }) {
   const t = useText();
   const v = { v: `${q.value.toFixed(1)} °${unit}`, lo: q.lo.toFixed(1), hi: `${q.hi.toFixed(1)} °${unit}` };
-  if (q.from !== 'meter') return <>{t(S.estimateIs, v)}</>;
+  if (q.from !== 'meter')
+    return <>{t(measure === 'wbgt_c' && q.value >= WBGT_HIGH_C ? S.estimateHigh : S.estimateIs, v)}</>;
   return <>{t(q.hi > q.lo ? S.readingWithin : S.readingIs, v)}</>;
 }
 
@@ -67,9 +74,8 @@ export function Agreed({ outcome }: { outcome: ClauseHour }) {
   const t = useText();
   const m = outcome.margin;
   if (outcome.state !== 'may' || outcome.lean !== 'over' || m?.measure !== 'wbgt_c') return null;
-  const limit = Math.min(32, Math.floor(m.limit));
-  const [a, b] = METER_AGREED[limit] ?? [];
-  return a && b ? t(S.meterAgreed, { limit, a, b }) : null;
+  const said = agreedWords(m.limit);
+  return said && t(said.text, said.values);
 }
 
 function ClausePart({
@@ -112,7 +118,8 @@ function ClausePart({
         )}
         {clause.when ? (
           <p>
-            {t(S.limit, { limit: testWords(clause.when, lang) })} {held && <Held q={held} unit={m.unit} />}
+            {t(S.limit, { limit: testWords(clause.when, lang) })}{' '}
+            {held && <Held q={held} unit={m.unit} measure={m.measure} />}
           </p>
         ) : (
           <p>{t(S.noTest)}</p>
@@ -126,6 +133,75 @@ function ClausePart({
           ))}
         </>
       )}
+    </section>
+  );
+}
+
+/** One plan of several, with the row of its table that this hour reached and not the rows under it. */
+function PlanPart({ plan, at }: { plan: PlanHour; at?: LawHour }) {
+  const t = useText();
+  const lang = useLang();
+  const clauseOf = (h: ClauseHour | null) => plan.clauses.find((c) => c.id === h?.clauseId);
+  const [reached, possible] = [clauseOf(plan.reached), clauseOf(plan.possible)];
+  const unknown = at?.clauses.some(
+    (o) => o.state === 'unknown' && plan.clauses.some((c) => c.id === o.clauseId),
+  );
+  const shown = reached ?? possible ?? plan.clauses[0];
+  const worked = plan.clauses.some((c) => c.when);
+  const test = (c: Clause) => c.when && t(S.limit, { limit: testWords(c.when, lang) });
+  return (
+    <section class="clause">
+      <p class="article">{shown?.article}</p>
+      <div class="verdict">
+        <p>
+          <b>{plan.option}</b>
+        </p>
+        {!worked && <p>{t(S.planNotWorked)}</p>}
+        {reached && (
+          <p class="says">
+            {t(S.planAsked, { duty: reached.duty.text[lang] })} {test(reached)}
+          </p>
+        )}
+        {possible && (
+          <p>
+            {t(S.planMay, { duty: possible.duty.text[lang] })} {test(possible)}
+          </p>
+        )}
+        {worked && at && !reached && !possible && <p>{t(unknown ? S.planUnknown : S.planNothing)}</p>}
+      </div>
+      <details>
+        <summary>{t(S.planText, { plan: plan.option })}</summary>
+        {plan.clauses.map((c) => (
+          <div class="support" key={c.id}>
+            <Statute lang={c.quote.lang} text={c.quote.text} />
+            {c.quote.lang !== lang && <p lang={lang}>{c.translation[lang]}</p>}
+          </div>
+        ))}
+      </details>
+    </section>
+  );
+}
+
+function Plans({ rule, at }: { rule: RuleVersion; at?: LawHour }) {
+  const t = useText();
+  const lang = useLang();
+  const plans = plansAt(rule, at);
+  if (!plans.length) return null;
+  // The law's own words for the choice, which the rule file keeps as the first passage beside a plan's clause.
+  const choice = rule.clauses.find((c) => c.option)?.support?.[0];
+  return (
+    <section class="plans">
+      <h3>{t(S.pickOne)}</h3>
+      <p>{t(S.pickOneNote)}</p>
+      {choice && (
+        <>
+          <Statute lang={choice.quote.lang} text={choice.quote.text} />
+          {choice.quote.lang !== lang && <p lang={lang}>{choice.translation[lang]}</p>}
+        </>
+      )}
+      {plans.map((p) => (
+        <PlanPart key={p.option} plan={p} at={at} />
+      ))}
     </section>
   );
 }
@@ -269,17 +345,13 @@ export function LawSheet({ law, day, column }: { law: LawResult; day: DayResult;
   if (!rule || !hour) return null;
   const h = law.hours[column];
   const rank = (c: Clause) => (c.id === h?.possible ? 0 : c.id === h?.strongest ? 1 : 2);
-  const clauses = [...rule.clauses].sort((a, b) => rank(a) - rank(b));
+  const clauses = rule.clauses.filter((c) => !c.option).sort((a, b) => rank(a) - rank(b));
   const others = held.filter((r) => r.id !== rule.id);
   return (
     <>
-      {law.status === 'notInForce' && (
-        <p class="says">
-          {lang === 'hi'
-            ? `तब कानून नहीं था। ${dateWords(law.startsOn as string, lang)} से लागू।`
-            : `Not yet law on this day. Began on ${dateWords(law.startsOn as string, lang)}.`}
-        </p>
-      )}
+      {law.status === 'notRead' && <p class="says">{notReadWords(law.startsOn as string, lang)}</p>}
+      {law.law === 'in' && <p class="says">{t(STATE_RULES)}</p>}
+      <Plans rule={rule} at={h} />
       {law.status === 'outOfScope' && <p class="says">{law.reason?.[lang]}</p>}
       {clauses.map((c) => (
         <ClausePart

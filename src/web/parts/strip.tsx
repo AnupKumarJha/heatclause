@@ -50,7 +50,7 @@ const same = (a: Cell, b: Cell) =>
 interface Props {
   /** Null for a law with nothing to show hour by hour. */
   cells: Cell[] | null;
-  /** A broken top line: not yet law, or not a law for this work. */
+  /** A broken top line: not a law for this work. */
   broken?: boolean;
   /** The chosen column, marked with a hairline. */
   at?: number;
@@ -122,6 +122,8 @@ export function Hatches() {
 }
 
 export function lawCells(law: LawResult, rule: RuleVersion | undefined): Cell[] | null {
+  // A day before the text we hold is an open question, not a silent law.
+  if (law.status === 'notRead') return Array.from({ length: 24 }, () => ({ ...EMPTY, unknown: true }));
   return rule && law.hours.length ? law.hours.map((h) => cellOf(h, rule)) : null;
 }
 
