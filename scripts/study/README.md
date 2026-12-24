@@ -13,6 +13,7 @@ a folder outside the repository: most of them may not be passed on, or are large
 | `node scripts/study/wbgt-study.mjs OBS/pairs.json [--write]`                  | checks `data/bands.json`, scores the states, writes `data/study.json`                                                            |
 | `node scripts/study/crosscheck.mjs \| python3 -I scripts/study/crosscheck.py` | every rule worked out a second time from its words, on 20,000 random cases                                                       |
 | `node scripts/study/crosscheck-wbgt.mjs wbgt.c`                               | the library's WBGT against the Argonne C program on 100,000 random hours (needs a C compiler)                                    |
+| `node scripts/study/check-kma-table.mjs FILE`                                 | the apparent temperature formula against all 143 cells of the ministry's table, from your own copy of it                         |
 | `python3 -I scripts/study/check-quotes.py DIR ...`                            | that every quoted passage occurs in the file that was read, with its recorded hash                                               |
 
 A weather service may revise its past data, so a fresh download need not give the committed files byte for byte.
