@@ -44,6 +44,8 @@ export interface Estimator {
   hour(place: Place, readings: Reading[], where: Where, clock: Clock): HourInput;
   /** The physical model alone. Null when an input is missing or the model did not converge. */
   model(place: Place, r: Reading): ModelResult | null;
+  /** False where WebAssembly cannot run. Air temperature, heat index and meter readings still work. */
+  modelAvailable: boolean;
 }
 
 interface Sample {
@@ -63,7 +65,7 @@ const banded = (value: number, band: Band): Sample => ({ value, lo: value - band
 
 /** Loads the heat model once. Everything after that is synchronous and pure. */
 export async function createEstimator(): Promise<Estimator> {
-  const kernel = await createLWBGT();
+  const kernel = await createLWBGT().catch(() => null);
   // A season is counted again each time a visitor changes a limit, and the weather does not change in between.
   const seen = new WeakMap<Reading, { key: string; result: ModelResult | null }>();
 
@@ -77,6 +79,7 @@ export async function createEstimator(): Promise<Estimator> {
       pressureHpa === undefined
     )
       return null;
+    if (!kernel) return null;
     const key = `${place.lat},${place.lon}`;
     const cached = seen.get(r);
     if (cached?.key === key) return cached.result;
@@ -156,7 +159,8 @@ export async function createEstimator(): Promise<Estimator> {
     if (!input.wbgt && !contradiction) {
       const samples = estimates.flatMap((r) => {
         const m = model(place, r);
-        if (!m && hasModelInputs(r)) problems.push({ code: 'MODEL_NOT_CONVERGED', affects: ['wbgt_c'] });
+        if (!m && hasModelInputs(r))
+          problems.push({ code: kernel ? 'MODEL_NOT_CONVERGED' : 'NO_MODEL', affects: ['wbgt_c'] });
         return m ? [banded(m.wbgtC, wbgtBand(r.windMs as number, r.solarWm2 as number))] : [];
       });
       input.wbgt = combine(samples, 'estimate');
@@ -166,7 +170,7 @@ export async function createEstimator(): Promise<Estimator> {
     return input;
   }
 
-  return { hour, model };
+  return { hour, model, modelAvailable: kernel !== null };
 }
 
 const hasModelInputs = (r: Reading) =>

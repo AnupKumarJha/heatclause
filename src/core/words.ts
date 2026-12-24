@@ -31,6 +31,10 @@ export const REASONS: Record<ReasonCode, Bi> = {
     en: 'the rule turns on that day’s official forecast',
     hi: 'यह नियम उस दिन के सरकारी पूर्वानुमान पर टिका है',
   },
+  NO_MODEL: {
+    en: 'this device cannot run the heat model, so WBGT cannot be estimated here',
+    hi: 'यह उपकरण ताप मॉडल नहीं चला सकता, इसलिए यहाँ WBGT का अनुमान नहीं बन सकता',
+  },
   MODEL_NOT_CONVERGED: {
     en: 'the heat model found no answer for this hour',
     hi: 'गर्मी का मॉडल इस घंटे का उत्तर नहीं निकाल सका',
