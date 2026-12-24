@@ -504,6 +504,13 @@ input[type="range"]::-moz-range-thumb {
   border: 0;
   border-bottom: 1px solid var(--rule);
 }
+.row:hover {
+  background: none;
+}
+.row:hover .said b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .row .said {
   display: block;
   max-width: 68ch;
@@ -786,6 +793,10 @@ td {
   padding: 10px 10px 6px;
   background: var(--ground);
   border: 1.5px solid var(--ink);
+}
+.field select,
+.field input {
+  height: 48px;
 }
 .field textarea {
   resize: vertical;
@@ -1197,8 +1208,8 @@ hr {
   }
   .record {
     display: block;
-    font-size: 8.5px;
-    line-height: 11.5px;
+    font-size: 9.5px;
+    line-height: 13px;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -1206,8 +1217,8 @@ hr {
     margin: 0;
   }
   .record h1 {
-    font-size: 17px;
-    line-height: 22px;
+    font-size: 18px;
+    line-height: 27px;
   }
   .record p,
   .record li {
@@ -1241,8 +1252,8 @@ hr {
     padding-left: 12px;
   }
   .record .fine {
-    font-size: 7px;
-    line-height: 9.5px;
+    font-size: 7.5px;
+    line-height: 10.5px;
     overflow-wrap: anywhere;
   }
 }

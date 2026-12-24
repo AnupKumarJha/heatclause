@@ -29,6 +29,7 @@ export const S = {
     en: 'may have applied, though the estimate is just under',
     hi: 'लागू हो सकता था, हालाँकि अनुमान सीमा से थोड़ा नीचे है',
   },
+  noNumberHere: { en: 'No number for this work.', hi: 'इस काम के लिए कोई संख्या नहीं।' },
   noDuty: { en: 'no duty found at this hour', hi: 'इस घंटे कोई कर्तव्य नहीं मिला' },
   mayApply: { en: 'may have applied: {duty}', hi: 'लागू हो सकता था: {duty}' },
   noHome: {
@@ -331,6 +332,9 @@ export const WARNING_WORDS = {
  */
 export const tidy = (text: string): string =>
   text.replaceAll("'", '’').replace(/(\d) (?=[°%±])/g, '$1\u00a0');
+
+/** A duty's short text begins in lower case, to follow "Applied:". On its own it is a sentence. */
+export const sentence = (text: string): string => tidy(text.replace(/^./, (c) => c.toUpperCase()));
 
 /** Puts values into "{name}" gaps. */
 export const fill = (text: string, values: Record<string, string | number>): string =>

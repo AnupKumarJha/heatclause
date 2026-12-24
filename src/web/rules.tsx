@@ -3,7 +3,7 @@ import { type Bi, dateWords, NOT_ADVICE, NOT_ENCODED, RULES, RULES_VERSION, read
 import { testWords } from './limits.ts';
 import { inForceWords, RuleFacts, Stale } from './parts/law-sheet.tsx';
 import { download, mount, REPO, Statute, useLang, useText } from './parts/shell.tsx';
-import { S } from './words.ts';
+import { S, sentence } from './words.ts';
 
 const R = {
   title: { en: 'Every rule here, and the words it rests on', hi: 'यहाँ का हर नियम, और जिन शब्दों पर वह टिका है' },
@@ -99,7 +99,7 @@ function Rules() {
                     <p class="says">
                       {c.duty.strength === 'recommended'
                         ? t(S.recommended, { duty: c.duty.text[lang] })
-                        : c.duty.text[lang]}
+                        : sentence(c.duty.text[lang])}
                     </p>
                     <p>{c.when ? t(S.limit, { limit: testWords(c.when, lang) }) : t(S.noTest)}</p>
                   </div>

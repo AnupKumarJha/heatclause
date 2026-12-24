@@ -18,12 +18,14 @@ import {
   evaluateDay,
   evaluateHour,
   type HourInput,
+  type Lang,
   type LawResult,
   lawWords,
   NOT_ADVICE,
   type Reading,
   RULES,
   type RuleVersion,
+  type Setting,
   sunPosition,
 } from '../core/index.ts';
 import { DraftSheet } from './parts/draft-sheet.tsx';
@@ -50,6 +52,19 @@ import {
 } from './words.ts';
 
 type Open = { sheet: 'law'; law: string } | { sheet: 'place' | 'meter' | 'draft' };
+
+/** lawWords speaks of the sun, which is beside the point for a room. */
+const lawText = (
+  law: LawResult,
+  setting: Setting,
+  column: number,
+  hour: HourInput,
+  over: boolean,
+  lang: Lang,
+) =>
+  law.status === 'noNumber' && setting.where === 'indoor'
+    ? S.noNumberHere[lang]
+    : lawWords(law, ruleOf(law), column, hour, over, lang);
 
 const ruleOf = (law: LawResult): RuleVersion | undefined => RULES.find((r) => r.id === law.version);
 
@@ -176,7 +191,7 @@ function Answer(p: {
     ? homeFound.map(short).join('; ') + end
     : home?.hours[column]?.state === 'not'
       ? t(S.noDuty) + end
-      : home && lawWords(home, ruleOf(home), column, hour, false, lang).replace(/^./, (c) => c.toLowerCase());
+      : home && lawText(home, day.setting, column, hour, false, lang).replace(/^./, (c) => c.toLowerCase());
   const homeLine = home && homeText ? line(home, homeText) : <p class="plain">{t(S.noHome)}</p>;
   const twice = may && may.law === applied?.law ? may : undefined;
   // A law that answers for its own country comes first. A silent one comes last, where its silence shows.
@@ -364,7 +379,7 @@ function Main() {
   const wordsOf = (l: LawResult): string[] => {
     if (!hour) return [];
     const rule = ruleOf(l);
-    const out = [lawWords(l, rule, column, hour, over, lang)];
+    const out = [lawText(l, setting, column, hour, over, lang)];
     const h = l.hours[column];
     const possible = rule?.clauses.find((c) => c.id === h?.possible);
     const outcome = h?.clauses.find((c) => c.clauseId === h.possible);
