@@ -193,7 +193,7 @@
   "notes": [
     "Between two bands the text takes the higher dry-bulb reading, so 34.5 °C uses the 35 to 39 row.",
     "The proviso on a hot day outside raises the Schedule's value. It does not mention the flat 30 °C, so the flat limit is read as staying. A lawyer may read it differently.",
-    "Above 47 °C dry bulb the Schedule gives no value. Only the flat 30 °C is evaluated there.",
+    "Above 47 °C dry bulb the Schedule gives no value: the answer there is \"cannot say\" unless the flat 30 °C is crossed.",
     "A site meter usually gives a naturally ventilated wet bulb. The rule was written for a whirling hygrometer, which can read lower in still air."
   ],
   "encoded": {
