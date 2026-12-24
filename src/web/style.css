@@ -56,6 +56,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Statute Chinese";
+  src: url("./fonts/celsius.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2103;
+}
+@font-face {
   font-family: "Statute Korean";
   src: url("./fonts/ko.woff2") format("woff2");
   font-display: swap;

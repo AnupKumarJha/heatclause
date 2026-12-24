@@ -64,8 +64,10 @@ function drawn(font) {
   return found;
 }
 
-// The Chinese file lacks the one-character ℃. The Japanese font draws it, and style.css lists it second for Chinese.
-if (used.zh.delete('℃')) used.ja.add('℃');
+// The Chinese law writes ℃ as one character, which the main file leaves to another. It becomes a file of its own.
+used.zh.delete('℃');
+used.celsius = new Set('℃');
+FONTS.celsius = 'noto-serif-sc/files/noto-serif-sc-107-400-normal.woff2';
 
 const out = join(root, 'src/web/fonts');
 mkdirSync(out, { recursive: true });
