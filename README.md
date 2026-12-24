@@ -50,12 +50,12 @@ The rules are plain JSON in [`data/rules`](data/rules), described in [docs/RULE-
 
 ## The four answers
 
-| Answer            | Meaning                                                                             |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| applied           | On these inputs the clause asked for this in this hour.                             |
-| may have applied  | The value and its range of error straddle the limit, or the evidence cannot settle it. |
-| cannot say        | Something the clause needs is missing, and the row says what.                       |
-| no duty found     | The limit was not reached. This is about the text, not about anybody's health.      |
+| Answer           | Meaning                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| applied          | On these inputs the clause asked for this in this hour.                                |
+| may have applied | The value and its range of error straddle the limit, or the evidence cannot settle it. |
+| cannot say       | Something the clause needs is missing, and the row says what.                          |
+| no duty found    | The limit was not reached. This is about the text, not about anybody's health.         |
 
 The health limit of the US institute NIOSH stands above the laws in every hour, because a silent law says nothing
 about health.
@@ -65,17 +65,17 @@ about health.
 `npm run proof` prints this, and the [Proof page](https://heatclause.vercel.app/proof) runs the same 66 checks in your
 browser:
 
-| Set against                                                       | Checks | Match | Differ, explained |
-| ----------------------------------------------------------------- | -----: | ----: | ----------------: |
-| The laws' own words, tables and answers (ten jurisdictions) |   43 |    43 |                 0 |
-| The ILO's 2026 table of national limits                           |      3 |     1 |                 2 |
-| NIOSH's health limit                                              |      3 |     1 |                 2 |
-| WBGT: the Argonne program and Singapore's meters                  |      4 |     3 |                 1 |
-| Korean apparent temperature and wet bulb                          |      5 |     5 |                 0 |
-| US National Weather Service heat index                            |      5 |     3 |                 2 |
-| Sun position                                                      |      2 |     2 |                 0 |
-| An independent rule set for the US limits                         |      1 |     1 |                 0 |
-| **Total**                                                         | **66** | **59** |             **7** |
+| Set against                                                 | Checks |  Match | Differ, explained |
+| ----------------------------------------------------------- | -----: | -----: | ----------------: |
+| The laws' own words, tables and answers (ten jurisdictions) |     43 |     43 |                 0 |
+| The ILO's 2026 table of national limits                     |      3 |      1 |                 2 |
+| NIOSH's health limit                                        |      3 |      1 |                 2 |
+| WBGT: the Argonne program and Singapore's meters            |      4 |      3 |                 1 |
+| Korean apparent temperature and wet bulb                    |      5 |      5 |                 0 |
+| US National Weather Service heat index                      |      5 |      3 |                 2 |
+| Sun position                                                |      2 |      2 |                 0 |
+| An independent rule set for the US limits                   |      1 |      1 |                 0 |
+| **Total**                                                   | **66** | **59** |             **7** |
 
 **The weak point is the estimate, not the rules.** When there is no meter, WBGT is worked out from a 9 km weather
 model. Against 34,541 measured hours in Japan and Singapore, estimates over 32 °C were confirmed by the meter in only
