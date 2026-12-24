@@ -137,7 +137,23 @@ function* cells(text: string, separator: string): Generator<{ line: number; cell
   if (cell !== '' || row.length) yield { line: start, cells: [...row, cell] };
 }
 
-const count = (s: string, ch: string) => s.split(ch).length - 1;
+const isHeader = (columns: Column[]) =>
+  columns.some((c) => c.kind === 'time' || c.kind === 'date') &&
+  columns.some((c) => c.kind === 'value' || c.kind === 'unitless');
+
+/**
+ * The separator is the one under which a header row appears. Counting characters is not enough: a European file has
+ * more decimal commas than semicolons.
+ */
+function separatorOf(opening: string[]): string {
+  const found = [';', '\t', '|', ','].find((ch) =>
+    opening.some((l) => {
+      const [first] = cells(l, ch);
+      return first !== undefined && isHeader(first.cells.map(columnFor));
+    }),
+  );
+  return found ?? ',';
+}
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
@@ -248,8 +264,7 @@ export function readMeterCsv(text: string, zone: string): MeterCsv {
 
   const opening = body.split('\n', HEADER_WITHIN);
   const declared = /^\s*"?sep=(.)/i.exec(opening[0] as string)?.[1];
-  const score = (ch: string) => Math.max(...opening.map((l) => count(l, ch)));
-  const separator = declared ?? [',', ';', '\t', '|'].reduce((a, b) => (score(b) > score(a) ? b : a));
+  const separator = declared ?? separatorOf(opening);
 
   let columns: Column[] | undefined;
   let headers: string[] = [];
@@ -262,8 +277,7 @@ export function readMeterCsv(text: string, zone: string): MeterCsv {
     if (raw.every((c) => c.trim() === '')) continue;
     if (!columns) {
       const found = raw.map(columnFor);
-      const when = found.some((c) => c.kind === 'time' || c.kind === 'date');
-      if (when && found.some((c) => c.kind === 'value' || c.kind === 'unitless')) {
+      if (isHeader(found)) {
         columns = found;
         headers = raw;
         hasDate = found.some((c) => c.kind === 'date');
