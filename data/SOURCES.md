@@ -51,8 +51,8 @@ Our own output from Argonne National Laboratory's `wbgt.c` version 1.1
 Printed in a notice of the Korean Ministry of Employment and Labor, Jeonju office
 (<https://www.moel.go.kr/local/jeonju/news/notice/noticeView.do?bbs_seq=20250701161>), read 24 December 2026. The page
 carries no open licence mark, and the ministry's copyright page asks to be consulted before unmarked material is used,
-so the table is not in this repository. Twelve of its 143 numbers are quoted, with credit, as published values in
-`src/proof/data.ts`. `scripts/study/check-kma-table.mjs` tries every cell of a copy you make yourself.
+so the table is not in this repository or its history. Twelve of its 143 numbers are quoted, with credit, as published
+values in `src/proof/data.ts`. `scripts/study/check-kma-table.mjs` tries every cell of a copy you make yourself.
 
 ### `proof/nws-chart.csv`
 
