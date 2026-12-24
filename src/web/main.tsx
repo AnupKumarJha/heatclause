@@ -37,7 +37,17 @@ import { download, mount, useLang, useText } from './parts/shell.tsx';
 import { type Cell, cellOf, Hatches, hasWeather, lawCells, overHealth, Strip } from './parts/strip.tsx';
 import { formatView, parseView, type View } from './state.ts';
 import { citySeason, inSeason, keepMeter, keptMeter, keptWeather } from './weather.ts';
-import { clockWords, lawOf, S, SECTOR_WORDS, USED_WORDS, WHERE_WORDS, WORK_WORDS, weekday } from './words.ts';
+import {
+  clockWords,
+  curl,
+  lawOf,
+  S,
+  SECTOR_WORDS,
+  USED_WORDS,
+  WHERE_WORDS,
+  WORK_WORDS,
+  weekday,
+} from './words.ts';
 
 type Open = { sheet: 'law'; law: string } | { sheet: 'place' | 'meter' | 'draft' };
 
@@ -419,6 +429,7 @@ function Main() {
             column={column}
             placeName={placeName}
             onLaw={(l) => show({ sheet: 'law', law: l })}
+            onMeter={() => show({ sheet: 'meter' })}
           />
         ) : (
           <section class="answer" id="answer" aria-live="polite">
