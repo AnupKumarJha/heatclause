@@ -28,6 +28,7 @@
     "bin",
     "lib",
     "data",
+    "NOTICE",
     "README.md",
     "LICENSE"
   ],

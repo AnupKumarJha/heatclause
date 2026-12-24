@@ -38,6 +38,8 @@ const shared = {
 await esbuild.build({
   ...shared,
   platform: 'neutral',
+  // Whoever imports the library gets the heat model from their own node_modules; the command line carries it.
+  external: ['lwbgt'],
   entryPoints: { index: 'src/core/index.ts', proof: 'src/proof/checks.ts', harness: 'src/proof/harness.ts' },
   outdir: 'lib',
 });
@@ -50,4 +52,4 @@ if (existsSync('src/cli/main.ts')) {
   });
   chmodSync('bin/cli.js', 0o755);
 }
-if (!quiet) execFileSync('npx', ['tsc', '-p', 'tsconfig.lib.json'], { stdio: 'inherit' });
+execFileSync('npx', ['tsc', '-p', 'tsconfig.lib.json'], { stdio: 'inherit' });

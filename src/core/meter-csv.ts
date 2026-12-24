@@ -261,6 +261,14 @@ export function readMeterCsv(text: string, zone: string): MeterCsv {
 
   const body = plainDigits(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
   if (!body.trim()) return refuse(say('The file is empty.', 'फ़ाइल ख़ाली है।'));
+  // An .xlsx file is a zip, and reads as noise.
+  if (body.startsWith('PK\u0003\u0004'))
+    return refuse(
+      say(
+        'This is an Excel workbook, not text. In Excel choose Save as, then CSV, and give that file.',
+        'यह Excel की वर्कबुक है, टेक्स्ट फ़ाइल नहीं। Excel में Save as चुनें, फिर CSV, और वह फ़ाइल दें।',
+      ),
+    );
 
   const opening = body.split('\n', HEADER_WITHIN);
   const declared = /^\s*"?sep=(.)/i.exec(opening[0] as string)?.[1];
