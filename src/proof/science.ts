@@ -94,15 +94,32 @@ const bandFrom = (t: Table, windMs: number, solar: number) => {
 };
 
 /** The share of measured hours that fall inside a band drawn around the estimate, in percent to one decimal. */
-async function covered(band: (row: MeasuredRow) => readonly [number, number]): Promise<number> {
+async function covered(
+  band: (row: MeasuredRow & { estimate: number }) => readonly [number, number],
+): Promise<number> {
   const model = (await estimator()).model;
   const rows = singaporeRows();
   const inside = rows.filter((row) => {
-    const error = (model(row.place, row.reading)?.wbgtC ?? Number.NaN) - row.measured;
-    const [p05, p95] = band(row);
+    const estimate = model(row.place, row.reading)?.wbgtC ?? Number.NaN;
+    const error = estimate - row.measured;
+    const [p05, p95] = band({ ...row, estimate });
     return error >= p05 && error <= p95;
   });
   return Math.round((1000 * inside.length) / rows.length) / 10;
+}
+
+/** The share of readings under our range, in the hours whose estimate was `from` or more. */
+async function underRange(from: number): Promise<number> {
+  const model = (await estimator()).model;
+  const high = singaporeRows().flatMap((row) => {
+    const estimate = model(row.place, row.reading)?.wbgtC ?? Number.NaN;
+    return estimate >= from ? [{ ...row, estimate }] : [];
+  });
+  const under = high.filter(({ reading, estimate, measured }) => {
+    const [, p95] = wbgtBand(reading.windMs as number, reading.solarWm2 as number, estimate);
+    return measured < estimate - p95 - 1e-9;
+  });
+  return Math.round((1000 * under.length) / high.length) / 10;
 }
 
 const NEA = {
@@ -145,7 +162,19 @@ const wbgt: Group = {
       tolerance: 2,
       toleranceReason: 'the band is made for about 90 %; the line set beforehand was at least 88 %',
       unit: '%',
-      run: () => covered((r) => wbgtBand(r.reading.windMs as number, r.reading.solarWm2 as number)),
+      run: () =>
+        covered((r) => wbgtBand(r.reading.windMs as number, r.reading.solarWm2 as number, r.estimate)),
+    },
+    {
+      id: 'A3',
+      claim: 'Where our estimate is 35 °C or more, about one meter in twenty reads under the range we draw',
+      source: { ...NEA, where: 'the 58 of those hours with an estimate of 35 °C or more' },
+      expected: 5,
+      tolerance: 5,
+      toleranceReason:
+        'one hour of the 58 is 1.7 %; before the range widened with the estimate this was 29 %',
+      unit: '%',
+      run: () => underRange(35),
     },
     {
       id: 'A2',

@@ -90,6 +90,13 @@
   "night": [
    -1.8,
    0.9
+  ],
+  "highest_lower_end_meaning": "for each wind row in sunlight, the 5th percentile of the meters when the estimate was 32 or more, the lower of the two countries; the lower end of a range never lies above it",
+  "highest_lower_end_c": [
+   26.1,
+   27.6,
+   28.8,
+   28.8
   ]
  },
  "air_c": [

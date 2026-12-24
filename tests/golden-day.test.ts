@@ -77,7 +77,11 @@ describe('Patna, 30 May 2024', () => {
       expect(h.clock).toEqual({ date: '2024-05-30', hour: i, minute: 30 });
       expect(h.air?.value).toBe(g.air_c);
       expect(h.wbgt?.value).toBeCloseTo(g.wbgt_c as number, 1);
-      expect(h.wbgt?.lo).toBeCloseTo(g.wbgt_lo as number, 1);
+      // The prototype drew the range from wind and sun alone. Its lower end has since been held down for high estimates.
+      const wind = h.readings[0]?.windMs as number;
+      const sunlit = (h.readings[0]?.solarWm2 as number) > 0;
+      const highest = !sunlit ? 99 : wind < 1.5 ? 26.1 : wind < 2.5 ? 27.6 : 28.8;
+      expect(h.wbgt?.lo).toBeCloseTo(Math.min(g.wbgt_lo as number, highest), 1);
       expect(h.wbgt?.hi).toBeCloseTo(g.wbgt_hi as number, 1);
       expect(h.heatIndexF?.value).toBeCloseTo(g.heat_index_f as number, 0);
       expect(h.kmaC?.value).toBeCloseTo(g.kma_c as number, 0);
@@ -101,8 +105,8 @@ describe('Patna, 30 May 2024', () => {
       'qa qa-2021 evaluated',
       'cn cn-2012 evaluated',
       'sg sg-2023 evaluated',
-      'kr 2025-07-17 notInForce',
-      'jp 2025-06-01 notInForce',
+      'kr 2025-07-17 notRead',
+      'jp 2025-06-01 notRead',
       'es es-2023 needsInput',
       'us-ca us-ca-2015 evaluated',
       'us-wa us-wa-2023 evaluated',

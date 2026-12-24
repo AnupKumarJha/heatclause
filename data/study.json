@@ -10,60 +10,141 @@
   "singapore": 27
  },
  "insideBandPercent": {
-  "japan": 93,
-  "singapore": 92.7,
+  "japan": 93.4,
+  "singapore": 92.9,
   "japanOnlyOnSingapore": 88.3
  },
+ "highest": 39.6,
+ "highestWithBreeze": 34,
+ "byEstimate": [
+  {
+   "from": 28,
+   "hours": 4996,
+   "underRangePercent": {
+    "japan": 3.2,
+    "singapore": 5.4
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 3.5,
+    "singapore": 5.5
+   }
+  },
+  {
+   "from": 30,
+   "hours": 5255,
+   "underRangePercent": {
+    "japan": 2.3,
+    "singapore": 3.3
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 2.7,
+    "singapore": 3.3
+   }
+  },
+  {
+   "from": 32,
+   "hours": 1273,
+   "underRangePercent": {
+    "japan": 1.1,
+    "singapore": 4.4
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 2.8,
+    "singapore": 5.2
+   }
+  },
+  {
+   "from": 33,
+   "hours": 465,
+   "underRangePercent": {
+    "japan": 0,
+    "singapore": 1.7
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 2.1,
+    "singapore": 5.8
+   }
+  },
+  {
+   "from": 34,
+   "hours": 174,
+   "underRangePercent": {
+    "japan": 0.9,
+    "singapore": 0
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 1.9,
+    "singapore": 13.2
+   }
+  },
+  {
+   "from": 35,
+   "hours": 136,
+   "underRangePercent": {
+    "japan": 0,
+    "singapore": 6.9
+   },
+   "underWindAndSunBandPercent": {
+    "japan": 28.2,
+    "singapore": 29.3
+   }
+  }
+ ],
  "states": [
   {
    "limit": 28,
-   "applied": 1274,
-   "appliedWrong": 46,
-   "mayOver": 11025,
-   "mayOverMet": 8081,
+   "applied": 953,
+   "appliedWrong": 13,
+   "mayOver": 11346,
+   "mayOverMet": 8369,
    "mayUnder": 5464,
    "not": 16778,
-   "notWrong": 65
+   "notWrong": 65,
+   "mayOverMedianGap": 1.1
   },
   {
    "limit": 29,
-   "applied": 283,
-   "appliedWrong": 31,
-   "mayOver": 9595,
-   "mayOverMet": 6385,
+   "applied": 0,
+   "appliedWrong": 0,
+   "mayOver": 9878,
+   "mayOverMet": 6637,
    "mayUnder": 4020,
    "not": 20643,
-   "notWrong": 64
+   "notWrong": 64,
+   "mayOverMedianGap": 1.2
   },
   {
    "limit": 30,
-   "applied": 45,
-   "appliedWrong": 15,
-   "mayOver": 7258,
-   "mayOverMet": 3903,
+   "applied": 0,
+   "appliedWrong": 0,
+   "mayOver": 7303,
+   "mayOverMet": 3933,
    "mayUnder": 4246,
    "not": 22992,
-   "notWrong": 51
+   "notWrong": 51,
+   "mayOverMedianGap": 1.4
   },
   {
    "limit": 31,
-   "applied": 11,
-   "appliedWrong": 6,
-   "mayOver": 4453,
-   "mayOverMet": 1518,
+   "applied": 0,
+   "appliedWrong": 0,
+   "mayOver": 4464,
+   "mayOverMet": 1523,
    "mayUnder": 4100,
    "not": 25977,
-   "notWrong": 80
+   "notWrong": 80,
+   "mayOverMedianGap": 1.7
   },
   {
    "limit": 32,
-   "applied": 1,
-   "appliedWrong": 1,
-   "mayOver": 2047,
+   "applied": 0,
+   "appliedWrong": 0,
+   "mayOver": 2048,
    "mayOverMet": 246,
    "mayUnder": 3065,
    "not": 29428,
-   "notWrong": 73
+   "notWrong": 73,
+   "mayOverMedianGap": 2.5
   }
  ],
  "japanOnlyBands": {
