@@ -64,3 +64,6 @@ export function nioshLimitC(watts: number, usedToHeat: boolean): number {
   if (!(watts > 0)) throw new RangeError('The work rate must be above 0 watts.');
   return usedToHeat ? 56.7 - 11.5 * Math.log10(watts) : 59.9 - 14.1 * Math.log10(watts);
 }
+
+/** The conversion NIOSH 2016-106 uses when it writes a work rate in kilocalories an hour. */
+export const wattsFromKcalPerHour = (kcalPerHour: number): number => kcalPerHour * 1.163;

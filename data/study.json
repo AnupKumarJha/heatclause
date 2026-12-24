@@ -1,0 +1,149 @@
+{
+ "made": "node scripts/study/wbgt-study.mjs pairs.json --write",
+ "hours": {
+  "japan": 16368,
+  "singapore": 18173,
+  "all": 34541
+ },
+ "stations": {
+  "japan": 11,
+  "singapore": 27
+ },
+ "insideBandPercent": {
+  "japan": 93,
+  "singapore": 92.7,
+  "japanOnlyOnSingapore": 88.3
+ },
+ "states": [
+  {
+   "limit": 28,
+   "applied": 1274,
+   "appliedWrong": 46,
+   "mayOver": 11025,
+   "mayOverMet": 8081,
+   "mayUnder": 5464,
+   "not": 16778,
+   "notWrong": 65
+  },
+  {
+   "limit": 29,
+   "applied": 283,
+   "appliedWrong": 31,
+   "mayOver": 9595,
+   "mayOverMet": 6385,
+   "mayUnder": 4020,
+   "not": 20643,
+   "notWrong": 64
+  },
+  {
+   "limit": 30,
+   "applied": 45,
+   "appliedWrong": 15,
+   "mayOver": 7258,
+   "mayOverMet": 3903,
+   "mayUnder": 4246,
+   "not": 22992,
+   "notWrong": 51
+  },
+  {
+   "limit": 31,
+   "applied": 11,
+   "appliedWrong": 6,
+   "mayOver": 4453,
+   "mayOverMet": 1518,
+   "mayUnder": 4100,
+   "not": 25977,
+   "notWrong": 80
+  },
+  {
+   "limit": 32,
+   "applied": 1,
+   "appliedWrong": 1,
+   "mayOver": 2047,
+   "mayOverMet": 246,
+   "mayUnder": 3065,
+   "not": 29428,
+   "notWrong": 73
+  }
+ ],
+ "japanOnlyBands": {
+  "night": [
+   -1.72,
+   0.83
+  ],
+  "sunlit": [
+   [
+    [
+     -1.54,
+     2.36
+    ],
+    [
+     -0.56,
+     4.92
+    ],
+    [
+     0.71,
+     6.25
+    ],
+    [
+     1.17,
+     6.36
+    ]
+   ],
+   [
+    [
+     -1.66,
+     1.56
+    ],
+    [
+     -1.12,
+     3.03
+    ],
+    [
+     -0.55,
+     3.75
+    ],
+    [
+     0.06,
+     3.74
+    ]
+   ],
+   [
+    [
+     -1.39,
+     1.38
+    ],
+    [
+     -1.29,
+     2.41
+    ],
+    [
+     -0.97,
+     2.69
+    ],
+    [
+     -0.92,
+     2.82
+    ]
+   ],
+   [
+    [
+     -1.69,
+     1.5
+    ],
+    [
+     -1.79,
+     2.33
+    ],
+    [
+     -1.33,
+     2.44
+    ],
+    [
+     -1.13,
+     2.15
+    ]
+   ]
+  ]
+ }
+}

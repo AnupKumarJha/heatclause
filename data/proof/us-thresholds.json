@@ -1,0 +1,18 @@
+{
+  "from": "https://github.com/RaYYeR220/blackglobe",
+  "commit": "8d1806db0c11bc91e089cc5c99c0fd5d9914571e",
+  "note": "value and comparison are blackglobe's. rule and clause say which clause here states the same limit.",
+  "thresholds": [
+    { "theirs": "ca.3395.shade", "value": 80, "comparison": "above", "metric": "ambientTemperature", "rule": "us-ca-2015", "clause": "ca-d-1" },
+    { "theirs": "ca.3395.high-heat", "value": 95, "comparison": "atOrAbove", "metric": "ambientTemperature", "rule": "us-ca-2015", "clause": "ca-e" },
+    { "theirs": "wa.296-62-09530.action-level-general", "value": 80, "comparison": "atOrAbove", "metric": "ambientTemperature", "rule": "us-wa-2023", "clause": "wa-09530" },
+    { "theirs": "wa.296-62-09547.high-heat-90", "value": 90, "comparison": "atOrAbove", "metric": "ambientTemperature", "rule": "us-wa-2023", "clause": "wa-t2-90" },
+    { "theirs": "wa.296-62-09547.high-heat-100", "value": 100, "comparison": "atOrAbove", "metric": "ambientTemperature", "rule": "us-wa-2023", "clause": "wa-t2-100" },
+    { "theirs": "or.437-002-0156.shade-and-water", "value": 80, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-4" },
+    { "theirs": "or.437-002-0156.high-heat", "value": 90, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-t2-90" },
+    { "theirs": "or.437-002-0156.table1-rest-90", "value": 90, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-t1-90" },
+    { "theirs": "or.437-002-0156.table2-rest-95", "value": 95, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-t2-95" },
+    { "theirs": "or.437-002-0156.table2-rest-100", "value": 100, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-t2-100" },
+    { "theirs": "or.437-002-0156.table2-rest-105", "value": 105, "comparison": "atOrAbove", "metric": "heatIndex", "rule": "us-or-2022", "clause": "or-t2-105" }
+  ]
+}

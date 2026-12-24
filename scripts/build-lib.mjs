@@ -1,6 +1,7 @@
 // Bundles the library and the command-line tool with esbuild and emits type declarations.
 import { execFileSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const quiet = process.argv.includes('--quiet');
 let esbuild;
@@ -12,13 +13,27 @@ try {
 }
 mkdirSync('lib', { recursive: true });
 mkdirSync('bin', { recursive: true });
+/** `file.csv?raw` means the same here as it does to Vite: the file's text. */
+const raw = {
+  name: 'raw',
+  setup(build) {
+    build.onResolve({ filter: /\?raw$/ }, (a) => ({
+      path: join(a.resolveDir, a.path.slice(0, -4)),
+      namespace: 'raw',
+    }));
+    build.onLoad({ filter: /.*/, namespace: 'raw' }, (a) => ({
+      contents: readFileSync(a.path, 'utf8'),
+      loader: 'text',
+    }));
+  },
+};
 const shared = {
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node20',
+  target: 'node22',
   logLevel: quiet ? 'error' : 'info',
-  loader: { '.csv': 'text', '.txt': 'text' },
+  plugins: [raw],
 };
 await esbuild.build({
   ...shared,

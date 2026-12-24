@@ -1,0 +1,3 @@
+thermofeel-testcases.csv, thermofeel-rh.csv and thermofeel-wbt.csv are copied, unchanged, from the tests of
+thermofeel (https://github.com/ecmwf/thermofeel), Copyright ECMWF, licensed under the Apache License 2.0
+(the same licence text as in ../../LICENSE).

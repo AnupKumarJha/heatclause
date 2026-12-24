@@ -51,6 +51,7 @@ export {
   toC,
   toF,
   WORK_WATTS,
+  wattsFromKcalPerHour,
   wbgtFromParts,
 } from './quantities.ts';
 export { NIOSH, NOT_ENCODED, RULES, RULES_VERSION, readOn, STALE_AFTER_DAYS } from './rules.ts';
