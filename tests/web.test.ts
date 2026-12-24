@@ -154,6 +154,13 @@ describe('the sun and a short shadow in the drawing', () => {
   });
 });
 
+it('Spain’s second condition is put into words', () => {
+  const spain = RULES.find((r) => r.law === 'es')?.clauses[0]?.when;
+  expect(spain && testWords(spain, 'en')).toBe(
+    'an official orange or red warning, if other measures did not protect the workers',
+  );
+});
+
 describe('a longer run of weather', () => {
   it('is the whole month, or as much of it as is over', () => {
     const now = Date.parse('2026-12-25T10:00Z');

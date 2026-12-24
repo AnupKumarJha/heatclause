@@ -46,12 +46,13 @@ Our own output from Argonne National Laboratory's `wbgt.c` version 1.1
 (<https://raw.githubusercontent.com/mdljts/wbgt/master/src/wbgt.c.original>), compiled and run on 24 December 2026:
 24 hours in Patna (weather from Open-Meteo, CC BY 4.0) and 400 random inputs. The program's notice is in `../NOTICE`.
 
-### `proof/kma-table.csv`
+### The Korean apparent temperature table, not included
 
-The apparent temperature table in a notice of the Korean Ministry of Employment and Labor, Jeonju office
-(<https://www.moel.go.kr/local/jeonju/news/notice/noticeView.do?bbs_seq=20250701161>), read 24 December 2026. 143
-numbers transcribed by hand. They are values of the formula the Korean Meteorological Administration publishes. The
-page states no licence; they are reproduced as facts, with credit.
+Printed in a notice of the Korean Ministry of Employment and Labor, Jeonju office
+(<https://www.moel.go.kr/local/jeonju/news/notice/noticeView.do?bbs_seq=20250701161>), read 24 December 2026. The page
+carries no open licence mark, and the ministry's copyright page asks to be consulted before unmarked material is used,
+so the table is not in this repository. Twelve of its 143 numbers are quoted, with credit, as published values in
+`src/proof/data.ts`. `scripts/study/check-kma-table.mjs` tries every cell of a copy you make yourself.
 
 ### `proof/nws-chart.csv`
 
@@ -73,7 +74,6 @@ Eleven values and their comparisons read from blackglobe (<https://github.com/Ra
 |---|---|
 | `proof/NOTICE-blackglobe.txt` | `17c6a7f5f42379b753ce89a56325af22e3db9711dc5a5708099a449318927f7e` |
 | `proof/NOTICE-thermofeel.txt` | `ac46e8e1a104b616620bca716dd80068a925d80529f4ec4a68145facd2282f56` |
-| `proof/kma-table.csv` | `852814e8ba1adf415df5bf7f14d15438c6aa08082ae4490294acf24b94b2cb20` |
 | `proof/nws-chart.csv` | `2348f5865619abba148ac3be51ab5e1e7f42d6c39bd40a35bd783fd308f1c43a` |
 | `proof/reference-wbgt.csv` | `81f65b4f1d4f03167659fc1cf7cd44e340653ea129c6edafe3794eeea96dffd4` |
 | `proof/singapore-measured-wbgt.csv` | `33c1e11954f5643dec462343e4d124f287cec5aba76ce32d266e3550f90fdd53` |

@@ -10,7 +10,7 @@ Anthropic, under the direction of Anup Kumar Jha, in December 2026.
 - Each rule was encoded twice. The second encoding was made from the law's text before any rule file existed, and
   `scripts/compare-readings.ts` compares the two. The disagreements and how each was settled are in
   [DISAGREEMENTS.md](DISAGREEMENTS.md).
-- 66 checks compare the library with published values, and the test suite, the command line and the Proof page run the
+- 67 checks compare the library with published values, and the test suite, the command line and the Proof page run the
   same list.
 - WBGT estimates were compared with 34,541 measured hours, and the rule evaluation with a second derivation of its own
   ([VALIDATION.md](VALIDATION.md)).

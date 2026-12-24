@@ -56,6 +56,10 @@ export const HELP = `HeatClause: what each country's heat-at-work rule asked for
   heatclause clause qa-4-9
   heatclause cities
 
+A meter file is a CSV with a time column and any of wbgt_c, air_c, rh, globe_c, wet_bulb_c (or _f):
+  time,wbgt_c
+  2026-07-14 09:00,33
+
 About the work (default: heavy construction work outdoors in the sun, used to the heat, for long spells)
   --work light|moderate|heavy|very-heavy    --where outdoor-sun|indoor
   --sector construction|agriculture|other   --new-to-heat   --short-work

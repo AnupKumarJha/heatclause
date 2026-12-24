@@ -74,6 +74,8 @@ export function testWords(t: Test, lang: Lang): string {
     );
     return hi ? `${levels} सरकारी चेतावनी` : `an official ${levels} warning`;
   }
+  if ('cannotCheck' in t)
+    return hi ? 'जब दूसरे उपाय कामगारों को न बचाएँ' : 'if other measures did not protect the workers';
   if ('nioshLimit' in t)
     return hi ? 'WBGT इस काम की स्वास्थ्य सीमा से ज़्यादा' : 'WBGT over the health limit for this work';
   return hi

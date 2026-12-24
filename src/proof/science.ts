@@ -13,7 +13,7 @@ import {
   wbgtBand,
 } from '../core/index.ts';
 import {
-  kmaTable,
+  KMA_CELLS,
   type MeasuredRow,
   nwsChart,
   referenceRows,
@@ -229,10 +229,14 @@ const korean: Group = {
     ),
     oneDecimal('T2', 'Korean table: 40 °C at 90 %', 'table row 90 %', 43.3, () => kmaApparentC(40, 90)),
     {
-      ...oneDecimal('T3', 'All 143 cells of the Korean table (largest gap)', 'whole table', 0, () =>
-        Math.max(...kmaTable().map((c) => Math.abs(kmaApparentC(c.airC, c.rh) - c.value))),
+      ...oneDecimal(
+        'T3',
+        'Twelve cells from the corners, edges and middle of the Korean table (largest gap)',
+        'the corners, edges and middle of the table',
+        0,
+        () => Math.max(...KMA_CELLS.map((c) => Math.abs(kmaApparentC(c.airC, c.rh) - c.value))),
       ),
-      toleranceReason: 'the table prints one decimal; 0.04999 was seen',
+      toleranceReason: 'the table prints one decimal',
     },
     {
       id: 'T4',

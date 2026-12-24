@@ -11,6 +11,9 @@ What is missing, in the order it matters. Nothing here is promised by a date.
 
 ## Laws to read next
 
+- **What applied before the versions we hold**: Qatar's Decision 16 of 2007, Washington's outdoor heat rule of 2008,
+  Article 566 of Korea's safety rules before July 2025, and the earlier texts of Japan, California and Singapore. Until
+  each is opened and read, those days answer "cannot say".
 - United Arab Emirates: the official text could not be opened from here.
 - Kerala, Tamil Nadu and Rajasthan, and the construction rules of the Indian states.
 - Saudi Arabia, Greece, Thailand, Viet Nam, Brazil, Chile, Costa Rica, Belgium, Hungary, South Africa, Mozambique.
@@ -27,7 +30,6 @@ What is missing, in the order it matters. Nothing here is promised by a date.
   record, not in the strip.
 - The Proof page's checks in Hindi. The page around them is translated, the checks are in English like most of
   their sources.
-- Counting a season for a place looked up through Open-Meteo. Only the one day is fetched, and the count says so.
 
 ## Left out of the engine
 

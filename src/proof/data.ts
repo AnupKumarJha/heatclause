@@ -1,5 +1,4 @@
 /** The reference tables in data/proof, read as they were saved. data/SOURCES.md says where each came from. */
-import kma from '../../data/proof/kma-table.csv?raw';
 import nws from '../../data/proof/nws-chart.csv?raw';
 import reference from '../../data/proof/reference-wbgt.csv?raw';
 import singapore from '../../data/proof/singapore-measured-wbgt.csv?raw';
@@ -91,15 +90,24 @@ export const nwsChart = (): Cell[] =>
       return { rh: rhPct, airF, chartF };
     });
 
-/** The Korean labour ministry's apparent temperature table: humidity down, air temperature across. */
-export function kmaTable(): { airC: number; rh: number; value: number }[] {
-  const [head, ...rows] = lines(kma);
-  const air = numbers(head as string).slice(1);
-  return rows.flatMap((l) => {
-    const [rhPct, ...values] = numbers(l) as [number, ...number[]];
-    return values.map((value, i) => ({ airC: air[i] as number, rh: rhPct, value }));
-  });
-}
+/**
+ * Cells read off the Korean labour ministry's table: its corners, its edges and its middle. The whole table is not passed
+ * on, because the page that prints it gives no licence; scripts/study/check-kma-table.mjs tries every cell of your copy.
+ */
+export const KMA_CELLS: { airC: number; rh: number; value: number }[] = [
+  { airC: 28, rh: 40, value: 26.6 },
+  { airC: 34, rh: 40, value: 32.4 },
+  { airC: 40, rh: 40, value: 38.2 },
+  { airC: 31, rh: 50, value: 30.5 },
+  { airC: 37, rh: 55, value: 37.0 },
+  { airC: 28, rh: 65, value: 28.9 },
+  { airC: 34, rh: 65, value: 34.9 },
+  { airC: 40, rh: 65, value: 41.0 },
+  { airC: 31, rh: 75, value: 32.7 },
+  { airC: 37, rh: 80, value: 39.3 },
+  { airC: 28, rh: 90, value: 30.8 },
+  { airC: 34, rh: 90, value: 37.0 },
+];
 
 /** Inputs and expected wet bulbs (kelvin) from thermofeel's own tests. */
 export function thermofeelRows(): { airC: number; rh: number; wetBulbC: number }[] {

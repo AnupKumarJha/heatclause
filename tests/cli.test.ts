@@ -150,6 +150,14 @@ describe('the command line', () => {
     expect(r.asked).toEqual([]);
   });
 
+  it('reads the sample file printed in the README, with the README’s own command', async () => {
+    const readme = read('README.md');
+    const csv = /```csv\n([\s\S]*?)```/.exec(readme)?.[1] as string;
+    const line = /heatclause (meter readings\.csv .*)/.exec(readme)?.[1] as string;
+    const r = await cli(line, { 'readings.csv': csv });
+    expect(r.out).toMatch(/Applied: stop work/);
+  });
+
   it('says an Excel workbook is one', async () => {
     const r = await cli('meter book.xlsx --zone Asia/Kolkata', { 'book.xlsx': 'PK\u0003\u0004\u0014\u0000' });
     expect(r.err).toContain('Excel workbook');

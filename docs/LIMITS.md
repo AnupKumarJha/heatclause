@@ -15,7 +15,9 @@
 ## What an estimate cannot do
 
 - With wind under 1.5 m/s and strong sun, one estimated WBGT in twenty is 5 to 9 °C or more above what a meter reads (`VALIDATION.md`,
-  section 3). The range is drawn, and above 28 °C an estimate never says "applied".
+  section 3). The range is drawn, and for a limit above 28 °C an estimate never says "applied".
+- From about 32 °C up, estimates stop telling hot hours apart: whatever the estimate, half the meters read under 31.
+  Such an estimate is usually too hot, and the page says so beside it.
 - The bands are untested in hot dry climates, at altitude, in India, the Gulf, Africa and the Americas.
 - It cannot estimate indoors at all. An indoor hour needs a meter.
 - It knows nothing of hot surfaces, machinery, roofs, clothing or protective equipment.
@@ -29,21 +31,27 @@
   checks, records, penalties) is not evaluated. Exceptions are printed with the clause and are not applied: the tool
   cannot know whether one held.
 - "As if each law applied here" is a comparison. Oregon's rule never applied in Patna.
-- Versions before the ones listed have not been read; the row says when the version began.
+- **Versions before the ones listed have not been read**, and there were some. Secondary sources name Qatar's Decision
+  16 of 2007 (a summer midday ban), Washington's outdoor heat rule in force from 2008, and a rest duty in Article 566 of
+  Korea's safety rules. For such a day the answer is "cannot say", never "no law".
 - The kind of work is what you say it is. The defaults are heavy construction work in the sun, by someone used to the
   heat, for long spells.
 - **China** turns on the day's official forecast. Without it the answer is at most "may". With hours of the day
   missing, a tier that has an upper number stays "cannot say".
-- **Spain** turns on the official heat warning of the day, which you must type.
-- **Oregon** offers the employer three plans. The row shows the least of the two evaluated; the third needs cloud
-  cover and is not evaluated.
+- **Spain** turns on the official heat warning of the day, which you must type, and on other measures not
+  protecting the workers, which cannot be checked. So it is never more than "may have applied". The hours a warning
+  covers are not known here either: the answer is given for the whole day.
+- **Oregon** lets the employer choose between three plans, and nobody here knows which was chosen. The row shows the
+  lighter of the two evaluated and names it; the third needs cloud cover and is not evaluated, and for lighter work it
+  may ask for less.
 - **Singapore**: figures set by the ministry under a general duty, not written in the Act. Its table for light work is
   noted and not evaluated.
 - **California** high-heat procedures apply to listed industries; for "other work" the tool says it cannot tell.
 - **Goa**: whether the factory rule still stands after the Factories Act was replaced is not confirmed. The flat limit
   is read as surviving the proviso; a lawyer may read it differently. The rule was written for a whirling
   hygrometer.
-- **India's central rules** set no temperature for work in the sun. The 1998 figure of 29 °C is for tunnels and is
+- **India's central rules** are the only ones read for work in the open. States make their own, Bihar included, and
+  those have not been read. The central rules set no temperature for work in the sun. The 1998 figure of 29 °C is for tunnels and is
   quoted, not evaluated.
 - Not encoded at all: the United Arab Emirates, Kerala, Tamil Nadu and Rajasthan factory rules, other Indian state
   construction rules, Saudi Arabia, Greece, Thailand, Viet Nam, Brazil, Chile, Costa Rica, Belgium, Hungary, South

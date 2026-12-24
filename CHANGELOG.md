@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0, 24 December 2026
+## 0.1.0, 25 December 2026
 
 The first version.
 
@@ -10,7 +10,8 @@ The first version.
   duty found.
 - 13 cities with a whole season of weather each, and any other place or day since 2017 through Open-Meteo.
 - Meter readings, typed or from a CSV file, which outrank the estimate.
-- A drafted line for India's empty row, counted over a season and set beside the encoded limits.
+- A drafted line for India's empty row, counted over a season, or a month fetched for the purpose, and set
+  beside the encoded limits.
 - A one-page printed record with a fingerprint of its inputs.
-- 66 checks against published values, 59 matching and 7 differing for stated reasons.
+- 67 checks against published values, 60 matching and 7 differing for stated reasons.
 - English and Hindi. The Hindi is machine-drafted and awaits a native reader.
