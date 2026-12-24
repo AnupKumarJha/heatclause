@@ -183,9 +183,15 @@ function Proof() {
           </span>
         </p>
         <p class="latest" lang="en" aria-hidden="true">
-          {state === 'running' && last
-            ? `${last.check.claim} ${show(last.check.expected, last.check.unit)}, ${show(last.actual, last.check.unit)}`
-            : ''}
+          {state === 'running' && last && (
+            <>
+              {last.check.claim}
+              <b>
+                {P.published.en}: {show(last.check.expected, last.check.unit)}. {P.ours.en}:{' '}
+                {last.error ?? show(last.actual, last.check.unit)}.
+              </b>
+            </>
+          )}
         </p>
         {state === 'done' && (
           <p class="note">{t(P.time, { ms: Math.round(landed.reduce((ms, r) => ms + r.ms, 0)) })}</p>

@@ -2,7 +2,7 @@ import { type ComponentChildren, createContext, render } from 'preact';
 import { useContext, useEffect, useState } from 'preact/hooks';
 import { type Bi, type Lang, MACHINE_HINDI } from '../../core/index.ts';
 import '../style.css';
-import { fill, S } from '../words.ts';
+import { fill, S, tidy } from '../words.ts';
 
 const STORED = 'heatclause.lang';
 
@@ -26,7 +26,7 @@ export const useLang = (): Lang => useContext(Language).lang;
 /** Returns a function that picks the current language and fills the gaps. */
 export function useText(): (b: Bi, values?: Record<string, string | number>) => string {
   const lang = useLang();
-  return (b, values) => (values ? fill(b[lang], values) : b[lang]);
+  return (b, values) => tidy(values ? fill(b[lang], values) : b[lang]);
 }
 
 type PageName = 'main' | 'rules' | 'proof' | 'sources';

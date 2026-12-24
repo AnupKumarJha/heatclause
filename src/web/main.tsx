@@ -39,10 +39,10 @@ import { formatView, parseView, type View } from './state.ts';
 import { citySeason, inSeason, keepMeter, keptMeter, keptWeather } from './weather.ts';
 import {
   clockWords,
-  curl,
   lawOf,
   S,
   SECTOR_WORDS,
+  tidy,
   USED_WORDS,
   WHERE_WORDS,
   WORK_WORDS,
@@ -103,23 +103,25 @@ function useWeather(view: View, tries: number): Weather {
   return weather;
 }
 
+type Found = { law: LawResult; clause: Clause; hour: ClauseHour };
+
+/** What one law asked for in an hour: its strongest certain duty, then a stronger one that may have applied. */
+function found(law: LawResult, column: number): Found[] {
+  const h = law.hours[column];
+  const rule = ruleOf(law);
+  if (!h || !rule) return [];
+  return [h.strongest, h.possible].flatMap((id) => {
+    const clause = rule.clauses.find((c) => c.id === id);
+    const hour = h.clauses.find((c) => c.clauseId === id);
+    return clause && hour ? [{ law, clause, hour }] : [];
+  });
+}
+
 /** The strongest duties of the other laws: the one that applied, and a stronger one that may have. */
 function strongest(day: DayResult, column: number) {
-  type Found = { law: LawResult; clause: Clause; hour: ClauseHour };
-  const sure: Found[] = [];
-  const maybe: Found[] = [];
-  for (const law of day.laws) {
-    const h = law.hours[column];
-    const rule = ruleOf(law);
-    if (!h || !rule || law.law === day.place.homeLaw) continue;
-    for (const id of [h.strongest, h.possible]) {
-      const clause = rule.clauses.find((c) => c.id === id);
-      const hour = h.clauses.find((c) => c.clauseId === id);
-      if (!clause || !hour) continue;
-      if (hour.state === 'applied') sure.push({ law, clause, hour });
-      if (hour.state === 'may' && hour.lean === 'over') maybe.push({ law, clause, hour });
-    }
-  }
+  const all = day.laws.filter((l) => l.law !== day.place.homeLaw).flatMap((l) => found(l, column));
+  const sure = all.filter((f) => f.hour.state === 'applied');
+  const maybe = all.filter((f) => f.hour.state === 'may' && f.hour.lean === 'over');
   const first = (xs: Found[]) => xs.sort((a, b) => compareDuties(a.clause.duty, b.clause.duty))[0];
   const applied = first(sure);
   const may = first(maybe);
@@ -157,16 +159,27 @@ function Answer(p: {
   const line = (law: LawResult, text: string) => (
     <p key={law.law}>
       <button type="button" class="line" onClick={() => p.onLaw(law.law)}>
-        <span>{lawOf(law.law, law.name)[lang]}:</span> {curl(text)}
+        <span>{lawOf(law.law, law.name)[lang]}:</span> {tidy(text)}
       </button>
     </p>
   );
   const end = lang === 'hi' ? '।' : '.';
-  const homeText =
-    home &&
-    lawWords(home, ruleOf(home), column, hour, overHealth(day.health, column), lang).replace(/^./, (c) =>
-      c.toLowerCase(),
-    );
+  const short = ({ clause, hour: h }: Found) => {
+    const duty = clause.duty.text[lang];
+    if (h.state === 'applied') return duty;
+    if (h.lean === 'under') return t(S.justUnder);
+    return clause.duty.kind === 'stop' ? t(S.mayStop) : t(S.mayApply, { duty });
+  };
+  const homeFound = home ? found(home, column) : [];
+  const homeText = homeFound.length
+    ? homeFound.map(short).join('; ') + end
+    : home?.hours[column]?.state === 'not'
+      ? t(S.noDuty) + end
+      : home && lawWords(home, ruleOf(home), column, hour, false, lang).replace(/^./, (c) => c.toLowerCase());
+  const homeLine = home && homeText ? line(home, homeText) : <p class="plain">{t(S.noHome)}</p>;
+  const twice = may && may.law === applied?.law ? may : undefined;
+  // A law that answers for its own country comes first. A silent one comes last, where its silence shows.
+  const homeFirst = home?.status === 'evaluated';
   const w = hour.wbgt;
   const metered = hour.readings.some((r) => r.from === 'meter');
   const air = hour.air ? ` ${hour.air.value.toFixed(1)} °C.` : '';
@@ -176,19 +189,16 @@ function Answer(p: {
       <div class="statement" aria-live="polite">
         <h1>
           {lang === 'hi' ? `${p.placeName} में ${time}।` : `${time} in ${p.placeName}.`}
-          {air}
+          {tidy(air)}
         </h1>
-        {applied && line(applied.law, applied.clause.duty.text[lang] + end)}
-        {may &&
-          line(
-            may.law,
-            (may.clause.duty.kind === 'stop'
-              ? t(S.mayStop)
-              : t(S.mayApply, { duty: may.clause.duty.text[lang] })) + end,
-          )}
+        {homeFirst && homeLine}
+        {applied && line(applied.law, [applied, ...(twice ? [twice] : [])].map(short).join('; ') + end)}
+        {may && !twice && line(may.law, short(may) + end)}
         {!applied && !may && <p>{t(hasWeather(hour) ? S.noneApplied : S.noWeather)}</p>}
-        {!applied && !may && hasWeather(hour) && <p>{healthWords(day.health, hour, column, t)}</p>}
-        {home && homeText ? line(home, homeText) : <p>{t(S.noHome)}</p>}
+        {!applied && !may && hasWeather(hour) && (
+          <p class="plain">{healthWords(day.health, hour, column, t)}</p>
+        )}
+        {!homeFirst && homeLine}
       </div>
       <p class="small">
         {t(metered ? S.someMeter : ESTIMATED)}{' '}
@@ -233,7 +243,7 @@ function LawRow(p: {
       <span class="said">
         <b>{p.name}</b> {p.under && <small>{p.under}</small>}
         {p.words.map((w) => (
-          <span key={w}>{curl(w)} </span>
+          <span key={w}>{tidy(w)} </span>
         ))}
         {p.rule && <Stale rule={p.rule} />}
       </span>

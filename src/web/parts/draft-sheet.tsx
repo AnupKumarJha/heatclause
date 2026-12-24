@@ -22,9 +22,9 @@ import {
   toF,
   versionOn,
 } from '../../core/index.ts';
-import { testWords } from '../limits.ts';
+import { dayMonth, testWords } from '../limits.ts';
 import { typedNumber } from '../state.ts';
-import { S } from '../words.ts';
+import { S, tidy } from '../words.ts';
 import { Pick, Typed } from './field.tsx';
 import { today } from './law-sheet.tsx';
 import { download, Statute, useLang, useText } from './shell.tsx';
@@ -152,26 +152,29 @@ export function DraftSheet(p: Props) {
     const time = `${String(h).padStart(2, '0')}:00`;
     return { value: time, label: time };
   });
-  const dayField = (label: typeof S.firstDay, end: 'from' | 'to') => (
-    <label class="field">
-      <span>{t(label)}</span>
-      <input
-        type="date"
-        min="2024-01-01"
-        max="2024-12-31"
-        value={`2024-${d.season[end]}`}
-        onChange={(e) =>
-          e.currentTarget.value && change({ season: { ...d.season, [end]: e.currentTarget.value.slice(5) } })
-        }
+  /** Rules begin on the 1st or 16th and end on the 15th or the last day. A day from a link is kept as it is. */
+  const dayField = (label: typeof S.firstDay, end: 'from' | 'to') => {
+    const usual = Array.from({ length: 12 }, (_, i) => {
+      const month = String(i + 1).padStart(2, '0');
+      const last = i === 1 ? 28 : [3, 5, 8, 10].includes(i) ? 30 : 31;
+      return end === 'from' ? [`${month}-01`, `${month}-16`] : [`${month}-15`, `${month}-${last}`];
+    }).flat();
+    const days = usual.includes(d.season[end]) ? usual : [...usual, d.season[end]].sort();
+    return (
+      <Pick
+        label={label}
+        value={d.season[end]}
+        onChange={(day) => change({ season: { ...d.season, [end]: day } })}
+        options={days.map((day) => ({ value: day, label: dayMonth(day, lang) }))}
       />
-    </label>
-  );
+    );
+  };
 
   return (
     <div class="form">
       <p>{t(S.draftIntro)}</p>
       <div class="draft-line">
-        <Statute lang={lang} text={draftSentence(d)[lang]} />
+        <Statute lang={lang} text={tidy(draftSentence(d)[lang])} />
         <p class="stamp">{t(S.yourDraft)}</p>
         <Strip cells={p.cells} at={p.column} />
       </div>

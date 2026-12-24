@@ -16,7 +16,7 @@ import {
   STALE_AFTER_DAYS,
 } from '../../core/index.ts';
 import { testWords } from '../limits.ts';
-import { curl, S } from '../words.ts';
+import { S, tidy } from '../words.ts';
 import { Statute, useLang, useText } from './shell.tsx';
 
 export const today = (): string => {
@@ -91,9 +91,9 @@ function ClausePart({
         </div>
       )}
       <div class="verdict">
-        {outcome && <p class="says">{curl(clauseWords(outcome, clause.duty.text, hour, lang))}</p>}
+        {outcome && <p class="says">{tidy(clauseWords(outcome, clause.duty.text, hour, lang))}</p>}
         {clause.duty.strength === 'recommended' && (
-          <p>{curl(t(S.recommended, { duty: clause.duty.text[lang] }))}</p>
+          <p>{tidy(t(S.recommended, { duty: clause.duty.text[lang] }))}</p>
         )}
         {clause.when ? (
           <p>

@@ -25,6 +25,15 @@ const R = {
   },
   hours: { en: 'Hours', hi: 'घंटे' },
   origin: { en: 'M: read on a meter. All others are estimates.', hi: 'M: मीटर से पढ़ा गया। बाकी सब अनुमान हैं।' },
+  mixed: {
+    en: 'Hours marked M rest on a meter reading. All others are estimated from weather data, not measured on site.',
+    hi: 'M वाले घंटे मीटर की रीडिंग पर टिके हैं। बाकी सब मौसम के आँकड़ों से अनुमान हैं, मौके पर नापे नहीं गए।',
+  },
+  when: { en: 'When {test}: {duty}.', hi: 'जब {test}: {duty}।' },
+  clauses: {
+    en: 'Every clause that applied or may have applied, with its hours. The table shows each law’s strongest certain answer.',
+    hi: 'हर धारा जो लागू थी या हो सकती थी, अपने घंटों के साथ। तालिका में हर कानून का सबसे मज़बूत पक्का उत्तर है।',
+  },
   rulesVersion: { en: 'Rules {v}. Fingerprint of the inputs: {f}', hi: 'नियम {v}। इनपुट का फ़िंगरप्रिंट: {f}' },
 };
 
@@ -85,6 +94,7 @@ export function Record({ day, columns, column, placeName, work }: Props) {
     });
   });
   const sources = new Map(lines.flatMap(({ c }) => (c.source ? [[c.source.url, c.source]] : [])));
+  const metered = day.hours.some((h) => h.readings.some((r) => r.from === 'meter'));
   return (
     <section class="record" aria-hidden="true">
       <h1>HeatClause. {t(R.title)}</h1>
@@ -95,7 +105,7 @@ export function Record({ day, columns, column, placeName, work }: Props) {
         {work} {t(R.lawAsOf, { date: dateWords(day.lawAsOf, lang) })}
       </p>
       <p>
-        {t(ESTIMATED)} {t(S.asIf, { place: placeName })}. <b>{t(NOT_ADVICE)}</b>
+        {t(metered ? R.mixed : ESTIMATED)} {t(S.asIf, { place: placeName })}. <b>{t(NOT_ADVICE)}</b>
       </p>
       {at && (
         <Drawing
@@ -106,7 +116,7 @@ export function Record({ day, columns, column, placeName, work }: Props) {
           frame={PAPER}
         />
       )}
-      <table class="hours">
+      <table class="letters">
         <tbody>
           <tr>
             <th scope="row">{t(R.hours)}</th>
@@ -149,13 +159,19 @@ export function Record({ day, columns, column, placeName, work }: Props) {
         </tbody>
       </table>
       <p>
-        {t(R.key)} {t(R.origin)}
+        {t(R.key)} {metered && t(R.origin)}
+      </p>
+      <p>
+        <b>{t(R.clauses)}</b>
       </p>
       <ul>
         {lines.map(({ law, c, applied, may }) => (
           <li key={c.id}>
             <b>{law === day.health ? 'NIOSH' : law.name[lang]}</b>, {c.article}.{' '}
-            {testWords(c.when as NonNullable<Clause['when']>, lang)}: {c.duty.text[lang]}.{' '}
+            {t(R.when, {
+              test: testWords(c.when as NonNullable<Clause['when']>, lang),
+              duty: c.duty.text[lang],
+            })}{' '}
             {applied.length > 0 && `A ${runs(applied)}`} {may.length > 0 && `M ${runs(may)}`}
           </li>
         ))}

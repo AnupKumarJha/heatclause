@@ -25,11 +25,11 @@ interface Frame {
   /** Height of the ground line, and of the person standing on it. */
   ground: number;
   tall: number;
-  /** Label every hour, or every third. */
+  /** Label every hour, every third, or with 0 none. */
   every: number;
 }
 const PHONE = { height: 216, left: 16, right: 16, ground: 166, tall: 72, every: 3 };
-const WIDE = { height: 292, left: 344, right: 24, ground: 228, tall: 96, every: 1 };
+const WIDE = { height: 298, left: 344, right: 24, ground: 228, tall: 96, every: 1 };
 export const PAPER: Frame = { ...WIDE, width: 1000, height: 190, left: 160, right: 0, ground: 145, tall: 64 };
 
 interface Day {
@@ -73,15 +73,15 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
         </>
       )}
       <path class="ground" d={`M0 ${ground}H${width}`} />
-      <path class="ink" d={body} />
+      <path class="ink person" d={body} />
       <path class="day" d={body} clip-path={`url(#${clip})`} />
       {columns.map((c, i) =>
-        i === chosen || (c.hour % every === 0 && (every === 1 || Math.abs(i - chosen) > 1)) ? (
+        every && (i === chosen || (c.hour % every === 0 && (every === 1 || Math.abs(i - chosen) > 1))) ? (
           <text
             key={c.startUtc}
             class={i === chosen ? 'now' : undefined}
             x={x((c.startUtc + c.endUtc) / 2)}
-            y={height - 7}
+            y={height - (every === 1 ? 13 : 7)}
           >
             {c.hour}
           </text>
@@ -94,7 +94,7 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
 interface Props extends Day {
   /** Called with a column number when the drawing is touched or dragged. */
   onPick?: (column: number) => void;
-  /** Hours from edge to edge instead of above the rows. */
+  /** From edge to edge, without the hours. */
   full?: boolean;
   children?: ComponentChildren;
 }
@@ -109,7 +109,8 @@ export function Shadow({ onPick, full, children, ...day }: Props) {
     if (box.current) watch.observe(box.current);
     return () => watch.disconnect();
   }, []);
-  const frame = { ...(wide ? WIDE : PHONE), ...(full && wide ? { left: 24 } : {}), width };
+  const frame: Frame = { ...(wide ? WIDE : PHONE), width };
+  if (full) Object.assign(frame, { left: frame.right, height: frame.ground + 30, every: 0 });
 
   const pick = (e: PointerEvent) => {
     if (!onPick || !box.current || (e.type === 'pointermove' && !(e.buttons & 1))) return;

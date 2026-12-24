@@ -25,6 +25,11 @@ export const S = {
     hi: 'इस घंटे इनमें से कोई कानून साफ़ तौर पर लागू नहीं था।',
   },
   mayStop: { en: 'work may have had to stop', hi: 'काम रोकना पड़ सकता था' },
+  justUnder: {
+    en: 'may have applied, though the estimate is just under',
+    hi: 'लागू हो सकता था, हालाँकि अनुमान सीमा से थोड़ा नीचे है',
+  },
+  noDuty: { en: 'no duty found at this hour', hi: 'इस घंटे कोई कर्तव्य नहीं मिला' },
   mayApply: { en: 'may have applied: {duty}', hi: 'लागू हो सकता था: {duty}' },
   noHome: {
     en: 'No heat rule for this place is encoded here.',
@@ -320,8 +325,12 @@ export const WARNING_WORDS = {
   red: { en: 'red', hi: 'लाल' },
 } satisfies Record<string, Bi>;
 
-/** The rule files write a plain apostrophe. On the page it is a proper one, except inside a quoted text. */
-export const curl = (text: string): string => text.replaceAll("'", '’');
+/**
+ * The rule files write a plain apostrophe. On the page it is a proper one, except inside a quoted text, and a number
+ * keeps its unit on the same line.
+ */
+export const tidy = (text: string): string =>
+  text.replaceAll("'", '’').replace(/(\d) (?=[°%±])/g, '$1\u00a0');
 
 /** Puts values into "{name}" gaps. */
 export const fill = (text: string, values: Record<string, string | number>): string =>
