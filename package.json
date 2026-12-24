@@ -13,7 +13,7 @@
   "keywords": [],
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "bin": {
     "heatclause": "./bin/cli.js"
@@ -40,7 +40,8 @@
     "proof": "node scripts/proof.mjs",
     "build": "npm run build:lib && npm run build:site",
     "build:lib": "node scripts/build-lib.mjs",
-    "build:site": "vite build && node scripts/service-worker.mjs",
+    "fonts": "node scripts/subset-fonts.mjs",
+    "build:site": "npm run fonts && vite build && node scripts/service-worker.mjs",
     "verify": "npm run lint && npm run types && npm run test && npm run build && npm run proof",
     "prepare": "node scripts/build-lib.mjs --quiet"
   },
@@ -50,10 +51,18 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@fontsource/anek-devanagari": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/noto-serif": "^5.3.1",
+    "@fontsource/noto-serif-devanagari": "^5.3.1",
+    "@fontsource/noto-serif-jp": "^5.3.2",
+    "@fontsource/noto-serif-kr": "^5.3.2",
+    "@fontsource/noto-serif-sc": "^5.3.2",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "fast-check": "^5.0.1",
+    "subset-font": "^2.10.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
