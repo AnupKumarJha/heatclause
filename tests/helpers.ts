@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Reading } from '../src/core/index.ts';
 import { CITIES, type City, unpackCity } from '../src/core/index.ts';
 
-export const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+export const read = (path: string): string => readFileSync(path, 'utf8');
 
 export function city(id: string): City & { readings: Reading[] } {
   const c = CITIES.find((x) => x.id === id) as City;

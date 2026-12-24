@@ -262,6 +262,9 @@ button.inline {
   font-size: 17px;
   line-height: 26px;
 }
+main > .ill {
+  padding: 24px var(--edge) 0;
+}
 .foot a {
   display: inline-flex;
   align-items: center;
@@ -726,6 +729,9 @@ p:empty {
 .translation {
   padding-left: 16px;
   border-left: 1px solid var(--rule);
+}
+.plans .statute {
+  margin: 14px 0 22px;
 }
 .verdict {
   margin-top: 18px;
@@ -1197,7 +1203,7 @@ hr {
 @media print {
   @page {
     size: A4;
-    margin: 10mm;
+    margin: 8mm;
   }
   :root {
     --ground: #fff;
@@ -1223,13 +1229,13 @@ hr {
     margin: 0;
   }
   .record h1 {
-    font-size: 18px;
-    line-height: 27px;
+    font-size: 17px;
+    line-height: 21px;
   }
   .record p,
   .record li {
     max-width: none;
-    margin-top: 3px;
+    margin-top: 2px;
   }
   .record > svg {
     width: 100%;
@@ -1245,7 +1251,7 @@ hr {
   }
   .record th,
   .record td {
-    padding: 1px 0;
+    padding: 0;
     border-bottom: 0.5px solid #777;
     text-align: center;
   }
@@ -1256,6 +1262,15 @@ hr {
   .record ul {
     margin-top: 4px;
     padding-left: 12px;
+    font-size: 8.3px;
+    line-height: 10.6px;
+  }
+  .record > ul {
+    columns: 2;
+    column-gap: 20px;
+  }
+  .record > ul > li {
+    break-inside: avoid;
   }
   .record td.across {
     text-align: start;
@@ -1267,13 +1282,13 @@ hr {
     border: 0.5px solid #777;
   }
   .record .statute {
-    font-size: 11px;
-    line-height: 16px;
-    margin-top: 2px;
+    font-size: 10.5px;
+    line-height: 15px;
+    margin-top: 1px;
   }
   .record .fine {
-    font-size: 7.5px;
-    line-height: 10.5px;
+    font-size: 7px;
+    line-height: 9px;
     overflow-wrap: anywhere;
   }
 }

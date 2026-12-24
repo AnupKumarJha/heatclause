@@ -122,7 +122,11 @@ function Count({
   return (
     <div class="counts" aria-live="polite">
       <h3>{t(one ? S.oftenDay : S.often, { place: placeName, a, b })}</h3>
-      {total && <p class="note">{t(S.hoursCount, { h: total.hours.toLocaleString('en'), d: total.days })}</p>}
+      {total && (
+        <p class="note">
+          {t(one ? S.hoursOne : S.hoursCount, { h: total.hours.toLocaleString('en'), d: total.days })}
+        </p>
+      )}
       <table>
         <thead>
           <tr>
@@ -137,7 +141,7 @@ function Count({
             <tr key={l.key} class={l.key === 'mine' ? 'mine' : undefined}>
               <th scope="row">
                 <b>{l.name}</b>
-                {l.limit && <small>{l.limit}</small>}
+                {l.limit && <small>{tidy(l.limit)}</small>}
               </th>
               <td>{l.count.applied.hours}</td>
               <td>{l.count.over.hours}</td>

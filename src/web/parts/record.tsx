@@ -44,6 +44,7 @@ const R = {
     hi: '{law}: नियोक्ता को इनमें से एक योजना चुननी थी, कौन-सी चुनी यह मालूम नहीं',
   },
   plan: { en: '{plan}, if chosen', hi: '{plan}, अगर चुनी गई' },
+  worth: { en: 'What M+ is worth on a WBGT limit.', hi: 'WBGT सीमा पर M+ का मतलब।' },
   homeLaw: { en: 'What the law of this place says', hi: 'इस जगह का कानून क्या कहता है' },
   mixed: {
     en: 'Hours marked • rest on a meter reading. All others are estimated from weather data, not measured on site.',
@@ -129,7 +130,12 @@ export function Record({ day, columns, column, placeName, work }: Props) {
           duty: c.duty.text[lang],
         }),
       )}{' '}
-      {applied.length > 0 && `A ${runs(applied)}`} {may.length > 0 && `M ${runs(may)}`}
+      <b>
+        {[applied.length > 0 && `A ${runs(applied)}`, may.length > 0 && `M ${runs(may)}`]
+          .filter(Boolean)
+          .join('; ')}
+        .
+      </b>
     </>
   );
   /** Said across a row that has no hours, so that a finding is not mistaken for a gap. */
@@ -230,7 +236,12 @@ export function Record({ day, columns, column, placeName, work }: Props) {
         </tbody>
       </table>
       <p>
-        {t(R.key)} {worth && <b>{t(worth.text, worth.values)}</b>}
+        {t(R.key)}{' '}
+        {worth && (
+          <b>
+            {t(R.worth)} {t(worth.text, worth.values)}
+          </b>
+        )}
       </p>
       {homeRule && (
         <div class="home-law">

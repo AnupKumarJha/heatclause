@@ -354,6 +354,7 @@ export const S = {
     en: '{h} hours on {d} days had weather to test.',
     hi: '{d} दिनों के {h} घंटों का मौसम जाँचा गया।',
   },
+  hoursOne: { en: '{h} hours had weather to test.', hi: '{h} घंटों का मौसम जाँचा गया।' },
   colLine: { en: 'Line', hi: 'पंक्ति' },
   colApplied: { en: 'Applied, hours', hi: 'लागू, घंटे' },
   colOver: { en: 'May have, hours', hi: 'शायद लागू, घंटे' },

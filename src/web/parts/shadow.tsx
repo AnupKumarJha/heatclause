@@ -33,11 +33,11 @@ const WIDE = { height: 298, left: 344, right: 24, ground: 228, tall: 96, every: 
 export const PAPER: Frame = {
   ...WIDE,
   width: 1000,
-  height: 172,
+  height: 112,
   left: 160,
   right: 0,
-  ground: 145,
-  tall: 64,
+  ground: 96,
+  tall: 44,
   every: 0,
 };
 
@@ -68,6 +68,8 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
   const sun = sunPosition(at, place.lat, place.lon);
   const [up, radius] = [(sun.elevation / 90) * (ground - 18), tall / 5.4];
   const chosen = columns.findIndex((c) => at >= c.startUtc && at < c.endUtc);
+  // The ring around the chosen hour would cover its neighbours where the columns are narrow.
+  const roomy = every === 1 && (width - left - right) / columns.length > 26;
   const body = standing(x(at), ground, tall);
   return (
     <svg
@@ -98,7 +100,7 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
       <path class="day" d={body} clip-path={`url(#${clip})`} />
       <path class="ground" d={`M0 ${ground}H${width}`} />
       {columns.map((c, i) =>
-        every && (i === chosen || (c.hour % every === 0 && (every === 1 || Math.abs(i - chosen) > 1))) ? (
+        every && (i === chosen || (c.hour % every === 0 && (roomy || Math.abs(i - chosen) > 1))) ? (
           <text
             key={c.startUtc}
             class={i === chosen ? 'now' : undefined}
