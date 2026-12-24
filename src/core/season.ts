@@ -15,7 +15,7 @@ export interface SeasonCount {
   hours: number;
   days: number;
   applied: Tally;
-  /** May have applied, the estimate being over the limit. */
+  /** May have applied, the estimate being over the limit or a condition of the law being beyond checking. */
   over: Tally;
   /** May have applied, the estimate being under the limit but within its error. */
   under: Tally;
@@ -70,9 +70,9 @@ export function countSeason(o: {
           : r.state === 'unknown'
             ? [out.unknown]
             : r.state === 'may'
-              ? r.lean === 'over'
-                ? [out.over, out.appliedOrOver]
-                : [out.under]
+              ? r.lean === 'under'
+                ? [out.under]
+                : [out.over, out.appliedOrOver]
               : [];
       for (const t of hit) {
         t.hours++;

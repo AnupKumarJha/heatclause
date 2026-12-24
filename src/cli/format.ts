@@ -15,6 +15,7 @@ import {
   RULES,
   type RuleVersion,
   STALE_AFTER_DAYS,
+  STATE_RULES,
   type State,
 } from '../core/index.ts';
 import { readOn } from '../core/rules.ts';
@@ -100,6 +101,7 @@ export function hourReport(r: DayResult, column: number, today: string): string[
     const rule = versionOf(law.version);
     let words = lawWords(law, rule, column, h, overHealth(r, column), 'en');
     if (law.status === 'noNumber' && rule) words += ` What it does set: ${rule.clauses[0]?.duty.text.en}.`;
+    if (law.law === 'in') words += ` ${STATE_RULES.en}`;
     const now = law.hours[column];
     const stronger = now?.clauses.find((c) => c.clauseId === now.possible);
     const duty = stronger && rule ? clauseOf(rule, stronger.clauseId)?.duty.text : undefined;
@@ -123,7 +125,7 @@ const MARK: Record<State, string> = { applied: 'A', may: 'o', unknown: '?', not:
 
 const STATUS = {
   noNumber: 'no number for work in the sun',
-  notInForce: 'not in force then',
+  notRead: 'cannot say: earlier law not read',
   outOfScope: 'does not cover this work',
 } as const;
 
@@ -141,7 +143,8 @@ export function grid(r: DayResult): string[] {
     line('Health limit (NIOSH)', r.health),
     ...r.laws.map((l) => line(lawName(l.name.en), l)),
     '',
-    'A applied   o may have, estimate over   u may have, estimate under   . none found   ? cannot say',
+    'A applied   o may have, the estimate is over or a condition cannot be checked   u may have, estimate under',
+    '. none found   ? cannot say',
   ];
 }
 

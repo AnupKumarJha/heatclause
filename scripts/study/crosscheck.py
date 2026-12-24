@@ -68,7 +68,7 @@ def expect(case: dict) -> dict[str, list]:
     out["in"] = ["noNumber"]
 
     if date < "2021-05-27":
-        out["qa"] = ["notInForce"]
+        out["qa"] = ["notRead"]
     else:
         ban = outdoors and "06-01" <= date[5:] <= "09-15" and 10 <= hour <= 15
         out["qa"] = law([yes(over(wbgt, 32.1), "stop"), yes(ban, "stop")])
@@ -93,7 +93,7 @@ def expect(case: dict) -> dict[str, list]:
         out["cn"] = law(duties)
 
     if date < "2023-10-24":
-        out["sg"] = ["notInForce"]
+        out["sg"] = ["notRead"]
     elif not outdoors:
         out["sg"] = ["outOfScope"]
     else:
@@ -101,20 +101,20 @@ def expect(case: dict) -> dict[str, list]:
         out["sg"] = law([yes(heavy and at_least(wbgt, 32), "rest", 10, 60), yes(drink, "water", None, 60)])
 
     if date < "2025-07-17":
-        out["kr"] = ["notInForce"]
+        out["kr"] = ["notRead"]
     else:
         at = korean(air, m["rh"])
         long = s["longWork"]
         out["kr"] = law([yes(long and at_least(at, 33), "rest", 20, 120), yes(long and at_least(at, 31), "one-of")])
 
     if date < "2025-06-01":
-        out["jp"] = ["notInForce"]
+        out["jp"] = ["notRead"]
     else:
         hot = s["longWork"] and (at_least(wbgt, 28) or at_least(air, 31))
         out["jp"] = law([yes(hot, "procedure")])
 
     if date < "2023-05-13":
-        out["es"] = ["notInForce"]
+        out["es"] = ["notRead"]
     elif not outdoors:
         out["es"] = ["outOfScope"]
     else:
@@ -122,7 +122,8 @@ def expect(case: dict) -> dict[str, list]:
         if warning is None:
             out["es"] = ["needsInput", "unknown", None, None, None]
         else:
-            out["es"] = law([yes(warning in ("orange", "red"), "adapt")])
+            # Two conditions: the warning, and other measures not being enough. Nobody has told us about the second.
+            out["es"] = law([("may" if warning in ("orange", "red") else "not", "adapt", None, None)])
 
     if not outdoors:
         out["us-ca"] = ["outOfScope"]
@@ -136,7 +137,7 @@ def expect(case: dict) -> dict[str, list]:
         ])
 
     if date < "2023-07-17":
-        out["us-wa"] = ["notInForce"]
+        out["us-wa"] = ["notRead"]
     elif not outdoors or s["sector"] == "agriculture":
         out["us-wa"] = ["outOfScope"]
     else:
@@ -147,7 +148,7 @@ def expect(case: dict) -> dict[str, list]:
         ])
 
     if date < "2022-06-15":
-        out["us-or"] = ["notInForce"]
+        out["us-or"] = ["notRead"]
     elif s["sector"] == "agriculture":
         out["us-or"] = ["outOfScope"]
     else:

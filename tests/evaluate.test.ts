@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { DayResult, Reading, Setting } from '../src/core/index.ts';
+import type { DayResult, HourInput, Reading, RuleVersion, Setting } from '../src/core/index.ts';
 import {
   breaksMeet,
   createEstimator,
+  DEFAULT_SETTING,
   evaluateDay,
+  evaluateHour,
   fingerprint,
+  plansAt,
   RULES,
   versionOn,
+  wbgtBand,
 } from '../src/core/index.ts';
 import { city } from './helpers.ts';
 
@@ -158,6 +162,20 @@ describe('a meter', () => {
     });
     expect(r.hours[13]?.problems[0]?.detail).toMatch(/41\.0 °C is more than 5 °C above/);
   });
+  it('is refused when it is lower than the air allows, so that a mislabelled column cannot look like a quiet hour', () => {
+    const at = (r: Partial<Reading>) =>
+      evaluate('2026-05-20', [...hot, meterAt('2026-05-20T10:00Z', { airC: 47, rh: 77, ...r })]);
+    const low = at({ wbgtC: 27 });
+    expect(low.hours[13]?.wbgt).toBeUndefined();
+    expect(law(low, 'qa')?.hours[13]).toMatchObject({ state: 'unknown' });
+    expect(law(low, 'qa')?.hours[13]?.clauses[0]?.reasons).toEqual(['CONTRADICTION']);
+    expect(low.hours[13]?.problems[0]?.detail).toMatch(
+      /27\.0 °C is too low for air at 47 °C and 77 % humidity/,
+    );
+    // The same air with a reading it allows, and dry air with a low one, both stand.
+    expect(at({ wbgtC: 43 }).hours[13]?.wbgt?.value).toBe(43);
+    expect(at({ wbgtC: 30, rh: 15 }).hours[13]?.wbgt?.value).toBe(30);
+  });
   it('out of range is named and never clipped', () => {
     const r = evaluate('2026-05-20', [meterAt('2026-05-20T10:00Z', { wbgtC: 91 })]);
     expect(law(r, 'qa')?.hours[13]?.clauses[0]).toMatchObject({
@@ -198,6 +216,69 @@ describe('missing and failing input', () => {
   });
 });
 
+describe('the range around an estimate', () => {
+  it('holds the estimate, and its lower end never falls as the estimate rises', () => {
+    for (const wind of [0.5, 2, 3, 6])
+      for (const sun of [0, 100, 400, 700, 900]) {
+        let before = Number.NEGATIVE_INFINITY;
+        for (let e = 20; e <= 42; e += 0.1) {
+          const [p05, p95] = wbgtBand(wind, sun, e);
+          expect(p05).toBeLessThanOrEqual(0);
+          expect(p95).toBeGreaterThanOrEqual(0);
+          expect(e - p95).toBeGreaterThanOrEqual(before - 1e-9);
+          before = e - p95;
+        }
+      }
+  });
+  it('reaches down to what meters read when an estimate was this high', () => {
+    // Doha, 14 July 2025, 9 am: 35.2 used to be given as 28.4 to 35.2.
+    expect(35.2 - wbgtBand(1, 600, 35.2)[1]).toBeCloseTo(26.1, 9);
+    expect(35.4 - wbgtBand(3, 800, 35.4)[1]).toBeCloseTo(28.8, 9);
+    expect(wbgtBand(3, 800, 29)[1]).toBe(2.9);
+  });
+});
+
+describe('plans an employer picks from', () => {
+  const oregon = (heatIndexF: number, range = 0) => {
+    const rule = RULES.find((r) => r.id === 'us-or-2022') as RuleVersion;
+    const heat = {
+      value: heatIndexF,
+      lo: heatIndexF - range,
+      hi: heatIndexF + range,
+      mean: heatIndexF,
+      count: 1,
+      from: 'estimate' as const,
+    };
+    const h: HourInput = {
+      clock: { date: '2026-07-01', hour: 13, minute: 0 },
+      readings: [],
+      problems: [],
+      heatIndexF: heat,
+    };
+    return plansAt(rule, evaluateHour(rule, h, DEFAULT_SETTING, { complete: true })).map((p) => [
+      p.option,
+      p.reached?.clauseId,
+      p.possible?.clauseId,
+    ]);
+  };
+  it('give one row of each table, never the rows under it', () => {
+    expect(oregon(110)).toEqual([
+      ['Table 1', 'or-t1-100', undefined],
+      ['Table 2', 'or-t2-105', undefined],
+      ['NIOSH schedule', undefined, undefined],
+    ]);
+    expect(oregon(96)[1]).toEqual(['Table 2', 'or-t2-95', undefined]);
+    expect(oregon(70)[0]).toEqual(['Table 1', undefined, undefined]);
+  });
+  it('give the hotter row that may have been reached beside the one that was', () => {
+    expect(oregon(101, 5)).toEqual([
+      ['Table 1', 'or-t1-90', 'or-t1-100'],
+      ['Table 2', 'or-t2-95', 'or-t2-100'],
+      ['NIOSH schedule', undefined, undefined],
+    ]);
+  });
+});
+
 describe('settings', () => {
   const at = (wbgtC: number, setting: Partial<Setting>) =>
     evaluate('2026-12-10', [meterAt('2026-12-10T10:00Z', { wbgtC, airC: wbgtC + 4, rh: 50 })], setting);
@@ -221,7 +302,13 @@ describe('settings', () => {
   it('Spain waits for the warning level', () => {
     const es = (officialWarning?: Setting['officialWarning']) => law(at(30, { officialWarning }), 'es');
     expect(es()?.status).toBe('needsInput');
-    expect(es('orange')?.hours[13]?.state).toBe('applied');
+    // Whether other measures protected the workers is beyond checking, so the warning alone never makes it certain.
+    for (const level of ['orange', 'red'] as const) {
+      const h = es(level)?.hours[13];
+      expect(h).toMatchObject({ state: 'may', strongest: 'es-da-3' });
+      expect(h?.lean).toBeUndefined();
+      expect(h?.clauses[0]).toMatchObject({ reasons: ['OTHER_MEASURES'], capped: true });
+    }
     expect(es('yellow')?.hours[13]?.state).toBe('not');
   });
 });

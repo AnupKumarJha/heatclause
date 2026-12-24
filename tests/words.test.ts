@@ -108,8 +108,12 @@ describe('sentences', () => {
       /official forecast would settle it\. If the forecast was lower: no more than 6 hours of open-air work, and none in the hottest 3 hours\.$/,
     );
     expect(say('in', 13)).toBe('No number for work in the sun.');
-    expect(say('kr', 13)).toBe('Not yet law. Began on 17 July 2025.');
-    expect(say('kr', 13, false, 'hi')).toBe('तब कानून नहीं था। 17 जुलाई 2025 से लागू।');
+    expect(say('kr', 13)).toBe(
+      'Cannot say. The version we read began on 17 July 2025. We have not read what applied before.',
+    );
+    expect(say('kr', 13, false, 'hi')).toBe(
+      'कह नहीं सकते। हमने जो संस्करण पढ़ा वह 17 जुलाई 2025 से लागू है। उससे पहले क्या लागू था, हमने नहीं पढ़ा।',
+    );
     expect(say('es', 13)).toBe('Cannot say: the rule turns on that day’s official heat warning.');
     expect(say('us-ca', 13)).toMatch(/^Applied: high-heat procedures/);
   });

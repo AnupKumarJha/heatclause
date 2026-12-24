@@ -1,6 +1,6 @@
 import { createLWBGT } from 'lwbgt';
 import { AIR_BAND, type Band, HEAT_INDEX_BAND, KMA_BAND, wbgtBand } from './bands.ts';
-import { heatIndexF, kmaApparentC, toF, wbgtFromParts } from './quantities.ts';
+import { heatIndexF, kmaApparentC, stullWetBulbC, toF, wbgtFromParts } from './quantities.ts';
 import type { Clock, HourInput, Measure, Place, Problem, Quantity, Reading, Where } from './types.ts';
 
 /** Accepted range for every input. A value outside it is dropped and named, never clipped. */
@@ -32,6 +32,8 @@ const EVERYTHING: Measure[] = [...AIR, 'wbgt_c', 'wet_bulb_c', 'globe_c'];
 
 /** A WBGT this far above the air temperature means one of the two is wrong. */
 const MOST_ABOVE_AIR = 5;
+/** So does one this far below what the air's own heat and humidity give in full shade. */
+const MOST_BELOW_SHADE = 3;
 
 export interface ModelResult {
   wbgtC: number;
@@ -161,7 +163,7 @@ export async function createEstimator(): Promise<Estimator> {
         const m = model(place, r);
         if (!m && hasModelInputs(r))
           problems.push({ code: kernel ? 'MODEL_NOT_CONVERGED' : 'NO_MODEL', affects: ['wbgt_c'] });
-        return m ? [banded(m.wbgtC, wbgtBand(r.windMs as number, r.solarWm2 as number))] : [];
+        return m ? [banded(m.wbgtC, wbgtBand(r.windMs as number, r.solarWm2 as number, m.wbgtC))] : [];
       });
       input.wbgt = combine(samples, 'estimate');
     }
@@ -227,5 +229,21 @@ function meterWbgt(r: Reading, where: Where, problems: Problem[]): Sample[] {
     return [];
   }
   const a = r.accuracyC ?? 0;
+  const least = shadeWbgt(r);
+  if (least !== undefined && value + a < least - MOST_BELOW_SHADE) {
+    problems.push({
+      code: 'CONTRADICTION',
+      detail: `WBGT ${value.toFixed(1)} °C is too low for air at ${airC} °C and ${r.rh} % humidity, which give about ${least.toFixed(1)} °C even in full shade. One of them is wrong.`,
+      affects: ['wbgt_c'],
+    });
+    return [];
+  }
   return [{ value, lo: value - a, hi: value + a }];
+}
+
+/** WBGT with no sun at all. Undefined where Stull's wet-bulb formula was not made to be used. */
+function shadeWbgt({ airC, rh }: Reading): number | undefined {
+  if (airC === undefined || rh === undefined) return undefined;
+  if (airC < -20 || airC > 50 || rh < 5 || rh > 99) return undefined;
+  return 0.7 * stullWetBulbC(airC, rh) + 0.3 * airC;
 }

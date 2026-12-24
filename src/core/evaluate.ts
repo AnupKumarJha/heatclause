@@ -68,6 +68,37 @@ function leastOption(clauses: Clause[], hours: ClauseHour[]): ClauseHour[] {
   return [...kept];
 }
 
+export interface PlanHour {
+  /** The plan's name in the rule file, such as "Table 1". */
+  option: string;
+  /** The clauses of the plan, one for each row of its table. */
+  clauses: Clause[];
+  /** The hottest row the hour surely reached, or null. The rows under it are then beside the point. */
+  reached: ClauseHour | null;
+  /** A hotter row it may have reached, or null. */
+  possible: ClauseHour | null;
+}
+
+/** For a law that lets the employer choose between plans: what each plan would have asked in one hour, had it been chosen. */
+export function plansAt(rule: RuleVersion, hour: LawHour | undefined): PlanHour[] {
+  const plans = groupBy(
+    rule.clauses.filter((c) => c.option),
+    (c) => c.option as string,
+  );
+  return [...plans].map(([option, clauses]) => {
+    const rows = clauses
+      .flatMap((c) => {
+        const h = hour?.clauses.find((x) => x.clauseId === c.id);
+        return h ? [{ h, rest: minutesOf(c) }] : [];
+      })
+      .sort((a, b) => b.rest - a.rest);
+    const reached = rows.find(({ h }) => h.state === 'applied');
+    const may = rows.filter(({ h, rest }) => h.state === 'may' && rest > (reached?.rest ?? 0));
+    const possible = may.find(({ h }) => h.lean === 'over') ?? may[0];
+    return { option, clauses, reached: reached?.h ?? null, possible: possible?.h ?? null };
+  });
+}
+
 /** Evaluates every clause of one version for one hour and sums them up. */
 export function evaluateHour(rule: RuleVersion, h: HourInput, s: Setting, day: DayFacts): LawHour {
   const evaluated = rule.clauses.filter((c) => c.when);
@@ -101,7 +132,7 @@ export function evaluateHour(rule: RuleVersion, h: HourInput, s: Setting, day: D
       .sort(byStrength)[0];
   return {
     state,
-    lean: state === 'may' ? (over.length ? 'over' : 'under') : undefined,
+    lean: state === 'may' ? strongest.lean : undefined,
     strongest: strongest.clauseId,
     possible: (stronger('over') ?? stronger('under'))?.clauseId ?? null,
     clauses,
@@ -132,7 +163,7 @@ function evaluateLaw(
   if (!rule) {
     const starts = versions.map((v) => v.inForce.from as string).sort();
     const base = { law: first.law, name: first.name, version: null, hours: [] };
-    return { ...base, status: 'notInForce', startsOn: starts[0] };
+    return { ...base, status: 'notRead', startsOn: starts[0] };
   }
   const base = { law: rule.law, name: rule.name, version: rule.id };
   if (rule.clauses.every((c) => !c.when)) return { ...base, status: 'noNumber', hours: [] };

@@ -4,7 +4,16 @@
  * Nothing here touches the network, the page or the clock. Load the heat model once with createEstimator(), then
  * everything is a plain function call. Start with evaluateDay.
  */
-export { AIR_BAND, AIR_CAP_F, type Band, HEAT_INDEX_BAND, KMA_BAND, WBGT_CAP_C, wbgtBand } from './bands.ts';
+export {
+  AIR_BAND,
+  AIR_CAP_F,
+  type Band,
+  HEAT_INDEX_BAND,
+  KMA_BAND,
+  WBGT_CAP_C,
+  WBGT_HIGH_C,
+  wbgtBand,
+} from './bands.ts';
 export { CITIES, type City, type PackedCity, unpackCity } from './cities.ts';
 export { type Column, dayColumns, daysBetween, localClock, parseDate } from './clock.ts';
 export {
@@ -28,6 +37,8 @@ export {
   evaluateDay,
   evaluateHour,
   LAW_ORDER,
+  type PlanHour,
+  plansAt,
   versionOn,
 } from './evaluate.ts';
 export { fingerprint } from './fingerprint.ts';
@@ -69,7 +80,9 @@ export {
   marginWords,
   NOT_ADVICE,
   nearest,
+  notReadWords,
   REASONS,
+  STATE_RULES,
   STILL_OVER_HEALTH,
 } from './words.ts';
 

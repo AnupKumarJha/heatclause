@@ -55,6 +55,8 @@ export type Test =
       };
     }
   | { given: 'official_warning'; in: ('orange' | 'red')[] }
+  /** A condition of the law that nothing held here can settle. Caps the answer at "may" and says why. */
+  | { cannotCheck: 'OTHER_MEASURES' }
   | { nioshLimit: 'REL' | 'RAL' }
   /** A table of the highest wet bulb for each band of dry bulb, raised when the shade outside is over `shadeAbove`. */
   | { schedule: ScheduleRow[]; shadeAbove: number };
@@ -148,6 +150,7 @@ export type ReasonCode =
   | 'SECTOR_UNCLEAR'
   | 'KMA_SEASON'
   | 'EST_CAP'
+  | 'OTHER_MEASURES'
   | 'PROXY';
 
 /** A value with the range the true value probably lies in. A meter without a stated accuracy has lo = hi. */
@@ -239,6 +242,7 @@ export interface DayFacts {
 
 export interface Outcome {
   state: State;
+  /** For "may": which side of the limit the figure fell. Missing when no figure was compared. */
   lean?: Lean;
   /** Why the answer is not a plain yes or no, or what it rests on. */
   reasons: ReasonCode[];
@@ -265,7 +269,8 @@ export interface LawHour {
   clauses: ClauseHour[];
 }
 
-export type LawStatus = 'evaluated' | 'noNumber' | 'notInForce' | 'outOfScope' | 'needsInput';
+/** notRead: the day is before every version we hold. Another rule may have applied, so this is never "no law". */
+export type LawStatus = 'evaluated' | 'noNumber' | 'notRead' | 'outOfScope' | 'needsInput';
 
 export interface LawResult {
   law: string;
@@ -273,11 +278,11 @@ export interface LawResult {
   /** The version in force on `lawAsOf`, or null. */
   version: string | null;
   status: LawStatus;
-  /** For notInForce: the first day of the earliest version we have read. */
+  /** For notRead: the first day of the earliest version we have read. */
   startsOn?: string;
   /** For outOfScope. */
   reason?: Bi;
-  /** One per column. Empty for noNumber, notInForce and outOfScope. */
+  /** One per column. Empty for noNumber, notRead and outOfScope. */
   hours: LawHour[];
 }
 

@@ -57,6 +57,10 @@ export const REASONS: Record<ReasonCode, Bi> = {
     en: 'above this limit our estimates were wrong too often to say more',
     hi: 'इस सीमा से ऊपर हमारे अनुमान इतनी बार ग़लत निकले कि इससे ज़्यादा नहीं कहा जा सकता',
   },
+  OTHER_MEASURES: {
+    en: 'it applied only if other measures did not protect the workers, and the hours the warning covered are not known here',
+    hi: 'यह तभी लागू था जब दूसरे उपाय कामगारों को न बचा पाए हों, और चेतावनी किन घंटों की थी यह यहाँ मालूम नहीं',
+  },
   PROXY: {
     en: 'the rule names the official forecast, and this is the day’s own temperature',
     hi: 'नियम सरकारी पूर्वानुमान की बात करता है, और यह उस दिन का अपना तापमान है',
@@ -72,6 +76,11 @@ export const ESTIMATED: Bi = {
   hi: 'मौसम के आँकड़ों से अनुमान, मौके पर नापा नहीं गया।',
 };
 export const MACHINE_HINDI = 'मशीन से अनूदित। मातृभाषी समीक्षा बाकी है।';
+/** Said wherever India's empty row is shown, because the row speaks for the central government's rules alone. */
+export const STATE_RULES: Bi = {
+  en: 'State rules have not been read, Bihar’s included. The one exception is Goa’s, for factories.',
+  hi: 'राज्यों के नियम नहीं पढ़े गए, बिहार के भी नहीं। अकेला अपवाद गोवा का कारखानों वाला नियम है।',
+};
 export const STILL_OVER_HEALTH: Bi = {
   en: 'No duty found in this law. The heat was still over the health limit.',
   hi: 'इस कानून में कोई कर्तव्य नहीं मिला। गर्मी फिर भी स्वास्थ्य सीमा से ऊपर थी।',
@@ -103,8 +112,9 @@ const MEASURED = {
   globe_c: 'globe',
 } as const;
 
-const rest = (codes: ReasonCode[], lang: Lang) =>
-  codes.map((c) => REASONS[c][lang]).join(lang === 'hi' ? '; ' : '; ');
+const rest = (codes: ReasonCode[], lang: Lang) => codes.map((c) => REASONS[c][lang]).join('; ');
+
+const capital = (text: string) => text.replace(/^./, (c) => c.toUpperCase());
 
 /** What would turn a "may" into a yes or a no. */
 function settledBy(o: Outcome, lang: Lang): string {
@@ -144,7 +154,8 @@ export function clauseWords(o: Outcome, duty: Bi, hour: HourInput, lang: Lang): 
       : `No duty found at this hour. ${marginWords(m, lang)} under the limit.`;
   }
   const head = `${hi ? 'लागू हो सकता था' : 'May have applied'}: ${duty[lang]}${hi ? '।' : '.'}`;
-  if (!m) return head;
+  // A condition nothing here can settle, such as whether other measures worked.
+  if (!m) return o.reasons.length ? `${head} ${capital(rest(o.reasons, lang))}${hi ? '।' : '.'}` : head;
   const key = MEASURED[m.measure as keyof typeof MEASURED];
   const meter = key ? hour[key]?.from === 'meter' : false;
   const what = hi ? (meter ? 'रीडिंग' : 'अनुमान') : meter ? 'The reading' : 'The estimate';
@@ -160,6 +171,22 @@ export function clauseWords(o: Outcome, duty: Bi, hour: HourInput, lang: Lang): 
 
 export const clauseOf = (rule: RuleVersion, id: string): Clause | undefined =>
   rule.clauses.find((c) => c.id === id);
+
+/** Where the employer picks one plan of several, an answer from one of them must say so. */
+function planWords(rule: RuleVersion, clauseId: string, lang: Lang): string {
+  const plan = clauseOf(rule, clauseId)?.option;
+  if (!plan) return '';
+  const n = new Set(rule.clauses.flatMap((c) => c.option ?? [])).size;
+  return lang === 'hi'
+    ? ` नियोक्ता को ${n} में से एक योजना चुननी थी। यह ${plan} की माँग है, जो यहाँ आँकी गई योजनाओं में सबसे कम है।`
+    : ` The employer had to pick one of ${n} plans. This is what ${plan} asks, the least of those worked out here.`;
+}
+
+/** For a day before the earliest version held. An older rule may have applied, so it must not read as "no law". */
+export const notReadWords = (startsOn: string, lang: Lang): string =>
+  lang === 'hi'
+    ? `कह नहीं सकते। हमने जो संस्करण पढ़ा वह ${dateWords(startsOn, lang)} से लागू है। उससे पहले क्या लागू था, हमने नहीं पढ़ा।`
+    : `Cannot say. The version we read began on ${dateWords(startsOn, lang)}. We have not read what applied before.`;
 
 /** The clause whose margin best explains a quiet hour: the one that came nearest to applying. */
 export function nearest(hour: LawHour): LawHour['clauses'][number] | undefined {
@@ -183,10 +210,8 @@ export function lawWords(
 ): string {
   const hi = lang === 'hi';
   switch (law.status) {
-    case 'notInForce':
-      return hi
-        ? `तब कानून नहीं था। ${dateWords(law.startsOn as string, lang)} से लागू।`
-        : `Not yet law. Began on ${dateWords(law.startsOn as string, lang)}.`;
+    case 'notRead':
+      return notReadWords(law.startsOn as string, lang);
     case 'noNumber':
       return hi ? 'धूप में काम के लिए कोई संख्या नहीं।' : 'No number for work in the sun.';
     case 'outOfScope':
@@ -199,7 +224,7 @@ export function lawWords(
   const shown = h.clauses.find((c) => c.clauseId === h.strongest) ?? nearest(h);
   const duty = shown && clauseOf(rule, shown.clauseId)?.duty.text;
   if (!shown || !duty) return '';
-  const words = clauseWords(shown, duty, hour, lang);
+  const words = `${clauseWords(shown, duty, hour, lang)}${planWords(rule, shown.clauseId, lang)}`;
   // China's tiers exclude one another: when the top one is only possible, the tier under it is the other possibility.
   const under =
     shown.reasons.includes('PROXY') && h.clauses.find((c) => c !== shown && c.state === 'may' && c.lean);

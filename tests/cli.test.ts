@@ -49,10 +49,12 @@ describe('the command line', () => {
     expect(r.code).toBe(0);
     expect(r.out).toContain('13:30 local');
     expect(r.out).toContain('Estimated from weather data, not measured on site.');
-    expect(r.out).toContain('WBGT 35.4 °C (32.5 to 36.9)');
+    expect(r.out).toContain('WBGT 35.4 °C (28.8 to 36.9)');
     expect(r.out).toContain('over: 35.4 against 26.6 °C');
     expect(r.out).toMatch(/Qatar +May have applied: stop work/);
-    expect(r.out).toMatch(/South Korea +Not yet law\. Began on 17 July 2025/);
+    expect(r.out).toMatch(
+      /South Korea +Cannot say\. The version we read began on 17 July 2025\. We have not read what\s+applied/,
+    );
     expect(r.out).toContain(NOT_ADVICE.en);
     expect(r.out).toMatch(/Fingerprint [0-9a-f]{16}/);
   });

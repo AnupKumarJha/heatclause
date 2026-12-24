@@ -50,25 +50,32 @@
         "file": "es-api/rd486.xml"
       },
       "when": {
-        "given": "official_warning",
-        "in": [
-          "orange",
-          "red"
+        "all": [
+          {
+            "given": "official_warning",
+            "in": [
+              "orange",
+              "red"
+            ]
+          },
+          {
+            "cannotCheck": "OTHER_MEASURES"
+          }
         ]
       },
       "duty": {
         "kind": "adapt",
         "strength": "required",
         "text": {
-          "en": "adapt the work, with shorter or changed hours, where other measures do not protect workers",
-          "hi": "जहाँ दूसरे उपाय कामगारों को न बचाएँ, वहाँ काम बदलना, घंटे घटाना या बदलना"
+          "en": "adapt the work, with shorter or changed hours",
+          "hi": "काम बदलना, घंटे घटाना या बदलना"
         }
       },
       "exceptions": []
     }
   ],
   "notes": [
-    "Two conditions must hold: an orange or red warning, and other measures that do not guarantee protection. Only the first can be checked here.",
+    "Two conditions must hold: an orange or red warning, and other measures that do not guarantee protection. Only the first can be checked here, so the answer is never more than \"may have applied\". The hours a warning covers are not known here either.",
     "Paragraph 2 also requires certain tasks to be barred in the worst hours where protection cannot be guaranteed otherwise. It gives no number."
   ],
   "encoded": {

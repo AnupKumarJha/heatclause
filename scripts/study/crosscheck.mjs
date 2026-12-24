@@ -3,7 +3,7 @@
 //   node scripts/study/crosscheck.mjs [cases] | python3 -I scripts/study/crosscheck.py
 //
 // The two halves share no code: this one asks the library, the Python one derives each answer from the rules' words.
-import { createEstimator, evaluateDay, RULES } from '../../src/core/index.ts';
+import { createEstimator, evaluateDay, RULES, stullWetBulbC } from '../../src/core/index.ts';
 
 const cases = Number(process.argv[2] ?? 20_000);
 let seed = 20261224;
@@ -35,12 +35,19 @@ for (let i = 0; i < cases; i++) {
     outsideShadeWetBulbC: near([27], 22, 31),
   };
   const air = near([30, 31, 34, 34.5, 35, 37, 40, 44, 45, 47, F(80), F(90), F(95), F(100)], 20, 49);
+  // A WBGT that the air's own heat and humidity rule out is refused by the library, so it cannot be compared.
+  let wbgtC;
+  let rh;
+  do {
+    wbgtC = Math.min(near([21.6, 24.97, 25.47, 28, 30.84, 31, 32, 32.1, 33], 15, 38), air + 5);
+    rh = Math.round(random() * 100);
+  } while (rh >= 5 && rh <= 99 && wbgtC < 0.7 * stullWetBulbC(air, rh) + 0.3 * air - 3);
   const reading = {
     utc: Date.parse(`${date}T${String(hour).padStart(2, '0')}:00Z`),
     from: 'meter',
     airC: air,
-    rh: Math.round(random() * 100),
-    wbgtC: Math.min(near([21.6, 24.97, 25.47, 28, 30.84, 31, 32, 32.1, 33], 15, 38), air + 5),
+    rh,
+    wbgtC,
     wetBulbC: near([27.5, 28, 28.5, 29, 30], 20, 33),
   };
   if (random() < 0.5) reading.globeC = near([35, 40, 45], 25, 55);

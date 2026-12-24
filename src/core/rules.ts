@@ -17,7 +17,7 @@ import usWa from '../../data/rules/us-wa-2023.json' with { type: 'json' };
 import type { Bi, RuleVersion } from './types.ts';
 
 /** Changes whenever a rule file changes. It is printed on every record. */
-export const RULES_VERSION = '2026-12-24.1';
+export const RULES_VERSION = '2026-12-25.1';
 
 // JSON imports are typed by their contents, where every string is just a string. The test suite runs validateRule
 // over each file, which is what makes this cast true.

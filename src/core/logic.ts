@@ -288,6 +288,7 @@ export function evaluateTest(t: Test, h: HourInput, s: Setting, day: DayFacts): 
       s,
       day,
     );
+  if ('cannotCheck' in t) return { state: 'may', reasons: [t.cannotCheck], capped: true };
   if (s.officialWarning === undefined) return plain('unknown', ['NEEDS_OFFICIAL_WARNING']);
   return yes((t.in as string[]).includes(s.officialWarning));
 }

@@ -223,7 +223,7 @@ const krLaw = async (date: string) => lawOf(await day('seoul', date, 12), 'kr').
 
 /** Two statuses in words, so that the proof page reads without knowing the library's names. */
 const inWords: Record<string, string> = {
-  notInForce: 'not yet in force',
+  notRead: 'cannot say',
   evaluated: 'in force',
 };
 const began = (before: string, after: string) => [before, after].map((x) => inWords[x] ?? x).join(', then ');
@@ -261,7 +261,7 @@ const korea: Group = {
       'K4',
       'The rule began on 17 July 2025: asked on the 16th and the 17th',
       { ...clauseSource('kr-2025', 'kr-560-3'), where: 'amendment note 신설 2025. 7. 17.' },
-      'not yet in force, then in force',
+      'cannot say, then in force',
       async () => began(await krLaw('2025-07-16'), await krLaw('2025-07-17')),
     ),
   ],
@@ -292,7 +292,7 @@ const japan: Group = {
       'J4',
       'The rule began on 1 June 2025',
       clauseSource('jp-2025', 'jp-612-2-2025'),
-      'not yet in force, then in force',
+      'cannot say, then in force',
       async () => began((await jpOn('2025-05-31')).status, (await jpOn('2025-06-01')).status),
     ),
     check(
@@ -399,14 +399,15 @@ const warned = (officialWarning?: 'none' | 'yellow' | 'orange' | 'red') =>
 const spain: Group = {
   id: 'spain',
   title: "Spain: the weather agency's warning",
-  about: 'Spain ties the duty to an official warning, which this tool cannot know unless you type it.',
+  about:
+    'Spain sets two conditions: an official warning, which this tool cannot know unless you type it, and other measures not being enough, which it cannot know at all.',
   checks: [
     check(
       'E1',
-      'An orange warning brings the duty to adapt; a yellow one does not',
+      'An orange or red warning alone is not enough to say the duty applied, only that it may have; a yellow one brings none',
       clauseSource('es-2023', 'es-da-3'),
-      'yes, no',
-      () => `${yesNo(warned('orange'))}, ${yesNo(warned('yellow'))}`,
+      'may, may, not',
+      () => (['orange', 'red', 'yellow'] as const).map((w) => warned(w).state).join(', '),
     ),
     check(
       'E2',

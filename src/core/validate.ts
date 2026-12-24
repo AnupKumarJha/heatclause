@@ -23,6 +23,7 @@ const ONE_OF = {
   work: ['light', 'moderate', 'heavy', 'very-heavy'],
   sector: ['construction', 'agriculture', 'other'],
   warning: ['orange', 'red'],
+  cannotCheck: ['OTHER_MEASURES'],
   niosh: ['REL', 'RAL'],
 } as const;
 
@@ -141,6 +142,9 @@ export function validateRule(
       object(t, path, ['given', 'in']);
       if (t.given !== 'official_warning') fail(`${path}.given`, 'should be official_warning');
       manyOf(t.in, ONE_OF.warning, `${path}.in`);
+    } else if ('cannotCheck' in t) {
+      object(t, path, ['cannotCheck']);
+      oneOf(t.cannotCheck, ONE_OF.cannotCheck, `${path}.cannotCheck`);
     } else if ('nioshLimit' in t) {
       object(t, path, ['nioshLimit']);
       oneOf(t.nioshLimit, ONE_OF.niosh, `${path}.nioshLimit`);
