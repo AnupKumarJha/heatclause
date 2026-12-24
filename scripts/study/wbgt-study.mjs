@@ -51,9 +51,9 @@ const percent = (a, b) => Math.round((1000 * a) / b) / 10;
 
 const japan = rows.filter((r) => r.c === 'JP');
 const singapore = rows.filter((r) => r.c === 'SG');
-const pooled = fit(['JP', 'SG']);
+const pooled = bandsFrom(['JP', 'SG']);
 // The out-of-country test uses the percentiles as they fall, without the outward rounding that would flatter it.
-const japanOnly = fit(['JP'], (pair) => pair.map((x) => hundredths(x) / 100));
+const japanOnly = bandsFrom(['JP'], (pair) => pair.map((x) => hundredths(x) / 100));
 
 const shipped = (r) => {
   const w = bands.wbgt_c;
