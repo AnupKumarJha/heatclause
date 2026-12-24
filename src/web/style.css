@@ -274,14 +274,15 @@ button.inline {
 .where {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 16px;
   width: 100%;
   border: 0;
   padding: 6px var(--edge) 10px;
 }
 .where small {
-  display: block;
+  flex-basis: 100%;
 }
 .change {
   text-decoration: underline;
@@ -429,11 +430,11 @@ input[type="range"]::-moz-range-thumb {
   text-underline-offset: 4px;
 }
 .answer .small {
-  margin-top: 12px;
+  margin-top: 6px;
   color: var(--dust);
 }
 .answer .advice {
-  margin-top: 8px;
+  margin-top: 14px;
 }
 .answer .main {
   margin-top: 16px;
@@ -650,6 +651,9 @@ main:not(.text) > .actions {
   padding: 0 0 0 var(--edge);
   background: var(--ground);
   border-bottom: 3px solid var(--ink);
+}
+p:empty {
+  display: none;
 }
 .sheet h3 {
   margin-top: 28px;
@@ -917,9 +921,11 @@ hr {
   border-top: 3px solid var(--ink);
   margin-top: 14px;
 }
+.checks,
 .not-encoded {
   list-style: none;
 }
+.text .checks,
 .text .not-encoded {
   padding: 0;
   border-top: 3px solid var(--ink);

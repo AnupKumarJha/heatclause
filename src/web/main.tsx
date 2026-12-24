@@ -29,7 +29,7 @@ import {
   sunPosition,
 } from '../core/index.ts';
 import { DraftSheet } from './parts/draft-sheet.tsx';
-import { LawSheet, Stale, today } from './parts/law-sheet.tsx';
+import { Agreed, LawSheet, Stale, today } from './parts/law-sheet.tsx';
 import { MeterSheet } from './parts/meter-sheet.tsx';
 import { PlaceSheet } from './parts/place-sheet.tsx';
 import { Record } from './parts/record.tsx';
@@ -216,6 +216,7 @@ function Answer(p: {
         )}
         {!homeFirst && homeLine}
       </div>
+      <p class="advice">{t(NOT_ADVICE)}</p>
       <p class="small">
         {t(metered ? S.someMeter : ESTIMATED)}{' '}
         {w &&
@@ -223,7 +224,10 @@ function Answer(p: {
             v: `${w.value.toFixed(1)} °C`,
             lo: w.lo.toFixed(1),
             hi: `${w.hi.toFixed(1)} °C`,
-          })}
+          })}{' '}
+        {[...homeFound, ...(may ? [may] : [])].slice(0, 1).map((f) => (
+          <Agreed key={f.clause.id} outcome={f.hour} />
+        ))}
       </p>
       {hour.problems
         .filter((x) => x.detail)
@@ -232,7 +236,6 @@ function Answer(p: {
             {x.detail}
           </p>
         ))}
-      <p class="advice">{t(NOT_ADVICE)}</p>
       <p>
         <button type="button" class="main" onClick={p.onMeter}>
           {t(S.enterMeter)}
@@ -344,7 +347,7 @@ function Main() {
   const work =
     lang === 'hi'
       ? `${WHERE_WORDS[setting.where].hi} ${WORK_WORDS[setting.work].hi} ${SECTOR_WORDS[setting.sector].hi}, ${USED_WORDS[setting.usedToHeat ? 'yes' : 'no'].hi} लोग`
-      : `${WORK_WORDS[setting.work].en} ${SECTOR_WORDS[setting.sector].en} ${WHERE_WORDS[setting.where].en}, workers ${USED_WORDS[setting.usedToHeat ? 'yes' : 'no'].en}`;
+      : `${WORK_WORDS[setting.work].en} ${SECTOR_WORDS[setting.sector].en} ${WHERE_WORDS[setting.where].en}, ${USED_WORDS[setting.usedToHeat ? 'yes' : 'no'].en}`;
 
   const sun = sunPosition(at, view.place.lat, view.place.lon);
   const half = clockWords(here.hour, 30, lang);
@@ -397,13 +400,11 @@ function Main() {
     <div class={open ? 'desk beside' : 'desk'}>
       <main>
         <button type="button" class="where" onClick={() => show({ sheet: 'place' })}>
-          <span>
-            <b>
-              {placeName}, {weekday(view.date, lang)} {dateWords(view.date, lang)}
-            </b>
-            <small>{work}</small>
-          </span>
+          <b>
+            {placeName}, {weekday(view.date, lang)} {dateWords(view.date, lang)}
+          </b>
           <span class="change">{t(S.change)}</span>
+          <small>{work}</small>
         </button>
         <Shadow place={view.place} columns={columns} at={at} label={sunWords.join(' ')} onPick={setColumn}>
           <p class="sunwords" aria-hidden="true">

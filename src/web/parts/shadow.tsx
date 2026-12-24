@@ -67,16 +67,14 @@ export function Drawing({ place, columns, at, label, frame }: Day & { frame: Fra
       <rect class="day" width={width} height={height} />
       <path class="ink" d={dark} />
       {sun.elevation > 0 && (
-        <>
-          <circle class="sun" cx={x(at)} cy={ground - (sun.elevation / 90) * (ground - 18)} r={tall / 5.4} />
-        </>
+        <circle class="sun" cx={x(at)} cy={ground - (sun.elevation / 90) * (ground - 18)} r={tall / 5.4} />
       )}
-      <path class="ground" d={`M0 ${ground}H${width}`} />
       <path class="ink person" d={body} />
       {sun.elevation > 0 && (
         <path class="ink cast" d={lying(x(at), ground, tall, sun, place.lat < 0 ? -1 : 1)} />
       )}
       <path class="day" d={body} clip-path={`url(#${clip})`} />
+      <path class="ground" d={`M0 ${ground}H${width}`} />
       {columns.map((c, i) =>
         every && (i === chosen || (c.hour % every === 0 && (every === 1 || Math.abs(i - chosen) > 1))) ? (
           <text

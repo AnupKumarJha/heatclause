@@ -48,6 +48,10 @@ export const S = {
     en: 'This hour uses your meter reading. The other hours are estimated from weather data.',
     hi: 'इस घंटे में आपकी मीटर रीडिंग ली गई है। बाकी घंटे मौसम के आँकड़ों से अनुमान हैं।',
   },
+  meterAgreed: {
+    en: 'When our WBGT estimates were over {limit} °C, a meter agreed in {a} of {b} hours.',
+    hi: 'जब हमारे WBGT अनुमान {limit} °C से ऊपर थे, {b} में से {a} घंटों में मीटर सहमत था।',
+  },
   noWeather: { en: 'No weather for this hour.', hi: 'इस घंटे का मौसम का आँकड़ा नहीं है।' },
 
   enterMeter: { en: 'Enter a meter reading', hi: 'मीटर की रीडिंग डालें' },
@@ -284,8 +288,8 @@ export const S = {
   colOver: { en: 'May have, hours', hi: 'शायद लागू, घंटे' },
   colDays: { en: 'Days with either', hi: 'दोनों में से कोई, दिन' },
   colNote: {
-    en: '“May have” counts hours when the estimate was over the limit but only a meter could settle it. Each encoded line is counted as if it applied here, on today’s text.',
-    hi: '“शायद लागू” वे घंटे हैं जब अनुमान सीमा से ऊपर था पर पक्का मीटर से ही होता। हर कानूनी पंक्ति आज के पाठ से गिनी गई है, मानो वह यहाँ लागू होती।',
+    en: '“May have” counts hours when the estimate was over the limit but only a meter could settle it. At 32 °C WBGT a meter agreed in only 246 of 2,047 such hours. Each encoded line is counted as if it applied here, on today’s text.',
+    hi: '“शायद लागू” वे घंटे हैं जब अनुमान सीमा से ऊपर था पर पक्का मीटर से ही होता। 32 °C WBGT पर मीटर ऐसे 2,047 में से केवल 246 घंटों में सहमत था। हर कानूनी पंक्ति आज के पाठ से गिनी गई है, मानो वह यहाँ लागू होती।',
   },
   yourLine: { en: 'Your line', hi: 'आपकी पंक्ति' },
   counting: { en: 'Counting the season', hi: 'पूरा मौसम गिना जा रहा है' },
@@ -335,6 +339,18 @@ export const tidy = (text: string): string =>
 
 /** A duty's short text begins in lower case, to follow "Applied:". On its own it is a sentence. */
 export const sentence = (text: string): string => tidy(text.replace(/^./, (c) => c.toUpperCase()));
+
+/**
+ * How often a meter met a WBGT limit in hours when the estimate was over it but could not say "applied".
+ * From the table in docs/VALIDATION.md, section 3, "What the states were worth".
+ */
+export const METER_AGREED: Record<number, [met: string, of: string]> = {
+  28: ['8,081', '11,025'],
+  29: ['6,385', '9,595'],
+  30: ['3,903', '7,258'],
+  31: ['1,518', '4,453'],
+  32: ['246', '2,047'],
+};
 
 /** Puts values into "{name}" gaps. */
 export const fill = (text: string, values: Record<string, string | number>): string =>

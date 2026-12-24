@@ -16,7 +16,7 @@ import {
   STALE_AFTER_DAYS,
 } from '../../core/index.ts';
 import { testWords } from '../limits.ts';
-import { S, tidy } from '../words.ts';
+import { METER_AGREED, S, tidy } from '../words.ts';
 import { Statute, useLang, useText } from './shell.tsx';
 
 export const today = (): string => {
@@ -62,6 +62,16 @@ function Held({ q, unit }: { q: Quantity; unit: string }) {
   return <>{t(q.hi > q.lo ? S.readingWithin : S.readingIs, v)}</>;
 }
 
+/** Says what "may have applied" was worth when it was tried against meters. Only WBGT limits were tried that way. */
+export function Agreed({ outcome }: { outcome: ClauseHour }) {
+  const t = useText();
+  const m = outcome.margin;
+  if (outcome.state !== 'may' || outcome.lean !== 'over' || m?.measure !== 'wbgt_c') return null;
+  const limit = Math.min(32, Math.floor(m.limit));
+  const [a, b] = METER_AGREED[limit] ?? [];
+  return a && b ? t(S.meterAgreed, { limit, a, b }) : null;
+}
+
 function ClausePart({
   clause,
   outcome,
@@ -92,6 +102,11 @@ function ClausePart({
       )}
       <div class="verdict">
         {outcome && <p class="says">{tidy(clauseWords(outcome, clause.duty.text, hour, lang))}</p>}
+        {outcome && (
+          <p>
+            <Agreed outcome={outcome} />
+          </p>
+        )}
         {clause.duty.strength === 'recommended' && (
           <p>{tidy(t(S.recommended, { duty: clause.duty.text[lang] }))}</p>
         )}

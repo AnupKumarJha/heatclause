@@ -1,28 +1,39 @@
 # Roadmap
 
-What the first release leaves out. No dates are promised.
+What is missing, in the order it matters. Nothing here is promised by a date.
+
+## Before anybody relies on it
+
+- **Review by a lawyer** of each clause, starting with Qatar and India.
+- **Native readers** for the Arabic, Chinese, Japanese, Korean and Spanish translations, and for the Hindi interface.
+- **Measured WBGT from hot, dry places.** The error range comes from Japan and Singapore alone. One season of hourly
+  readings from India or the Gulf would do more for this tool than any code.
+
+## Laws to read next
+
+- United Arab Emirates: the official text could not be opened from here.
+- Kerala, Tamil Nadu and Rajasthan, and the construction rules of the Indian states.
+- Saudi Arabia, Greece, Thailand, Viet Nam, Brazil, Chile, Costa Rica, Belgium, Hungary, South Africa, Mozambique.
+- California indoor work, Washington and Oregon farm work.
+- Oregon's third rest plan, which needs cloud cover and a table of its own.
+
+## Left out of the first version
+
+- Search for a place by name. It would mean a second outside service, so for now a place outside the 13 cities is
+  typed as latitude and longitude.
+- A map, forecasts, live meters and scheduling. Forecasts are left out on purpose: this tool does not advise on work to
+  come.
+- Marks for recommended duties in the hour rows. Singapore's recommended 15 minutes is in the clause and in the printed
+  record, not in the strip.
+- The Proof page's checks in Hindi. The page around them is translated, the checks are in English like most of
+  their sources.
+- Counting a season for a place looked up through Open-Meteo. Only the one day is fetched, and the count says so.
 
 ## Left out of the engine
 
-- **A Hindi command line.** The command line prints English. The library returns both languages.
-- **Applying exceptions.** Emergency work, personal cooling and the other exceptions are printed with their clause.
-  The tool cannot know whether one held.
-- **Oregon's third rest plan.** It needs cloud cover and a separate table. The row says it exists.
-- **India's 29 °C for tunnels (1998 rules).** Quoted, never compared with a reading.
-- **Estimates for indoor work.** A room cannot be estimated from outdoor weather. Type or load a meter reading.
-- **Forecasts and advice for today.** The tool reads past days.
-- **Places not yet read:** the United Arab Emirates, Kerala, Tamil Nadu, Rajasthan, other Indian state construction
-  rules, Saudi Arabia, Greece, Thailand, Viet Nam, Brazil, Chile, Costa Rica, Belgium, Hungary, South Africa,
-  Mozambique, California indoor work, Washington and Oregon farm work, other US states.
-
-## Out on purpose
-
-Scheduling, collective agreements, penalties, names of employers or workers, accounts, a map, place search and live
-meters.
-
-## Wanted next
-
-- A reading of the rules by a labour lawyer, and of the Hindi by a native speaker. Neither has happened.
-- A check of the WBGT error bands against measurements from a hot, dry climate. The measurements used are from Japan
-  and Singapore.
+- A command line in Hindi. It prints English; the library returns both languages.
+- Applying exceptions such as emergency work or personal cooling. They are printed with their clause; the tool cannot
+  know whether one held.
+- Comparing India's 29 °C for tunnels (1998 rules) with a reading. It is quoted only.
+- Estimates for indoor work. A room cannot be estimated from outdoor weather; type or load a meter reading.
 - Publishing to npm. Today it installs from GitHub.
