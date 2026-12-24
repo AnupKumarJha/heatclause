@@ -62,7 +62,7 @@ about health.
 
 ## How we know it is right
 
-`npm run proof` prints this, and the [Proof page](https://heatclause.vercel.app/proof) runs the same 66 checks in your
+`npm run proof` prints these counts law by law, and the [Proof page](https://heatclause.vercel.app/proof) runs the same 66 checks in your
 browser:
 
 | Set against                                                 | Checks |  Match | Differ, explained |
