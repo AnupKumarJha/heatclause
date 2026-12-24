@@ -8,29 +8,29 @@ links to its source. No lawyer, occupational hygienist or meteorologist has revi
 `npm run proof` (after `npm ci`) runs them; the Proof page runs the same list in your browser; the test suite runs
 them too. Each states a published value, where it is printed, and a tolerance with its reason.
 
-| Group | Checks | Match | Differ |
-|---|---|---|---|
-| Qatar, China, Singapore, South Korea, Japan, the three US states, Spain, India | 43 | 43 | 0 |
-| Against the ILO's table of national limits | 3 | 1 | 2 |
-| NIOSH health limit | 3 | 1 | 2 |
-| WBGT from weather data | 4 | 3 | 1 |
-| Korean apparent temperature and Stull's wet bulb | 5 | 5 | 0 |
-| Heat index | 5 | 3 | 2 |
-| Sun position | 2 | 2 | 0 |
-| US limits against an independent rule set | 1 | 1 | 0 |
-| **Total** | **66** | **59** | **7** |
+| Group                                                                          | Checks | Match  | Differ |
+| ------------------------------------------------------------------------------ | ------ | ------ | ------ |
+| Qatar, China, Singapore, South Korea, Japan, the three US states, Spain, India | 43     | 43     | 0      |
+| Against the ILO's table of national limits                                     | 3      | 1      | 2      |
+| NIOSH health limit                                                             | 3      | 1      | 2      |
+| WBGT from weather data                                                         | 4      | 3      | 1      |
+| Korean apparent temperature and Stull's wet bulb                               | 5      | 5      | 0      |
+| Heat index                                                                     | 5      | 3      | 2      |
+| Sun position                                                                   | 2      | 2      | 0      |
+| US limits against an independent rule set                                      | 1      | 1      | 0      |
+| **Total**                                                                      | **66** | **59** | **7**  |
 
 The seven that differ, and why:
 
-| Check | Published | Here | Why |
-|---|---|---|---|
-| I2, Qatar's operator | ILO: at least 32.1 | more than 32.1 | The Arabic says "exceeds" (يزيد على). |
-| I3, China's operator | ILO: more than 40 | at least 40 | Article 24 of the measure says the number named is included. |
-| H2, NIOSH's example, used to the heat | 27.8 °C | 27.46 °C | The example was read off a chart; the equation on page 93 is used here. |
-| H3, the same, new to the heat | 25 °C | 24.05 °C | As above. |
-| X4, all 135 cells of the NWS heat index chart | 135 agree | 125 agree | Eight cells omit the Weather Service's own high-humidity adjustment; two differ by 0.51 and 0.92 °F. |
-| X5, 80 °F at 100 % | 87 °F | 89.29 °F | The chart omits that adjustment. |
-| A2, a band made from Japan alone holds in Singapore | about 90 % | 81.1 % | It does not. See section 3. |
+| Check                                               | Published          | Here           | Why                                                                                                  |
+| --------------------------------------------------- | ------------------ | -------------- | ---------------------------------------------------------------------------------------------------- |
+| I2, Qatar's operator                                | ILO: at least 32.1 | more than 32.1 | The Arabic says "exceeds" (يزيد على).                                                                |
+| I3, China's operator                                | ILO: more than 40  | at least 40    | Article 24 of the measure says the number named is included.                                         |
+| H2, NIOSH's example, used to the heat               | 27.8 °C            | 27.46 °C       | The example was read off a chart; the equation on page 93 is used here.                              |
+| H3, the same, new to the heat                       | 25 °C              | 24.05 °C       | As above.                                                                                            |
+| X4, all 135 cells of the NWS heat index chart       | 135 agree          | 125 agree      | Eight cells omit the Weather Service's own high-humidity adjustment; two differ by 0.51 and 0.92 °F. |
+| X5, 80 °F at 100 %                                  | 87 °F              | 89.29 °F       | The chart omits that adjustment.                                                                     |
+| A2, a band made from Japan alone holds in Singapore | about 90 %         | 81.1 %         | It does not. See section 3.                                                                          |
 
 ## 2. The central calculations, a second way
 
@@ -73,12 +73,12 @@ April to July 2026 (18,173 hours).
 `estimate − p05`. Each percentile is the outer of the two countries', rounded to 0.01 and then outward to 0.1, and a
 band always holds zero. `data/bands.json`:
 
-| Wind at 10 m, m/s | ≤ 200 W/m² | ≤ 500 | ≤ 750 | > 750 |
-|---|---|---|---|---|
-| under 1.5 | −1.6 / +2.4 | −0.8 / +5.4 | 0.0 / +6.8 | 0.0 / +8.8 |
-| under 2.5 | −1.7 / +1.7 | −1.9 / +3.3 | −1.0 / +5.3 | −0.7 / +4.8 |
-| under 4 | −2.1 / +1.4 | −2.1 / +2.7 | −1.5 / +4.0 | −1.5 / +2.9 |
-| 4 or more | −1.7 / +1.5 | −1.8 / +2.5 | −1.7 / +2.5 | −1.7 / +2.2 |
+| Wind at 10 m, m/s | ≤ 200 W/m²  | ≤ 500       | ≤ 750       | > 750       |
+| ----------------- | ----------- | ----------- | ----------- | ----------- |
+| under 1.5         | −1.6 / +2.4 | −0.8 / +5.4 | 0.0 / +6.8  | 0.0 / +8.8  |
+| under 2.5         | −1.7 / +1.7 | −1.9 / +3.3 | −1.0 / +5.3 | −0.7 / +4.8 |
+| under 4           | −2.1 / +1.4 | −2.1 / +2.7 | −1.5 / +4.0 | −1.5 / +2.9 |
+| 4 or more         | −1.7 / +1.5 | −1.8 / +2.5 | −1.7 / +2.5 | −1.7 / +2.2 |
 
 Sun down: −1.8 / +0.9. With wind under 1.5 m/s and strong sun, one estimate in twenty is more than 5 to 9 °C too hot.
 
@@ -90,12 +90,12 @@ of those Singapore daytime hours (88.3 % of all Singapore hours). Expect worse i
 **What the states were worth**, had the meter been the truth:
 
 | WBGT limit | "Applied", and the meter was under | "May, estimate over", and the meter met it | "Not", and the meter met it |
-|---|---|---|---|
-| 28 °C | 46 of 1,274 (3.6 %) | 8,081 of 11,025 (73 %) | 65 of 16,778 (0.4 %) |
-| 29 °C | 31 of 283 (11 %) | 6,385 of 9,595 (67 %) | 64 of 20,643 (0.3 %) |
-| 30 °C | 15 of 45 (33 %) | 3,903 of 7,258 (54 %) | 51 of 22,992 (0.2 %) |
-| 31 °C | 6 of 11 | 1,518 of 4,453 (34 %) | 80 of 25,977 (0.3 %) |
-| 32 °C | 1 of 1 | 246 of 2,047 (12 %) | 73 of 29,428 (0.25 %) |
+| ---------- | ---------------------------------- | ------------------------------------------ | --------------------------- |
+| 28 °C      | 46 of 1,274 (3.6 %)                | 8,081 of 11,025 (73 %)                     | 65 of 16,778 (0.4 %)        |
+| 29 °C      | 31 of 283 (11 %)                   | 6,385 of 9,595 (67 %)                      | 64 of 20,643 (0.3 %)        |
+| 30 °C      | 15 of 45 (33 %)                    | 3,903 of 7,258 (54 %)                      | 51 of 22,992 (0.2 %)        |
+| 31 °C      | 6 of 11                            | 1,518 of 4,453 (34 %)                      | 80 of 25,977 (0.3 %)        |
+| 32 °C      | 1 of 1                             | 246 of 2,047 (12 %)                        | 73 of 29,428 (0.25 %)       |
 
 This is why an estimate is never allowed to say "applied" for a WBGT limit above 28 °C, and why "may have, estimate
 over" at Singapore's and Qatar's numbers means that a meter on site would more often than not have read under them.
@@ -103,11 +103,11 @@ over" at Singapore's and Qatar's numbers means that a meter on site would more o
 **Air temperature, heat index and Korean apparent temperature** were put beside airport reports for the bundled
 cities' seasons (`python3 -I scripts/study/air-study.py OUT`):
 
-| Quantity | p05 / p95 of model − airport | Airports, hours | "Applied" found wrong |
-|---|---|---|---|
-| Air temperature, °C | −2.6 / +2.9 | 13; 21,823 at 28 or more | 0.5 to 2.9 % up to 100 °F; 8.2 % at 40 °C |
-| Heat index, °F | −7.94 / +6.24, used as −8.0 / +6.3 | 12; 23,246 at 80 or more | 1.0 to 2.2 % |
-| Korean apparent temperature, °C | −1.99 / +1.52, used as −2.0 / +1.6 | 12; 21,310 at 28 or more | 0.7 to 1.5 % |
+| Quantity                        | p05 / p95 of model − airport       | Airports, hours          | "Applied" found wrong                     |
+| ------------------------------- | ---------------------------------- | ------------------------ | ----------------------------------------- |
+| Air temperature, °C             | −2.6 / +2.9                        | 13; 21,823 at 28 or more | 0.5 to 2.9 % up to 100 °F; 8.2 % at 40 °C |
+| Heat index, °F                  | −7.94 / +6.24, used as −8.0 / +6.3 | 12; 23,246 at 80 or more | 1.0 to 2.2 %                              |
+| Korean apparent temperature, °C | −1.99 / +1.52, used as −2.0 / +1.6 | 12; 21,310 at 28 or more | 0.7 to 1.5 %                              |
 
 So an estimate may not say "applied" for an air limit above 100 °F. Patna's airport is left out of the two measures
 that use humidity: its reported dew point (32 to 33 °C on 30 May 2024) stood 9 to 12 °C above Gaya's at the same
@@ -119,14 +119,14 @@ average.
 `tests/golden-day.test.ts` holds Patna, 30 May 2024, hour by hour as a separate prototype answered it; the library
 matches every cell. For Patna from 1 March to 31 July 2024 (3,672 hours), `heatclause count --city patna` gives:
 
-| Line | Applied | May, estimate over | Days, over or applied |
-|---|---|---|---|
-| `--measure wbgt --value 32` | 0 h | 436 h | 84 |
-| `--measure wbgt --op above --value 32.1` | 0 h | 425 h | 82 |
-| `--measure air --value 35` | 299 h | 359 h | 88 |
-| `--measure air --value 37` | 132 h | 266 h | 62 |
-| `--measure heat-index --value 100` | 585 h | 505 h | 96 |
-| `--measure apparent --value 33` | 472 h | 480 h | 101 |
+| Line                                     | Applied | May, estimate over | Days, over or applied |
+| ---------------------------------------- | ------- | ------------------ | --------------------- |
+| `--measure wbgt --value 32`              | 0 h     | 436 h              | 84                    |
+| `--measure wbgt --op above --value 32.1` | 0 h     | 425 h              | 82                    |
+| `--measure air --value 35`               | 299 h   | 359 h              | 88                    |
+| `--measure air --value 37`               | 132 h   | 266 h              | 62                    |
+| `--measure heat-index --value 100`       | 585 h   | 505 h              | 96                    |
+| `--measure apparent --value 33`          | 472 h   | 480 h              | 101                   |
 
 The prototype, on unrounded weather, gave 437 and 423 hours for the two WBGT lines. The bundled seasons are rounded.
 
