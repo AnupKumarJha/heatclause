@@ -11,7 +11,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
+        rules: resolve(import.meta.dirname, 'rules.html'),
         proof: resolve(import.meta.dirname, 'proof.html'),
+        sources: resolve(import.meta.dirname, 'sources.html'),
       },
     },
   },

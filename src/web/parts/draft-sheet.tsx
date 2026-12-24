@@ -1,0 +1,307 @@
+import { useEffect, useState } from 'preact/hooks';
+import {
+  type Clause,
+  checkDraft,
+  countSeason,
+  DEFAULT_SETTING,
+  DRAFT_MEASURES,
+  type DraftLine,
+  type DraftMeasure,
+  dateWords,
+  draftRule,
+  draftSentence,
+  type Estimator,
+  localClock,
+  type Place,
+  type Reading,
+  RULES,
+  type RuleVersion,
+  type SeasonCount,
+  type Setting,
+  toC,
+  toF,
+  versionOn,
+} from '../../core/index.ts';
+import { testWords } from '../limits.ts';
+import { typedNumber } from '../state.ts';
+import { S } from '../words.ts';
+import { Pick, Typed } from './field.tsx';
+import { today } from './law-sheet.tsx';
+import { download, Statute, useLang, useText } from './shell.tsx';
+import { type Cell, Strip } from './strip.tsx';
+
+interface Props {
+  draft: DraftLine;
+  onDraft: (d: DraftLine) => void;
+  onRemove: () => void;
+  cells: Cell[] | null;
+  column: number;
+  place: Place;
+  placeName: string;
+  readings: Reading[];
+  setting: Partial<Setting>;
+  estimator: Estimator;
+}
+
+/** Limits that change how work is done, each as a rule of its own, so that a weaker clause cannot hide a stronger. */
+function encodedLines(): { rule: RuleVersion; clause: Clause }[] {
+  const now = today();
+  return ['qa', 'cn', 'sg', 'kr', 'us-ca', 'us-wa', 'us-or'].flatMap((law) => {
+    const rule = versionOn(RULES, law, now);
+    return (rule?.clauses ?? [])
+      .filter(
+        (c) =>
+          c.when &&
+          c.duty.strength === 'required' &&
+          c.option !== 'Table 2' &&
+          (['stop', 'rest', 'limit-hours'].includes(c.duty.kind) || c.id === 'ca-e'),
+      )
+      .map((clause) => ({ rule: { ...(rule as RuleVersion), clauses: [clause] }, clause }));
+  });
+}
+
+type Line = { key: string; name: string; limit: string; count: SeasonCount };
+
+function Count({
+  draft,
+  place,
+  placeName,
+  readings,
+  setting,
+  estimator,
+}: Omit<Props, 'onDraft' | 'onRemove' | 'cells' | 'column'>) {
+  const t = useText();
+  const lang = useLang();
+  const [lines, setLines] = useState<Line[] | null>(null);
+  useEffect(() => {
+    // The first count of a season runs the heat model over every hour. Waiting for the hand to pause keeps typing smooth.
+    const timer = setTimeout(() => {
+      const count = (rule: RuleVersion) => countSeason({ place, readings, rule, setting, estimator });
+      const mine = draftRule(draft);
+      const others = encodedLines()
+        .map(({ rule, clause }) => ({
+          key: clause.id,
+          name: rule.name[lang],
+          limit: `${testWords(clause.when as NonNullable<Clause['when']>, lang)}: ${clause.duty.text[lang]}`,
+          count: count(rule),
+        }))
+        .filter((l) => l.count.appliedOrOver.hours + l.count.under.hours > 0);
+      setLines([{ key: 'mine', name: t(S.yourLine), limit: '', count: count(mine) }, ...others]);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [JSON.stringify(draft), readings, JSON.stringify(setting), lang]);
+
+  if (!lines) return <p aria-live="polite">{t(S.counting)}</p>;
+  const total = lines[0]?.count;
+  const from = readings[0] && dateWords(localClock(readings[0].utc, place.zone).date, lang);
+  const to =
+    readings.at(-1) && dateWords(localClock((readings.at(-1) as Reading).utc, place.zone).date, lang);
+  const season = (total?.days ?? 0) > 3;
+  return (
+    <div class="counts" aria-live="polite">
+      <h3>{season ? t(S.often, { place: placeName, a: from ?? '', b: to ?? '' }) : t(S.oftenDay)}</h3>
+      {total && <p class="note">{t(S.hoursCount, { h: total.hours.toLocaleString('en'), d: total.days })}</p>}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(S.colLine)}</th>
+            <th scope="col">{t(S.colApplied)}</th>
+            <th scope="col">{t(S.colOver)}</th>
+            <th scope="col">{t(S.colDays)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lines.map((l) => (
+            <tr key={l.key} class={l.key === 'mine' ? 'mine' : undefined}>
+              <th scope="row">
+                <b>{l.name}</b>
+                {l.limit && <small>{l.limit}</small>}
+              </th>
+              <td>{l.count.applied.hours}</td>
+              <td>{l.count.over.hours}</td>
+              <td>{l.count.appliedOrOver.days}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="note">{t(S.colNote)}</p>
+    </div>
+  );
+}
+
+export function DraftSheet(p: Props) {
+  const t = useText();
+  const lang = useLang();
+  const { draft: d } = p;
+  const [value, setValue] = useState(String(d.value));
+  const [minutes, setMinutes] = useState(d.duty.kind === 'rest' ? String(d.duty.minutes) : '15');
+  const [wrong, setWrong] = useState<string>();
+  const [copied, setCopied] = useState<string>();
+
+  /** Shows the visitor what is wrong and keeps the last line that worked. */
+  function change(part: Partial<DraftLine>) {
+    const next = { ...d, ...part };
+    const problem = checkDraft(next)[0];
+    setWrong(problem && t(problem));
+    if (!problem) p.onDraft(next);
+  }
+  const measures = Object.keys(DRAFT_MEASURES) as DraftMeasure[];
+  const units = DRAFT_MEASURES[d.measure].units;
+  const every = d.duty.kind === 'rest' ? d.duty.everyMinutes : 60;
+  const times = Array.from({ length: 25 }, (_, h) => {
+    const time = `${String(h).padStart(2, '0')}:00`;
+    return { value: time, label: time };
+  });
+  const dayField = (label: typeof S.firstDay, end: 'from' | 'to') => (
+    <label class="field">
+      <span>{t(label)}</span>
+      <input
+        type="date"
+        min="2024-01-01"
+        max="2024-12-31"
+        value={`2024-${d.season[end]}`}
+        onChange={(e) =>
+          e.currentTarget.value && change({ season: { ...d.season, [end]: e.currentTarget.value.slice(5) } })
+        }
+      />
+    </label>
+  );
+
+  return (
+    <div class="form">
+      <p>{t(S.draftIntro)}</p>
+      <div class="draft-line">
+        <Statute lang={lang} text={draftSentence(d)[lang]} />
+        <p class="stamp">{t(S.yourDraft)}</p>
+        <Strip cells={p.cells} at={p.column} />
+      </div>
+      <p class="wrong" role="alert">
+        {wrong}
+      </p>
+      <div class="pair">
+        <Pick
+          label={S.measure}
+          value={d.measure}
+          onChange={(measure) => {
+            // A limit means nothing on another scale, so each measure starts from a value somebody has used.
+            const start = { wbgt_c: 32, air_c: 35, heat_index_f: 100, kma_apparent_c: 33 }[measure];
+            const unit = measure === 'heat_index_f' ? 'F' : 'C';
+            setValue(String(start));
+            change({ measure, value: start, unit });
+          }}
+          options={measures.map((m) => ({ value: m, label: DRAFT_MEASURES[m][lang] }))}
+        />
+        <Pick
+          label={S.comparison}
+          value={d.op}
+          onChange={(op) => change({ op })}
+          options={[
+            { value: 'gte', label: t(S.reaches) },
+            { value: 'gt', label: t(S.above) },
+          ]}
+        />
+        <Typed
+          name="limit"
+          label={S.limitField}
+          value={value}
+          onInput={(v) => {
+            setValue(v);
+            const x = typedNumber(v);
+            if (Number.isNaN(x)) setWrong(t(S.notANumber, { name: t(S.limitField), v }));
+            else change({ value: Math.round(x * 100) / 100 });
+          }}
+        />
+        <Pick
+          label={S.unitField}
+          value={d.unit}
+          onChange={(unit) => {
+            const x = Math.round((unit === 'F' ? toF(d.value) : toC(d.value)) * 10) / 10;
+            setValue(String(x));
+            change({ unit, value: x });
+          }}
+          options={units.map((u) => ({ value: u, label: `°${u}` }))}
+        />
+        <Pick
+          label={S.fromHour}
+          value={d.clock.from}
+          onChange={(from) => change({ clock: { ...d.clock, from } })}
+          options={times.slice(0, 24)}
+        />
+        <Pick
+          label={S.toHour}
+          value={d.clock.to}
+          onChange={(to) => change({ clock: { ...d.clock, to } })}
+          options={times.slice(1)}
+        />
+        {dayField(S.firstDay, 'from')}
+        {dayField(S.lastDay, 'to')}
+      </div>
+      <Pick
+        label={S.duty}
+        value={d.duty.kind}
+        onChange={(kind) =>
+          change({
+            duty: kind === 'rest' ? { kind, minutes: Number(minutes) || 15, everyMinutes: 60 } : { kind },
+          })
+        }
+        options={[
+          { value: 'rest', label: t(S.dutyRest) },
+          { value: 'stop', label: t(S.dutyStop) },
+          { value: 'shade', label: t(S.dutyShade) },
+          { value: 'water', label: t(S.dutyWater) },
+        ]}
+      />
+      {d.duty.kind === 'rest' && (
+        <div class="pair">
+          <Typed
+            name="minutes"
+            label={S.minutes}
+            value={minutes}
+            onInput={(v) => {
+              setMinutes(v);
+              change({ duty: { kind: 'rest', minutes: typedNumber(v), everyMinutes: every } });
+            }}
+          />
+          <Pick
+            label={S.every}
+            value={String(every)}
+            onChange={(e) =>
+              change({
+                duty: { kind: 'rest', minutes: typedNumber(minutes), everyMinutes: Number(e) as 60 | 120 },
+              })
+            }
+            options={[
+              { value: '60', label: t(S.everyHour) },
+              { value: '120', label: t(S.every2) },
+            ]}
+          />
+        </div>
+      )}
+      <Count {...p} setting={{ ...DEFAULT_SETTING, ...p.setting }} />
+      <div class="actions">
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(location.href);
+              setCopied(t(S.copied));
+            } catch {
+              setCopied(t(S.copyFailed));
+            }
+          }}
+        >
+          {t(S.copyLink)}
+        </button>
+        <button type="button" onClick={() => download('my-line.json', JSON.stringify(draftRule(d), null, 2))}>
+          {t(S.downloadDraft)}
+        </button>
+        <button type="button" onClick={p.onRemove}>
+          {t(S.removeDraft)}
+        </button>
+      </div>
+      <p class="note" role="status">
+        {copied}
+      </p>
+    </div>
+  );
+}
