@@ -198,5 +198,12 @@ export function lawWords(
   if (h.state === 'not' && overHealth) return STILL_OVER_HEALTH[lang];
   const shown = h.clauses.find((c) => c.clauseId === h.strongest) ?? nearest(h);
   const duty = shown && clauseOf(rule, shown.clauseId)?.duty.text;
-  return shown && duty ? clauseWords(shown, duty, hour, lang) : '';
+  if (!shown || !duty) return '';
+  const words = clauseWords(shown, duty, hour, lang);
+  // China's tiers exclude one another: when the top one is only possible, the tier under it is the other possibility.
+  const under =
+    shown.reasons.includes('PROXY') && h.clauses.find((c) => c !== shown && c.state === 'may' && c.lean);
+  const lower = under && clauseOf(rule, under.clauseId)?.duty.text[lang];
+  if (!lower) return words;
+  return hi ? `${words} पूर्वानुमान कम रहा हो तो: ${lower}।` : `${words} If the forecast was lower: ${lower}.`;
 }

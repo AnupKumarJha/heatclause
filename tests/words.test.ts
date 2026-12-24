@@ -104,7 +104,9 @@ describe('sentences', () => {
     expect(say('qa', 21)).toMatch(/under the limit, within its error\.$/);
     expect(say('qa', 3)).toBe('No duty found at this hour. 3.8 °C under the limit.');
     expect(say('qa', 3, true)).toBe('No duty found in this law. The heat was still over the health limit.');
-    expect(say('cn', 13)).toMatch(/official forecast would settle it\.$/);
+    expect(say('cn', 13)).toMatch(
+      /official forecast would settle it\. If the forecast was lower: no more than 6 hours of open-air work, and none in the hottest 3 hours\.$/,
+    );
     expect(say('in', 13)).toBe('No number for work in the sun.');
     expect(say('kr', 13)).toBe('Not yet law. Began on 17 July 2025.');
     expect(say('kr', 13, false, 'hi')).toBe('तब कानून नहीं था। 17 जुलाई 2025 से लागू।');

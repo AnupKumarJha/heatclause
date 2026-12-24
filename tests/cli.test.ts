@@ -173,3 +173,17 @@ describe('the command line', () => {
     expect((await cli('--version')).out).toContain(`heatclause ${version},`);
   });
 });
+
+describe('the opening day, in full', () => {
+  it("says both of China's possibilities", async () => {
+    const r = await cli('day --city patna --date 2024-05-30 --hour 13');
+    expect(r.out.replace(/\n +/g, ' ')).toContain('If the forecast was lower: no more than 6 hours');
+  });
+
+  it('says how to see a rule that is only for indoor work', async () => {
+    const r = await cli('meter m.csv --zone Asia/Kolkata --law in-ga', {
+      'm.csv': 'time,wet_bulb_c\n2026-05-01 10:00,31',
+    });
+    expect([r.code, r.err.includes('--where indoor')]).toEqual([2, true]);
+  });
+});

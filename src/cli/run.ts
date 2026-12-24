@@ -221,6 +221,12 @@ async function meterCommand(a: Args, io: Io) {
     throw new BadInput(`--law "${law}" is not one of: ${[...new Set(RULES.map((r) => r.law))].join(', ')}.`);
 
   const results: DayResult[] = [];
+  const where = setting(a).where ?? 'outdoor-sun';
+  const hidden = RULES.find((r) => r.law === law && r.covers?.hideOutside);
+  if (hidden && !hidden.covers?.where?.includes(where))
+    throw new BadInput(
+      `--law ${law} covers only ${hidden.covers?.where?.join(' or ')} work: add --where ${hidden.covers?.where?.[0]}.`,
+    );
   for (const day of only ? [only] : dates) {
     const r = await evaluate(a, place, day, file.readings);
     results.push(law ? { ...r, laws: r.laws.filter((l) => l.law === law) } : r);
