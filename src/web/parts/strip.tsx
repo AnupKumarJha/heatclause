@@ -127,9 +127,4 @@ export function lawCells(law: LawResult, rule: RuleVersion | undefined): Cell[] 
   return rule && law.hours.length ? law.hours.map((h) => cellOf(h, rule)) : null;
 }
 
-export const overHealth = (health: LawResult, column: number): boolean => {
-  const h = health.hours[column];
-  return h?.state === 'applied' || (h?.state === 'may' && h.lean === 'over');
-};
-
 export const hasWeather = (h: HourInput | undefined): boolean => Boolean(h && (h.air || h.wbgt || h.wetBulb));

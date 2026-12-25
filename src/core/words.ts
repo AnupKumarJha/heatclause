@@ -85,6 +85,11 @@ export const STILL_OVER_HEALTH: Bi = {
   en: 'No duty found in this law. The heat was still over the health limit.',
   hi: 'इस कानून में कोई कर्तव्य नहीं मिला। गर्मी फिर भी स्वास्थ्य सीमा से ऊपर थी।',
 };
+/** The same for an estimate that is over the health limit by less than its own error. */
+const MAYBE_OVER_HEALTH: Bi = {
+  en: 'No duty found in this law. The heat may still have been over the health limit.',
+  hi: 'इस कानून में कोई कर्तव्य नहीं मिला। गर्मी फिर भी स्वास्थ्य सीमा से ऊपर हो सकती थी।',
+};
 
 const MONTHS_HI = 'जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'.split(' ');
 const MONTHS_EN =
@@ -196,16 +201,25 @@ export function nearest(hour: LawHour): LawHour['clauses'][number] | undefined {
   );
 }
 
+export type OverHealth = 'over' | 'may' | null;
+
+/** Whether the hour was over the health limit, or may have been because the estimate is, within its error. */
+export function overHealth(health: LawResult, column: number): OverHealth {
+  const h = health.hours[column];
+  if (h?.state === 'applied') return 'over';
+  return h?.state === 'may' && h.lean === 'over' ? 'may' : null;
+}
+
 /**
  * A law's answer for one column, as a sentence.
- * @param overHealth whether the hour was over the health limit. A silent law must not read as an all-clear.
+ * @param health how the hour stood against the health limit. A silent law must not read as an all-clear.
  */
 export function lawWords(
   law: LawResult,
   rule: RuleVersion | undefined,
   column: number,
   hour: HourInput,
-  overHealth: boolean,
+  health: OverHealth,
   lang: Lang,
 ): string {
   const hi = lang === 'hi';
@@ -220,7 +234,7 @@ export function lawWords(
   const h = law.hours[column];
   if (!h || !rule)
     return `${hi ? 'कह नहीं सकते' : 'Cannot say'}: ${rest(['NO_WEATHER'], lang)}${hi ? '।' : '.'}`;
-  if (h.state === 'not' && overHealth) return STILL_OVER_HEALTH[lang];
+  if (h.state === 'not' && health) return (health === 'over' ? STILL_OVER_HEALTH : MAYBE_OVER_HEALTH)[lang];
   const shown = h.clauses.find((c) => c.clauseId === h.strongest) ?? nearest(h);
   const duty = shown && clauseOf(rule, shown.clauseId)?.duty.text;
   if (!shown || !duty) return '';

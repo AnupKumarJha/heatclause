@@ -82,6 +82,8 @@ export {
   NOT_ADVICE,
   nearest,
   notReadWords,
+  type OverHealth,
+  overHealth,
   REASONS,
   STATE_RULES,
   STILL_OVER_HEALTH,

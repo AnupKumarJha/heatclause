@@ -23,6 +23,8 @@ import {
   lawWords,
   localClock,
   NOT_ADVICE,
+  type OverHealth,
+  overHealth,
   type Reading,
   RULES,
   type RuleVersion,
@@ -32,6 +34,7 @@ import {
   WBGT_HIGH_C,
 } from '../core/index.ts';
 import { PERSON_M } from './figure.ts';
+import { AskWeather } from './parts/ask-weather.tsx';
 import { DraftSheet } from './parts/draft-sheet.tsx';
 import { Agreed, LawSheet, Stale, today } from './parts/law-sheet.tsx';
 import { MeterSheet } from './parts/meter-sheet.tsx';
@@ -40,7 +43,7 @@ import { Record } from './parts/record.tsx';
 import { Shadow } from './parts/shadow.tsx';
 import { Sheet } from './parts/sheet.tsx';
 import { download, mount, useLang, useText } from './parts/shell.tsx';
-import { type Cell, cellOf, Hatches, hasWeather, lawCells, overHealth, Strip } from './parts/strip.tsx';
+import { type Cell, cellOf, Hatches, hasWeather, lawCells, Strip } from './parts/strip.tsx';
 import { formatView, parseView, type View } from './state.ts';
 import { citySeason, type Weather as Held, inSeason, keepMeter, keptMeter, keptWeather } from './weather.ts';
 import {
@@ -63,7 +66,7 @@ const lawText = (
   setting: Setting,
   column: number,
   hour: HourInput,
-  over: boolean,
+  over: OverHealth,
   lang: Lang,
 ) =>
   law.status === 'noNumber' && setting.where === 'indoor'
@@ -196,7 +199,7 @@ function Answer(p: {
     ? homeFound.map(short).join('; ') + end
     : home?.hours[column]?.state === 'not'
       ? t(S.noDuty) + end
-      : home && lawText(home, day.setting, column, hour, false, lang).replace(/^./, (c) => c.toLowerCase());
+      : home && lawText(home, day.setting, column, hour, null, lang).replace(/^./, (c) => c.toLowerCase());
   const homeLine = home && homeText ? line(home, homeText) : <p class="plain">{t(S.noHome)}</p>;
   const twice = may && may.law === applied?.law ? may : undefined;
   const w = hour.wbgt;
@@ -391,7 +394,7 @@ function Main() {
     change({ date, column: hit.includes(column) ? column : (hit[0] ?? column) });
     close();
   }
-  const over = day ? overHealth(day.health, column) : false;
+  const over = day ? overHealth(day.health, column) : null;
   const hour = day?.hours[column];
   const openLaw = open?.sheet === 'law' ? open.law : null;
   const law = day && [day.health, ...day.laws].find((l) => l.law === openLaw);
@@ -485,10 +488,13 @@ function Main() {
                   ? t(S.loadFailed)
                   : t(S.reading)}
             </h1>
+            {/* Whoever opens a link to a day that is not bundled gets the answer from here, in one press. */}
             {weather === 'missing' && (
-              <button type="button" class="main" onClick={() => show({ sheet: 'place' })}>
-                {t(S.placeTitle)}
-              </button>
+              <AskWeather
+                requests={[{ span: { from: view.date, to: view.date }, label: t(S.getWeather) }]}
+                place={() => view.place}
+                onDone={() => setTries((n) => n + 1)}
+              />
             )}
             {weather === 'failed' && (
               <button type="button" class="main" onClick={() => setTries(tries + 1)}>

@@ -9,6 +9,8 @@ import {
   type Lang,
   lawWords,
   marginWords,
+  type OverHealth,
+  overHealth,
   REASONS,
   RULES,
   readWeather,
@@ -48,8 +50,8 @@ function everySentence(lang: Lang): Set<string> {
         for (const l of r.laws) {
           const rule = RULES.find((x) => x.id === l.version);
           for (const i of [0, 6, 13, 18]) {
-            const over = r.health.hours[i]?.state === 'applied';
-            out.add(lawWords(l, rule, i, r.hours[i] as HourInput, over, lang));
+            for (const over of ['over', 'may', null] as const)
+              out.add(lawWords(l, rule, i, r.hours[i] as HourInput, over, lang));
             for (const c of l.hours[i]?.clauses ?? [])
               out.add(
                 clauseWords(
@@ -84,7 +86,7 @@ describe('sentences', () => {
       rules: RULES,
       estimator,
     });
-    const say = (id: string, i: number, over = false, lang: Lang = 'en') => {
+    const say = (id: string, i: number, over: OverHealth = null, lang: Lang = 'en') => {
       const l = r.laws.find((x) => x.law === id) as LawResult;
       return lawWords(
         l,
@@ -98,12 +100,16 @@ describe('sentences', () => {
     expect(say('qa', 13)).toBe(
       'May have applied: stop work. The estimate is 3.3 °C over the limit. A meter would settle it.',
     );
-    expect(say('qa', 13, true, 'hi')).toBe(
+    expect(say('qa', 13, 'over', 'hi')).toBe(
       'लागू हो सकता था: काम रोकना। अनुमान सीमा से 3.3 °C ऊपर है। मीटर की रीडिंग से पक्का होगा।',
     );
     expect(say('qa', 21)).toMatch(/under the limit, within its error\.$/);
     expect(say('qa', 3)).toBe('No duty found at this hour. 3.8 °C under the limit.');
-    expect(say('qa', 3, true)).toBe('No duty found in this law. The heat was still over the health limit.');
+    expect(say('qa', 3, 'over')).toBe('No duty found in this law. The heat was still over the health limit.');
+    expect(say('qa', 3, 'may')).toBe(
+      'No duty found in this law. The heat may still have been over the health limit.',
+    );
+    expect(say('qa', 3, 'may', 'hi')).toMatch(/ऊपर हो सकती थी।$/);
     expect(say('cn', 13)).toMatch(
       /official forecast would settle it\. If the forecast was lower: no more than 6 hours of open-air work, and none in the hottest 3 hours\.$/,
     );
@@ -111,7 +117,7 @@ describe('sentences', () => {
     expect(say('kr', 13)).toBe(
       'Cannot say. The version we read began on 17 July 2025. We have not read what applied before.',
     );
-    expect(say('kr', 13, false, 'hi')).toBe(
+    expect(say('kr', 13, null, 'hi')).toBe(
       'कह नहीं सकते। हमने जो संस्करण पढ़ा वह 17 जुलाई 2025 से लागू है। उससे पहले क्या लागू था, हमने नहीं पढ़ा।',
     );
     expect(say('es', 13)).toBe('Cannot say: the rule turns on that day’s official heat warning.');
@@ -147,7 +153,18 @@ describe('sentences', () => {
       status: 'evaluated',
       hours: [] as LawHour[],
     };
-    expect(lawWords(law, RULES[0], 30, {} as HourInput, false, 'en')).toMatch(/^Cannot say/);
+    expect(lawWords(law, RULES[0], 30, {} as HourInput, null, 'en')).toMatch(/^Cannot say/);
+  });
+
+  it('says "over the health limit" of a silent law only as surely as the health line itself does', () => {
+    const health = (hours: Pick<LawHour, 'state' | 'lean'>[]) => ({ hours }) as unknown as LawResult;
+    const h = health([
+      { state: 'applied' },
+      { state: 'may', lean: 'over' },
+      { state: 'may', lean: 'under' },
+      { state: 'not' },
+    ]);
+    expect([0, 1, 2, 3, 4].map((i) => overHealth(h, i))).toEqual(['over', 'may', null, null, null]);
   });
 });
 

@@ -10,6 +10,7 @@ import {
   type HourInput,
   lawWords,
   NOT_ADVICE,
+  overHealth,
   type Quantity,
   REASONS,
   RULES,
@@ -79,11 +80,6 @@ function health(r: DayResult, column: number): string {
   return `${c.lean === 'over' ? 'may be over' : 'may be over, though the estimate is under'}: ${against}`;
 }
 
-const overHealth = (r: DayResult, column: number) => {
-  const h = r.health.hours[column];
-  return h?.state === 'applied' || (h?.state === 'may' && h.lean === 'over');
-};
-
 const versionOf = (id: string | null): RuleVersion | undefined => RULES.find((v) => v.id === id);
 
 function stale(rule: RuleVersion, today: string): string {
@@ -99,7 +95,7 @@ export function hourReport(r: DayResult, column: number, today: string): string[
   const h = r.hours[column] as HourInput;
   const laws = r.laws.flatMap((law) => {
     const rule = versionOf(law.version);
-    let words = lawWords(law, rule, column, h, overHealth(r, column), 'en');
+    let words = lawWords(law, rule, column, h, overHealth(r.health, column), 'en');
     if (law.status === 'noNumber' && rule) words += ` What it does set: ${rule.clauses[0]?.duty.text.en}.`;
     if (law.law === 'in') words += ` ${STATE_RULES.en}`;
     const now = law.hours[column];
