@@ -9,6 +9,7 @@ it.skipIf(!existsSync('lib/known-answers.js'))(
     const code = readFileSync('lib/known-answers.js', 'utf8');
     expect(code.match(/^\s*(import|export)\b[^;]*\bfrom\s*["'][^."'/]/m)).toBeNull();
     expect(code).toContain('This product includes software produced by UChicago Argonne, LLC');
+    expect(code).not.toContain(process.cwd());
     const count = execFileSync(
       process.execPath,
       [

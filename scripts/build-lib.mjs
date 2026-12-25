@@ -1,7 +1,7 @@
 // Bundles the library and the command-line tool with esbuild and emits type declarations.
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const quiet = process.argv.includes('--quiet');
 let esbuild;
@@ -18,7 +18,8 @@ const raw = {
   name: 'raw',
   setup(build) {
     build.onResolve({ filter: /\?raw$/ }, (a) => ({
-      path: join(a.resolveDir, a.path.slice(0, -4)),
+      // Relative, because esbuild writes this path into the bundle as a comment.
+      path: relative(process.cwd(), join(a.resolveDir, a.path.slice(0, -4))),
       namespace: 'raw',
     }));
     build.onLoad({ filter: /.*/, namespace: 'raw' }, (a) => ({
