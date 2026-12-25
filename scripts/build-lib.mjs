@@ -43,6 +43,15 @@ await esbuild.build({
   entryPoints: { index: 'src/core/index.ts', proof: 'src/proof/checks.ts', harness: 'src/proof/harness.ts' },
   outdir: 'lib',
 });
+// The proof list with everything it needs in one file, for Known Answer's Cases page. It carries the heat model, so it
+// carries the notices that go with it.
+await esbuild.build({
+  ...shared,
+  platform: 'neutral',
+  entryPoints: { 'known-answers': 'src/proof/checks.ts' },
+  outdir: 'lib',
+  banner: { js: `/*!\n${readFileSync('NOTICE', 'utf8').replaceAll('*/', '* /')}*/` },
+});
 if (existsSync('src/cli/main.ts')) {
   await esbuild.build({
     ...shared,
