@@ -50,7 +50,7 @@
     "build": "npm run build:lib && npm run build:site",
     "build:lib": "node scripts/build-lib.mjs",
     "fonts": "node scripts/subset-fonts.mjs",
-    "build:site": "npm run fonts && vite build && node scripts/service-worker.mjs",
+    "build:site": "npm run fonts && vite build && node scripts/notices.mjs && node scripts/service-worker.mjs",
     "verify": "npm run lint && npm run types && npm run test && npm run build && npm run proof",
     "prepare": "node scripts/build-lib.mjs --quiet"
   },
